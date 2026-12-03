@@ -1,0 +1,74 @@
+<div id="details">
+
+<section data-section="couple" data-needs="story" class="block">
+  <div class="wrap">
+    <h2 data-reveal>Our story</h2>
+    <p class="story" data-reveal>{{story}}</p>
+  </div>
+</section>
+
+<section data-section="journey" data-needs="moments" class="block block--tint">
+  <div class="wrap">
+    <h2 data-reveal>Our journey</h2>
+    <ol class="timeline">
+      {{#each moments}}
+      <li data-reveal>
+        {{#if date_label}}<p class="timeline__date">{{date_label}}</p>{{/if}}
+        <h3>{{title}}</h3>
+        {{#if caption}}<p>{{caption}}</p>{{/if}}
+        {{#if photo_url}}<img class="timeline__photo" src="{{photo_url}}" alt="" loading="lazy">{{/if}}
+      </li>
+      {{/each}}
+    </ol>
+  </div>
+</section>
+
+<section data-section="events" data-needs="events" class="block">
+  <div class="wrap">
+    <h2 data-reveal>Events</h2>
+    <div class="events">
+      {{#each events}}
+      <article class="event" data-reveal>
+        <h3>{{name}}</h3>
+        <p class="event__when">{{day_name}}, {{date_long}} at {{time}}</p>
+        {{#if venue_name}}<p class="event__where">{{venue_name}}</p>{{/if}}
+        {{#if venue_address}}<p class="event__muted">{{venue_address}}</p>{{/if}}
+        {{#if dress_code}}<p class="event__muted">Dress code: {{dress_code}}</p>{{/if}}
+        {{#if note}}<p class="event__muted">{{note}}</p>{{/if}}
+        <div class="event__actions">
+          {{#if has_map}}<a class="btn btn--line" href="{{map_url}}" rel="noopener">Get directions</a>{{/if}}
+          {{#if has_calendar}}<a class="btn btn--line" href="{{calendar_url}}">Add to calendar</a>{{/if}}
+        </div>
+      </article>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<section data-section="rsvp" class="block block--tint block--slot">
+  <div class="wrap">
+    <h2 data-reveal>Will you come?</h2>
+    {{#if rsvp_deadline_long}}<p class="muted">Please reply by {{rsvp_deadline_long}}.</p>{{/if}}
+    <div data-slot="rsvp" data-config="{{rsvp_config}}"></div>
+  </div>
+</section>
+
+<section data-section="guestbook" class="block block--slot">
+  <div class="wrap">
+    <h2 data-reveal>Leave a message</h2>
+    <p class="muted">Only the hosts will read it.</p>
+    <div data-slot="guestbook" data-config="{{guestbook_config}}"></div>
+  </div>
+</section>
+
+{{#if gift_url}}
+<p class="giftlink"><a href="{{gift_url}}">Thinking of a gift?</a></p>
+{{/if}}
+
+<p class="sharelink"><button type="button" class="btn btn--line sharelink__btn" data-share data-share-names="{{title}}" hidden>Share this invitation</button></p>
+
+<footer class="credits">
+  <p>Made with {{brand_name}}.</p>
+</footer>
+
+</div>

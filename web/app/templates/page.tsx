@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { DesignCard } from "@/components/home/design-card";
+import { DesignGrid } from "@/components/home/design-grid";
 import { h1, lead, wrap } from "@/components/home/ui";
 import { CreditsFooter, SiteHeader } from "@/components/site-chrome";
 import { pageTitle } from "@/lib/brand";
@@ -23,8 +23,8 @@ export default function Templates() {
           <span aria-current="true" className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 font-medium text-white">Weddings</span>
           <span className="text-muted">Other occasions will appear here when their designs are ready.</span>
         </div>
-        <Suspense fallback={<div className="mt-10 h-[460px] rounded-2xl border border-line bg-white" />}>
-          <DesignCard />
+        <Suspense fallback={<div className="mt-10 h-[520px] rounded-2xl border border-line bg-white" />}>
+          <DesignGrid />
         </Suspense>
       </main>
       <CreditsFooter />

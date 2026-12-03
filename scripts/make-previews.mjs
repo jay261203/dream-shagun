@@ -5,7 +5,7 @@
 //
 // Needs `playwright-core` and Chrome or Edge installed (it is not a dependency of the site; install it somewhere
 // temporary: `npm i --no-save playwright-core`). Output: web/public/previews/*.webp, 780 px wide (2x of a 390 px phone).
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -16,27 +16,34 @@ const WEB = process.env.WEB ?? "http://localhost:3000";
 const OUT = new URL("../web/public/previews/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 mkdirSync(OUT, { recursive: true });
 
-// name, colour look, how far down the invitation (px at 390 wide), picture height
-const SHOTS = [
-  ["marigold-cover", "marigold", 0, 640],
-  ["marigold-inside", "marigold", 800, 500],
-  ["rose-inside", "rose", 800, 500],
-  ["forest-inside", "forest", 800, 500],
-  ["rose-events", "rose", 1166, 500],
-  ["marigold-reply", "marigold", 2234, 500],
-  ["forest-guestbook", "forest", 3830, 500],
-];
+// Every template in templates/: its cover, and the part of the invitation where its colours show, once for each colour.
+// Marigold also gets three single pictures the features page uses.
+const templatesDir = new URL("../templates/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const ids = readdirSync(templatesDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+// name, template, colour, where ("top", a section name, or a pixel offset), picture height
+const SHOTS = [];
+for (const id of ids) {
+  const manifest = JSON.parse(readFileSync(`${templatesDir}${id}/manifest.json`, "utf8"));
+  SHOTS.push([`${id}-cover`, id, manifest.defaults.colorPreset, "top", 640]);
+  for (const color of Object.keys(manifest.colorPresets)) SHOTS.push([`${id}-${color}-inside`, id, color, "journey", 500]);
+}
+SHOTS.push(["rose-events", "marigold", "rose", 1166, 500], ["marigold-reply", "marigold", "marigold", 2234, 500], ["forest-guestbook", "marigold", "forest", 3830, 500]);
 
+// ONLY=noor,garden makes the pictures of those templates only
+const only = process.env.ONLY?.split(",");
 const browser = await chromium.launch({ channel: process.env.CHANNEL });
-for (const [name, color, offset, height] of SHOTS) {
+for (const [name, id, color, where, height] of SHOTS.filter(([, id]) => !only || only.includes(id))) {
   const page = await browser.newPage({ viewport: { width: 390, height }, deviceScaleFactor: 2 });
-  await page.goto(`${WEB}/preview/marigold?bride=Meera&groom=Dev&date=2027-02-13&color=${color}`, { waitUntil: "networkidle" });
+  await page.goto(`${WEB}/preview/${id}?bride=Meera&groom=Dev&date=2027-02-13&color=${color}`, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: ".music,[data-music-button]{display:none!important}" });
-  await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), offset);
+  await page.evaluate((w) => {
+    const y = w === "top" ? 0 : typeof w === "number" ? w : (document.querySelector(`[data-section="${w}"]`)?.getBoundingClientRect().top ?? 0) + window.scrollY - 20;
+    window.scrollTo({ top: y, behavior: "instant" });
+  }, where);
   await page.waitForTimeout(1500); // petals settle and the sections fade in
   const png = await page.screenshot();
   const info = await sharp(png).webp({ quality: 80, effort: 5 }).toFile(`${OUT}${name}.webp`);
-  console.log(name.padEnd(18), `${info.width}x${info.height}`, `${Math.round(info.size / 1024)} KB`);
+  console.log(name.padEnd(24), `${info.width}x${info.height}`, `${Math.round(info.size / 1024)} KB`);
   await page.close();
 }
 await browser.close();

@@ -1,0 +1,92 @@
+{
+  "id": "ivory",
+  "name": "Ivory",
+  "tradition": [
+    "any"
+  ],
+  "style": "modern",
+  "languages": [
+    "en"
+  ],
+  "sections": [
+    "cover",
+    "couple",
+    "journey",
+    "events",
+    "rsvp",
+    "guestbook"
+  ],
+  "alwaysOn": [
+    "cover"
+  ],
+  "colorPresets": {
+    "ivory": {
+      "name": "Ivory",
+      "vars": {
+        "--color-primary": "#3b4a43",
+        "--color-primary-dark": "#26312c",
+        "--color-accent": "#b49a6a",
+        "--color-bg": "#faf7f1",
+        "--color-surface": "#ffffff",
+        "--color-ink": "#1f2421",
+        "--color-muted": "#66695f",
+        "--color-line": "#e4ded1"
+      }
+    },
+    "blush": {
+      "name": "Blush",
+      "vars": {
+        "--color-primary": "#8a4b57",
+        "--color-primary-dark": "#6a3640",
+        "--color-accent": "#c99aa1",
+        "--color-bg": "#fbf5f3",
+        "--color-surface": "#ffffff",
+        "--color-ink": "#2a1f21",
+        "--color-muted": "#6f5e60",
+        "--color-line": "#ead9d6"
+      }
+    },
+    "slate": {
+      "name": "Slate",
+      "vars": {
+        "--color-primary": "#2f4254",
+        "--color-primary-dark": "#1f2d3a",
+        "--color-accent": "#b8a77a",
+        "--color-bg": "#f5f6f7",
+        "--color-surface": "#ffffff",
+        "--color-ink": "#1b232b",
+        "--color-muted": "#5b6670",
+        "--color-line": "#d9dee3"
+      }
+    }
+  },
+  "fontPairs": {
+    "editorial": {
+      "name": "Editorial",
+      "vars": {
+        "--font-heading": "'Cormorant Garamond', Georgia, serif",
+        "--font-body": "'Jost', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "Cormorant Garamond:ital,wght@0,400;0,500;0,600;1,400",
+        "Jost:wght@400;500;600"
+      ]
+    },
+    "classic": {
+      "name": "Classic",
+      "vars": {
+        "--font-heading": "'Playfair Display', Georgia, serif",
+        "--font-body": "'Source Sans 3', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "Playfair Display:ital,wght@0,400;0,500;1,400",
+        "Source Sans 3:wght@400;600;700"
+      ]
+    }
+  },
+  "defaults": {
+    "colorPreset": "ivory",
+    "fontPair": "editorial"
+  },
+  "licence": "Own design, made for this product, no photographs or music. Fonts: Cormorant Garamond, Jost, Playfair Display and Source Sans 3, SIL Open Font Licence, Google Fonts."
+}

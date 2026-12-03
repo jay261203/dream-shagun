@@ -1,0 +1,44 @@
+/* Noor: a geometric invitation. An eight-pointed star lattice, a pointed arch, gold lines on deep colour. */
+:root { --r-btn: 4px; --r-card: 6px; --r-card-lg: 10px; --r-field: 6px; }
+h1, h2, h3 { font-weight: 500; }
+h2 { text-align: center; font-size: 32px; letter-spacing: .04em; color: var(--color-primary); }
+h2::after { content: ""; display: block; width: 14px; height: 14px; margin: 14px auto 0; border: 1.5px solid var(--color-accent); transform: rotate(45deg); box-shadow: 0 0 0 4px var(--color-bg), 0 0 0 5px var(--color-accent); }
+.muted { text-align: center; }
+.story { text-align: center; }
+.block--tint { background: color-mix(in srgb, var(--color-primary) 7%, var(--color-bg)); }
+.kicker { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: inherit; opacity: .85; }
+
+.cover { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: var(--color-bg); }
+.cover__inside { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; }
+.names--inside { font-family: var(--font-heading); font-size: clamp(36px, 9vw, 54px); font-weight: 500; line-height: 1.12; letter-spacing: .03em; color: var(--color-primary); }
+.names--inside span { color: var(--color-accent); }
+.cover__date { font-size: 16px; letter-spacing: .16em; text-transform: uppercase; }
+.cover__cue { margin-top: 24px; font-size: 13px; color: var(--color-muted); }
+
+.cover__front {
+  position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; padding: 48px 20px 36px; overflow: hidden;
+  background: var(--color-cover); color: var(--color-on-cover);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center;
+  transition: opacity .9s ease, transform 1s cubic-bezier(.7, 0, .2, 1);
+}
+.cover__lattice { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--color-accent); opacity: .2; pointer-events: none; }
+.cover__arch { position: relative; width: min(84vw, 340px); min-height: 440px; display: flex; color: var(--color-accent); }
+.cover__arch-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cover__arch::before { content: ""; position: absolute; inset: 0; background: var(--color-cover); clip-path: polygon(5% 100%, 5% 40%, 50% 2%, 95% 40%, 95% 100%); opacity: .9; }
+.cover__arch-text { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 104px 28px 36px; color: var(--color-on-cover); }
+.cover__arch-text .kicker { max-width: 22ch; line-height: 1.7; }
+.cover__photo { width: 110px; height: 110px; object-fit: cover; border-radius: 50%; border: 2px solid var(--color-accent); }
+.names { font-size: clamp(38px, 11vw, 58px); line-height: 1.04; font-weight: 500; letter-spacing: .03em; color: var(--color-on-cover); }
+.names span { display: block; margin: .35em 0; font-size: .36em; letter-spacing: .3em; text-transform: uppercase; color: var(--color-accent); }
+.cover__front .cover__date { color: var(--color-accent); }
+.cover__front .btn { position: relative; min-width: 220px; background: var(--color-accent); color: var(--color-cover); letter-spacing: .06em; }
+.cover.is-opening .cover__front { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.cover.is-open .cover__front { visibility: hidden; }
+
+.event { border-left: 3px solid var(--color-accent); }
+.event h3 { font-size: 26px; color: var(--color-primary); }
+.timeline { border-left: 1px solid var(--color-accent); }
+.timeline li::before { width: 10px; height: 10px; left: -25px; border-radius: 0; transform: rotate(45deg); background: var(--color-accent); }
+.btn--line { border-color: var(--color-primary); color: var(--color-primary); }
+.btn--line:hover { background: var(--color-primary); color: #fff; }
+@media (min-width: 720px) { .block { padding: 80px 24px; } }

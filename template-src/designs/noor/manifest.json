@@ -1,0 +1,98 @@
+{
+  "id": "noor",
+  "name": "Noor",
+  "tradition": [
+    "muslim"
+  ],
+  "style": "geometric",
+  "languages": [
+    "en"
+  ],
+  "sections": [
+    "cover",
+    "couple",
+    "journey",
+    "events",
+    "rsvp",
+    "guestbook"
+  ],
+  "alwaysOn": [
+    "cover"
+  ],
+  "colorPresets": {
+    "midnight": {
+      "name": "Midnight",
+      "vars": {
+        "--color-primary": "#17566e",
+        "--color-primary-dark": "#0e3d50",
+        "--color-accent": "#d3ae62",
+        "--color-bg": "#f6f8f7",
+        "--color-surface": "#ffffff",
+        "--color-ink": "#16242b",
+        "--color-muted": "#55656d",
+        "--color-line": "#d8e2e6",
+        "--color-cover": "#0c2433",
+        "--color-on-cover": "#f3e8c8"
+      }
+    },
+    "emerald": {
+      "name": "Emerald",
+      "vars": {
+        "--color-primary": "#1b6b55",
+        "--color-primary-dark": "#124d3d",
+        "--color-accent": "#d7b45e",
+        "--color-bg": "#f5faf7",
+        "--color-surface": "#ffffff",
+        "--color-ink": "#14261f",
+        "--color-muted": "#53665d",
+        "--color-line": "#d3e4db",
+        "--color-cover": "#0c3328",
+        "--color-on-cover": "#f2e8c6"
+      }
+    },
+    "sand": {
+      "name": "Sand",
+      "vars": {
+        "--color-primary": "#7a5a2e",
+        "--color-primary-dark": "#5b4220",
+        "--color-accent": "#c9a15a",
+        "--color-bg": "#fbf7ef",
+        "--color-surface": "#ffffff",
+        "--color-ink": "#2a2014",
+        "--color-muted": "#6c5e48",
+        "--color-line": "#e8dcc2",
+        "--color-cover": "#3f2d17",
+        "--color-on-cover": "#f7ecd2"
+      }
+    }
+  },
+  "fontPairs": {
+    "refined": {
+      "name": "Refined",
+      "vars": {
+        "--font-heading": "'Marcellus', Georgia, serif",
+        "--font-body": "'Nunito Sans', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "Marcellus",
+        "Nunito Sans:wght@400;600;700"
+      ]
+    },
+    "classic": {
+      "name": "Classic",
+      "vars": {
+        "--font-heading": "'Cormorant Garamond', Georgia, serif",
+        "--font-body": "'Figtree', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "Cormorant Garamond:wght@500;600;700",
+        "Figtree:wght@400;500;700"
+      ]
+    }
+  },
+  "defaults": {
+    "colorPreset": "midnight",
+    "fontPair": "refined"
+  },
+  "licence": "Own design, made for this product, no photographs or music. The star lattice and the arch are drawn from squares, circles and curves. Fonts: Marcellus, Nunito Sans, Cormorant Garamond and Figtree, SIL Open Font Licence, Google Fonts."
+}

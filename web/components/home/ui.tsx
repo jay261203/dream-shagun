@@ -40,11 +40,4 @@ export function Ornament() {
   );
 }
 
-/** The colour looks of the one Marigold design, each with a still picture of the real invitation in that colour. */
-export const COLOUR_LOOKS = [
-  { id: "marigold", name: "Marigold", img: "/previews/marigold-inside.webp", alt: "The journey part of the Marigold invitation in warm orange" },
-  { id: "rose", name: "Rose", img: "/previews/rose-inside.webp", alt: "The journey part of the Marigold invitation in rose pink" },
-  { id: "forest", name: "Forest", img: "/previews/forest-inside.webp", alt: "The journey part of the Marigold invitation in forest green" },
-] as const;
-
 export const COVER = { src: "/previews/marigold-cover.webp", width: 780, height: 1280, alt: "The cover of the Marigold wedding invitation for Meera and Dev, on a field of marigolds, with an Open invitation button" } as const;

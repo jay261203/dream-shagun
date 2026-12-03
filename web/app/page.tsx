@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { DesignCard } from "@/components/home/design-card";
+import { DesignGrid } from "@/components/home/design-grid";
 import { RepliesDemo, ScheduleDemo } from "@/components/home/demos";
 import { COVER, ButtonLink, Ornament, h1, h2, lead, section, wrap } from "@/components/home/ui";
 import { CreditsFooter, SiteHeader, TRY_HREF } from "@/components/site-chrome";
@@ -69,8 +69,8 @@ export default function Home() {
               </div>
               <ButtonLink href="/templates" kind="secondary">Explore all templates</ButtonLink>
             </div>
-            <Suspense fallback={<div className="mt-10 h-[460px] rounded-2xl border border-line bg-white" />}>
-              <DesignCard />
+            <Suspense fallback={<div className="mt-10 h-[520px] rounded-2xl border border-line bg-white" />}>
+              <DesignGrid limit={3} />
             </Suspense>
           </div>
         </section>

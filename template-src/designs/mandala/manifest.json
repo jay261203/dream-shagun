@@ -1,0 +1,99 @@
+{
+  "id": "mandala",
+  "name": "Mandala",
+  "tradition": [
+    "hindu",
+    "sikh"
+  ],
+  "style": "traditional",
+  "languages": [
+    "en"
+  ],
+  "sections": [
+    "cover",
+    "couple",
+    "journey",
+    "events",
+    "rsvp",
+    "guestbook"
+  ],
+  "alwaysOn": [
+    "cover"
+  ],
+  "colorPresets": {
+    "royal": {
+      "name": "Royal",
+      "vars": {
+        "--color-primary": "#7a1f2b",
+        "--color-primary-dark": "#5a1520",
+        "--color-accent": "#d4a64a",
+        "--color-bg": "#fff8ee",
+        "--color-surface": "#ffffff",
+        "--color-ink": "#2a1512",
+        "--color-muted": "#705a52",
+        "--color-line": "#ecd9bf",
+        "--color-cover": "#5a1520",
+        "--color-on-cover": "#fbe9c8"
+      }
+    },
+    "saffron": {
+      "name": "Saffron",
+      "vars": {
+        "--color-primary": "#b34d0a",
+        "--color-primary-dark": "#8a3a06",
+        "--color-accent": "#e8b04a",
+        "--color-bg": "#fffaf0",
+        "--color-surface": "#ffffff",
+        "--color-ink": "#2a1a0e",
+        "--color-muted": "#6f5b48",
+        "--color-line": "#efdcb9",
+        "--color-cover": "#7a3205",
+        "--color-on-cover": "#fdebc8"
+      }
+    },
+    "peacock": {
+      "name": "Peacock",
+      "vars": {
+        "--color-primary": "#0f5c63",
+        "--color-primary-dark": "#0a4348",
+        "--color-accent": "#d9b25b",
+        "--color-bg": "#f6fbfa",
+        "--color-surface": "#ffffff",
+        "--color-ink": "#122426",
+        "--color-muted": "#4f6568",
+        "--color-line": "#d3e2e1",
+        "--color-cover": "#093a40",
+        "--color-on-cover": "#f2e6c2"
+      }
+    }
+  },
+  "fontPairs": {
+    "regal": {
+      "name": "Regal",
+      "vars": {
+        "--font-heading": "'Cinzel', Georgia, serif",
+        "--font-body": "'Mukta', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "Cinzel:wght@400;600",
+        "Mukta:wght@400;500;700"
+      ]
+    },
+    "classic": {
+      "name": "Classic",
+      "vars": {
+        "--font-heading": "'Cormorant Garamond', Georgia, serif",
+        "--font-body": "'Mukta', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "Cormorant Garamond:wght@500;600;700",
+        "Mukta:wght@400;500;700"
+      ]
+    }
+  },
+  "defaults": {
+    "colorPreset": "royal",
+    "fontPair": "regal"
+  },
+  "licence": "Own design, made for this product, no photographs or music. The mandala is drawn from plain circles and curves. Fonts: Cinzel, Cormorant Garamond and Mukta, SIL Open Font Licence, Google Fonts."
+}

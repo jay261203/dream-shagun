@@ -33,7 +33,8 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
         colors={colors}
         fonts={fonts}
         hasMusic={Boolean(manifest.music)}
-        initial={{ color: w.color_preset ?? manifest.defaults.colorPreset, font: w.font_pair ?? manifest.defaults.fontPair, music: w.music_enabled }}
+        motion={manifest.motion ? { openings: manifest.motion.openings, effects: manifest.motion.effects, defaults: manifest.motion.defaults } : null}
+        initial={{ color: w.color_preset ?? manifest.defaults.colorPreset, font: w.font_pair ?? manifest.defaults.fontPair, music: w.music_enabled, openingOn: w.opening_enabled, opening: w.opening_style, effect: w.bg_effect, intensity: w.motion_intensity }}
       />
     </EditorShell>
   );

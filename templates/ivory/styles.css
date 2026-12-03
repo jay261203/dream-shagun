@@ -238,6 +238,36 @@ a { color: var(--color-primary); }
 .gbook select { min-height: 52px; padding: 0 14px; border: 1.5px solid var(--color-line); border-radius: var(--r-field); background: #fff; color: var(--color-ink); font: 17px var(--font-body); }
 @media (prefers-reduced-motion: reduce) { .gift__copy, .gift__open { transition: none !important; } }
 
+/* ---- Motion states shared by the designs (see base.effects.js) ---- */
+.cover.no-motion, .cover.no-motion * { transition: none !important; animation: none !important; }
+body[data-opening="none"] .cover__front { display: none; }
+.cover__skip {
+  position: absolute; top: 14px; left: 14px; z-index: 6; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center;
+  border: 0; border-radius: var(--r-pill); background: transparent; color: inherit; font: 600 14px var(--font-body); opacity: .8;
+  text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+}
+.cover__skip:hover { opacity: 1; }
+.cover.is-open .cover__skip { display: none; }
+.replay { margin-top: 6px; min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--color-muted); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.replay[hidden] { display: none; }
+
+/* Floating petals, only inside the cover's inside panel, paused when it is off screen. */
+.fx-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.fx-petals[data-paused="1"] .fx-petal { animation-play-state: paused; }
+.fx-petal { position: absolute; top: -24px; width: 13px; height: 17px; border-radius: 80% 0 80% 0; background: var(--fx-petal, var(--color-accent)); opacity: .7; animation: fx-fall linear infinite; }
+.fx-petal--1 { width: 10px; height: 14px; background: var(--fx-petal-2, var(--color-primary)); opacity: .5; }
+.fx-petal--2 { width: 16px; height: 20px; border-radius: 50% 0 50% 0; opacity: .55; }
+.cover__inside > *:not(.fx-petals) { position: relative; z-index: 1; }
+@keyframes fx-fall { 0% { transform: translate3d(0, -30px, 0) rotate(0); } 100% { transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(300deg); } }
+/* Confetti: one short burst. */
+.fx-confetti { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+.fx-confetti span { position: absolute; top: 0; border-radius: 2px; }
+
+/* Photo reveal and line drawing: hidden only once the script has switched them on, so nothing is lost without it. */
+.js-reveal [data-photo-reveal] { clip-path: inset(0 0 100% 0); transition: clip-path 1s cubic-bezier(.6, 0, .2, 1); }
+.js-reveal [data-photo-reveal].is-visible { clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) { .fx-petals { display: none; } .js-reveal [data-photo-reveal] { clip-path: none; } }
+
 /* ---- Ivory design ---- */
 /* Ivory: quiet editorial stationery. Thin rules, a light serif, square corners and a lot of paper. */
 :root { --r-btn: 2px; --r-card: 2px; --r-card-lg: 4px; --r-field: 2px; --r-pill: 2px; }
@@ -277,3 +307,42 @@ h2::after { content: ""; display: block; width: 40px; height: 1px; margin: 16px 
 .timeline__date { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: var(--color-muted); }
 .rsvp__event, .gbook, .rsvp--done, .gift__card { box-shadow: none; }
 @media (min-width: 720px) { .block { padding: 88px 24px; } }
+
+/* ---- Function styles (template-src/base.kinds.css), loaded after the design so they win ----
+   Each wedding function gets its own presentation from its kind (haldi, mehendi, sangeet, pheras, reception); anything else
+   keeps the design's own card. Generated from the host's real events: nothing here knows how many functions there are. */
+.event[data-kind]:not([data-kind="other"]) { position: relative; overflow: hidden; padding: 78px 20px 20px; border: 1px solid var(--k-line, var(--color-line)); border-radius: var(--r-card); background: var(--k-bg, var(--color-surface)); color: var(--k-ink, var(--color-ink)); box-shadow: none; }
+.event[data-kind]:not([data-kind="other"])::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 58px; background: var(--k-band); }
+.event[data-kind]:not([data-kind="other"])::after { content: ""; position: absolute; top: 7px; right: 14px; width: 44px; height: 44px; background: var(--k-icon) center / contain no-repeat; }
+.event[data-kind]:not([data-kind="other"]) h3 { color: var(--k-head, var(--color-primary)); }
+.event[data-kind]:not([data-kind="other"]) .event__muted { color: var(--k-muted, var(--color-muted)); }
+.event[data-kind]:not([data-kind="other"]) .btn--line { border-color: var(--k-ink); color: var(--k-ink); }
+.event[data-kind]:not([data-kind="other"]) .btn--line:hover { background: var(--k-ink); color: var(--k-bg); }
+
+.event--haldi {
+  --k-bg: #fffaf0; --k-ink: #3a2a0c; --k-head: #a85a05; --k-muted: #7a6234; --k-line: #f0d9a0;
+  --k-band: radial-gradient(circle, rgba(233, 162, 59, .5) 2.5px, transparent 3.5px) 0 0 / 18px 18px, linear-gradient(135deg, #fff0b8, #ffd966);
+  --k-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%23e9a23b'%3E%3Cellipse cx='24' cy='10' rx='5' ry='9' transform='rotate(0 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='9' transform='rotate(36 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='9' transform='rotate(72 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='9' transform='rotate(108 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='9' transform='rotate(144 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='9' transform='rotate(180 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='9' transform='rotate(216 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='9' transform='rotate(252 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='9' transform='rotate(288 24 24)'/%3E%3Cellipse cx='24' cy='10' rx='5' ry='9' transform='rotate(324 24 24)'/%3E%3C/g%3E%3Cg fill='%23f4c542'%3E%3Cellipse cx='24' cy='12' rx='3.4' ry='6' transform='rotate(0 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='3.4' ry='6' transform='rotate(36 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='3.4' ry='6' transform='rotate(72 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='3.4' ry='6' transform='rotate(108 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='3.4' ry='6' transform='rotate(144 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='3.4' ry='6' transform='rotate(180 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='3.4' ry='6' transform='rotate(216 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='3.4' ry='6' transform='rotate(252 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='3.4' ry='6' transform='rotate(288 24 24)'/%3E%3Cellipse cx='24' cy='12' rx='3.4' ry='6' transform='rotate(324 24 24)'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='5' fill='%23c2570c'/%3E%3C/svg%3E");
+}
+.event--mehendi {
+  --k-bg: #f6fbf3; --k-ink: #1f3322; --k-head: #2f6a3c; --k-muted: #55705a; --k-line: #c9e0c4;
+  --k-band: radial-gradient(circle at 0 100%, transparent 9px, rgba(47, 106, 60, .3) 10px 11.5px, transparent 12.5px) 0 0 / 22px 22px, radial-gradient(circle at 100% 0, transparent 9px, rgba(47, 106, 60, .3) 10px 11.5px, transparent 12.5px) 0 0 / 22px 22px, linear-gradient(135deg, #e3f1df, #bfdcb8);
+  --k-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M8 42 C16 30 26 20 40 8' fill='none' stroke='%233d7a4a' stroke-width='2' stroke-linecap='round'/%3E%3Cg fill='%233d7a4a'%3E%3Cellipse cx='18' cy='32' rx='9' ry='4' transform='rotate(-50 18 32)'/%3E%3Cellipse cx='28' cy='22' rx='9' ry='4' transform='rotate(-50 28 22)'/%3E%3Cellipse cx='36' cy='14' rx='7' ry='3.2' transform='rotate(-50 36 14)'/%3E%3Cellipse cx='14' cy='26' rx='7' ry='3.2' transform='rotate(25 14 26)'/%3E%3Cellipse cx='26' cy='34' rx='7' ry='3.2' transform='rotate(25 26 34)'/%3E%3C/g%3E%3C/svg%3E");
+}
+.event--sangeet {
+  --k-bg: linear-gradient(170deg, #1b2240, #3d2142); --k-ink: #f8eed8; --k-head: #ffd98a; --k-muted: #d9cdb2; --k-line: #5a4a6a;
+  --k-band: radial-gradient(circle at 14px 20px, #ffe3a3 0 2.6px, rgba(255, 217, 138, .35) 3.5px 8px, transparent 9px) 0 0 / 34px 30px, linear-gradient(#10152e, #1b2240);
+  --k-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4 L28 20 L44 24 L28 28 L24 44 L20 28 L4 24 L20 20 Z' fill='%23ffd98a'/%3E%3Ccircle cx='38' cy='9' r='2.4' fill='%23ffd98a'/%3E%3Ccircle cx='9' cy='38' r='2' fill='%23ffd98a'/%3E%3C/svg%3E");
+}
+.event--pheras {
+  --k-bg: #fffaf2; --k-ink: #33231a; --k-head: #a3314b; --k-muted: #755d50; --k-line: #e6c98f;
+  --k-band: radial-gradient(circle at 10px 16px, #e9a23b 0 6px, transparent 7px) 0 0 / 40px 30px, radial-gradient(circle at 30px 16px, #d9506a 0 6px, transparent 7px) 0 0 / 40px 30px, linear-gradient(#fff3d6, #fff3d6);
+  --k-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M4 18 L24 5 L44 18 Z' fill='%23d9506a'/%3E%3Cpath d='M8 18 H40' stroke='%23e9a23b' stroke-width='3'/%3E%3Cg stroke='%23b8863b' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M10 20 V43'/%3E%3Cpath d='M38 20 V43'/%3E%3Cpath d='M24 20 V43' opacity='.5'/%3E%3C/g%3E%3Ccircle cx='24' cy='5' r='2.4' fill='%23e9a23b'/%3E%3C/svg%3E");
+}
+.event--reception {
+  --k-bg: linear-gradient(170deg, #26221d, #3b342b); --k-ink: #f5e9cc; --k-head: #e8cf94; --k-muted: #cdbf9f; --k-line: #6b5d40;
+  --k-band: radial-gradient(circle at 50% 100%, rgba(232, 207, 148, .22), transparent 70%), linear-gradient(#1a1814, #26221d);
+  --k-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 2 V12' stroke='%23d8c08a' stroke-width='2'/%3E%3Cpath d='M8 30 C8 20 40 20 40 30' fill='none' stroke='%23d8c08a' stroke-width='2.4'/%3E%3Cpath d='M12 26 V36 M24 22 V40 M36 26 V36' stroke='%23d8c08a' stroke-width='2'/%3E%3Cg fill='%23fff1c9'%3E%3Ccircle cx='12' cy='40' r='3'/%3E%3Ccircle cx='24' cy='44' r='3.4'/%3E%3Ccircle cx='36' cy='40' r='3'/%3E%3Ccircle cx='8' cy='33' r='2'/%3E%3Ccircle cx='40' cy='33' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* A function of another kind keeps the design's own card, with a small mark so it is not bare. */
+.event--other h3::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; vertical-align: middle; background: var(--color-accent); transform: rotate(45deg); }

@@ -71,7 +71,7 @@ class TestChanges:
     def test_the_answer_never_includes_money_details(self, client, db, owner):
         body = client.patch(url(), json={"story": "x"}, headers=owner).json()
         assert "upi_id" not in body
-        assert set(body) == {"id", "bride_name", "groom_name", "wedding_date", "story", "color_preset", "font_pair", "music_enabled", "gift_mode", "sections_enabled"}
+        assert set(body) == {"id", "bride_name", "groom_name", "wedding_date", "story", "color_preset", "font_pair", "music_enabled", "opening_enabled", "opening_style", "bg_effect", "motion_intensity", "gift_mode", "sections_enabled"}
 
     def test_names_dates_and_story(self, client, db, owner):
         res = client.patch(url(), json={"bride_name": "  Meera Shah ", "groom_name": "Dev", "wedding_date": "2028-03-04", "story": "  Hello  "}, headers=owner)
@@ -93,6 +93,13 @@ class TestChanges:
         client.patch(url(), json={"music_enabled": True}, headers=owner)
         assert row(db)["music_enabled"] is True
 
+    def test_the_opening_effect_and_intensity_can_be_chosen(self, client, db, owner):
+        res = client.patch(url(), json={"opening_enabled": False, "opening_style": "envelope", "bg_effect": "petals", "motion_intensity": "soft"}, headers=owner)
+        assert res.status_code == 200
+        assert (row(db)["opening_enabled"], row(db)["opening_style"], row(db)["bg_effect"], row(db)["motion_intensity"]) == (False, "envelope", "petals", "soft")
+        client.patch(url(), json={"opening_style": "default", "bg_effect": "none", "motion_intensity": "full", "opening_enabled": True}, headers=owner)
+        assert (row(db)["opening_style"], row(db)["bg_effect"], row(db)["motion_intensity"], row(db)["opening_enabled"]) == ("default", "none", "full", True)
+
     def test_sections_keep_page_order_always_include_the_cover_and_drop_repeats(self, client, db, owner):
         client.patch(url(), json={"sections_enabled": ["events", "journey", "events"]}, headers=owner)
         assert row(db)["sections_enabled"] == ["cover", "journey", "events"]
@@ -108,6 +115,7 @@ class TestChanges:
             {"bride_name": ""}, {"bride_name": "   "}, {"groom_name": "x" * 81}, {"wedding_date": "1999-01-01"}, {"wedding_date": "2101-01-01"},
             {"story": "s" * 5001}, {"color_preset": "Not Valid!"}, {"color_preset": "../x"}, {"font_pair": ""},
             {"sections_enabled": ["cover", "admin"]}, {"sections_enabled": "events"}, {"music_enabled": "maybe"}, {"gift_mode": "public"}, {"gift_mode": 3},
+            {"opening_style": "Envelope!"}, {"bg_effect": "../x"}, {"motion_intensity": "extreme"}, {"opening_enabled": "sometimes"},
         ],
     )
     def test_bad_input_is_refused_and_nothing_changes(self, client, db, owner, body):

@@ -3,6 +3,7 @@ import { parse } from "node-html-parser";
 
 import { guestScriptVersion } from "@/lib/guest-script";
 
+import { resolveMotion } from "./motion";
 import { prepare, safeUrl } from "./prepare";
 import type { LoadedTemplate, WeddingData } from "./types";
 
@@ -95,6 +96,9 @@ export function renderWedding(template: LoadedTemplate, data: WeddingData, optio
   const image = safeUrl(data.cover_photo_url);
   const lang = LANG.test(data.languages[0] ?? "") ? data.languages[0] : "en";
 
+  const motion = resolveMotion(manifest, data);
+  const motionAttrs = motion ? ` data-opening="${esc(motion.opening)}" data-effect="${esc(motion.effect)}" data-intensity="${esc(motion.intensity)}"` : "";
+
   return `<!doctype html>
 <html lang="${esc(lang)}">
 <head>
@@ -110,7 +114,7 @@ ${fontLinks}
 <style>:root{color-scheme:light;${cssVars(preset.vars)}${cssVars(pair.vars)}}
 ${rewriteAssets(manifest.id, template.css)}</style>
 </head>
-<body data-wedding="${esc(data.slug)}" data-template="${esc(manifest.id)}">
+<body data-wedding="${esc(data.slug)}" data-template="${esc(manifest.id)}"${motionAttrs}>
 ${body}
 ${template.hasEffects ? `<script src="/t/${esc(manifest.id)}/effects.js?v=${esc(template.effectsVersion ?? "0")}" defer></script>` : ""}
 ${body.includes('data-slot="rsvp"') ? `<script src="/guest/rsvp.js?v=${guestScriptVersion("rsvp")}" defer></script>` : ""}

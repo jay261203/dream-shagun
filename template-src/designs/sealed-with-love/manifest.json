@@ -1,0 +1,136 @@
+{
+  "id": "sealed-with-love",
+  "name": "Sealed With Love",
+  "tradition": [
+    "any"
+  ],
+  "style": "stationery",
+  "languages": [
+    "en"
+  ],
+  "sections": [
+    "cover",
+    "couple",
+    "journey",
+    "events",
+    "rsvp",
+    "guestbook"
+  ],
+  "alwaysOn": [
+    "cover"
+  ],
+  "motion": {
+    "openings": [
+      "envelope"
+    ],
+    "effects": [
+      "petals",
+      "confetti",
+      "none"
+    ],
+    "defaults": {
+      "opening": "envelope",
+      "effect": "petals"
+    }
+  },
+  "colorPresets": {
+    "sage": {
+      "name": "Sage and gold",
+      "vars": {
+        "--color-primary": "#5f7a66",
+        "--color-primary-dark": "#44594a",
+        "--color-accent": "#b89b5e",
+        "--color-bg": "#f8f5ec",
+        "--color-surface": "#fffdf8",
+        "--color-ink": "#26302a",
+        "--color-muted": "#667068",
+        "--color-line": "#dfd9c6",
+        "--color-seal": "#b08a3e",
+        "--color-seal-dark": "#7d5d28",
+        "--seal-hi": "#e2c47e",
+        "--seal-ink": "#fff3cf",
+        "--env-body": "#cdd8c6",
+        "--env-body-2": "#b9c8b1",
+        "--env-flap": "#d8e2d0",
+        "--env-in": "#a3b49c",
+        "--fx-petal": "#b89b5e",
+        "--fx-petal-2": "#7f9a86"
+      }
+    },
+    "blush": {
+      "name": "Blush and gold",
+      "vars": {
+        "--color-primary": "#9a5560",
+        "--color-primary-dark": "#733e47",
+        "--color-accent": "#c2a06a",
+        "--color-bg": "#fbf5f1",
+        "--color-surface": "#fffdf8",
+        "--color-ink": "#2d2022",
+        "--color-muted": "#72605f",
+        "--color-line": "#ecdad4",
+        "--color-seal": "#a4545e",
+        "--color-seal-dark": "#6d2f38",
+        "--seal-hi": "#d98c96",
+        "--seal-ink": "#ffe9e6",
+        "--env-body": "#e6c9c4",
+        "--env-body-2": "#d8b3ad",
+        "--env-flap": "#eed6d1",
+        "--env-in": "#c79d97",
+        "--fx-petal": "#d9a3a8",
+        "--fx-petal-2": "#c2a06a"
+      }
+    },
+    "navy": {
+      "name": "Navy and gold",
+      "vars": {
+        "--color-primary": "#34506b",
+        "--color-primary-dark": "#233a50",
+        "--color-accent": "#b8a36a",
+        "--color-bg": "#f5f6f4",
+        "--color-surface": "#fffdf8",
+        "--color-ink": "#1e2630",
+        "--color-muted": "#5c6670",
+        "--color-line": "#dadfe0",
+        "--color-seal": "#b08a3e",
+        "--color-seal-dark": "#7d5d28",
+        "--seal-hi": "#e2c47e",
+        "--seal-ink": "#fff3cf",
+        "--env-body": "#c6d0da",
+        "--env-body-2": "#b0bdca",
+        "--env-flap": "#d3dce5",
+        "--env-in": "#97a8ba",
+        "--fx-petal": "#b8a36a",
+        "--fx-petal-2": "#6f8aa3"
+      }
+    }
+  },
+  "fontPairs": {
+    "stationery": {
+      "name": "Stationery",
+      "vars": {
+        "--font-heading": "'EB Garamond', Georgia, serif",
+        "--font-body": "'Mulish', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "EB Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500",
+        "Mulish:wght@400;600;700"
+      ]
+    },
+    "script": {
+      "name": "Soft script",
+      "vars": {
+        "--font-heading": "'Cormorant Garamond', Georgia, serif",
+        "--font-body": "'Karla', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "Cormorant Garamond:ital,wght@0,500;0,600;1,500;1,600",
+        "Karla:wght@400;500;700"
+      ]
+    }
+  },
+  "defaults": {
+    "colorPreset": "sage",
+    "fontPair": "stationery"
+  },
+  "licence": "Own design, made for this product, no photographs or music. The envelope, wax seal, paper grain and leaves are drawn in CSS and SVG. Fonts: EB Garamond, Mulish, Cormorant Garamond and Karla, SIL Open Font Licence, Google Fonts."
+}

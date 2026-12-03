@@ -16,7 +16,7 @@
         {{#if date_label}}<p class="timeline__date">{{date_label}}</p>{{/if}}
         <h3>{{title}}</h3>
         {{#if caption}}<p>{{caption}}</p>{{/if}}
-        {{#if photo_url}}<img class="timeline__photo" src="{{photo_url}}" alt="" loading="lazy">{{/if}}
+        {{#if photo_url}}<img class="timeline__photo" src="{{photo_url}}" alt="" loading="lazy" data-photo-reveal>{{/if}}
       </li>
       {{/each}}
     </ol>
@@ -28,7 +28,7 @@
     <h2 data-reveal>Events</h2>
     <div class="events">
       {{#each events}}
-      <article class="event" data-reveal>
+      <article class="event event--{{kind}}" data-kind="{{kind}}" data-reveal>
         <h3>{{name}}</h3>
         <p class="event__when">{{day_name}}, {{date_long}} at {{time}}</p>
         {{#if venue_name}}<p class="event__where">{{venue_name}}</p>{{/if}}
@@ -69,6 +69,7 @@
 
 <footer class="credits">
   <p>Made with {{brand_name}}.</p>
+  <button type="button" class="replay" data-replay hidden>Watch the opening again</button>
 </footer>
 
 </div>

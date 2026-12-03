@@ -8,6 +8,7 @@
   </div>
 
   <div class="cover__front">
+    <a class="cover__skip" href="#details" data-skip>Skip</a>
     <svg class="cover__mandala" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".7"><circle cx="100" cy="100" r="97"/><circle cx="100" cy="100" r="93"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(0 100 100)"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(30 100 100)"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(60 100 100)"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(90 100 100)"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(120 100 100)"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(150 100 100)"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(180 100 100)"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(210 100 100)"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(240 100 100)"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(270 100 100)"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(300 100 100)"/><path d="M100 14 C113 44 113 66 100 92 C87 66 87 44 100 14Z" transform="rotate(330 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(15 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(45 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(75 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(105 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(135 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(165 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(195 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(225 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(255 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(285 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(315 100 100)"/><path d="M100 38 C108 56 108 68 100 82 C92 68 92 56 100 38Z" transform="rotate(345 100 100)"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="12"/></g><g fill="currentColor"><circle cx="100" cy="6" r="2" transform="rotate(0 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(15 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(30 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(45 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(60 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(75 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(90 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(105 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(120 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(135 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(150 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(165 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(180 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(195 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(210 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(225 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(240 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(255 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(270 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(285 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(300 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(315 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(330 100 100)"/><circle cx="100" cy="6" r="2" transform="rotate(345 100 100)"/></g></svg>
     <div class="cover__arch">
       {{#if cover_photo_url}}<img class="cover__photo" src="{{cover_photo_url}}" alt="">{{/if}}
@@ -41,7 +42,7 @@
         {{#if date_label}}<p class="timeline__date">{{date_label}}</p>{{/if}}
         <h3>{{title}}</h3>
         {{#if caption}}<p>{{caption}}</p>{{/if}}
-        {{#if photo_url}}<img class="timeline__photo" src="{{photo_url}}" alt="" loading="lazy">{{/if}}
+        {{#if photo_url}}<img class="timeline__photo" src="{{photo_url}}" alt="" loading="lazy" data-photo-reveal>{{/if}}
       </li>
       {{/each}}
     </ol>
@@ -53,7 +54,7 @@
     <h2 data-reveal>Events</h2>
     <div class="events">
       {{#each events}}
-      <article class="event" data-reveal>
+      <article class="event event--{{kind}}" data-kind="{{kind}}" data-reveal>
         <h3>{{name}}</h3>
         <p class="event__when">{{day_name}}, {{date_long}} at {{time}}</p>
         {{#if venue_name}}<p class="event__where">{{venue_name}}</p>{{/if}}
@@ -94,6 +95,7 @@
 
 <footer class="credits">
   <p>Made with {{brand_name}}.</p>
+  <button type="button" class="replay" data-replay hidden>Watch the opening again</button>
 </footer>
 
 </div>

@@ -30,12 +30,13 @@ describe.each(designs)("the %s design", (id) => {
     expect(read(out, "template.html")).toBe(read(src, "designs", id, "cover.html") + read(src, "base.sections.html"));
     expect(read(out, "styles.css")).toContain(read(src, "base.css"));
     expect(read(out, "styles.css")).toContain(read(src, "designs", id, "design.css"));
+    expect(read(out, "styles.css")).toContain(read(src, "base.kinds.css"));
     expect(read(out, "effects.js")).toBe(read(src, "base.effects.js"));
   });
 
   it("has the hooks the app and the shared scripts need", async () => {
     const t = await loadTemplate(id);
-    for (const hook of ["data-cover", "data-open", 'data-section="cover"', 'data-section="events"', 'data-slot="rsvp"', 'data-slot="guestbook"', 'data-slot="countdown"', "data-share", "{{gift_url}}", "data-music-button"]) {
+    for (const hook of ["data-cover", "data-open", 'data-section="cover"', 'data-section="events"', 'data-slot="rsvp"', 'data-slot="guestbook"', 'data-slot="countdown"', "data-share", "{{gift_url}}", "data-music-button", "data-skip", "data-replay"]) {
       expect(t.html, hook).toContain(hook);
     }
     for (const cls of [".rsvp__event", ".gbook", ".gift__card", ".sharelink", ".music", ".sr-only", ".credits"]) expect(t.css, cls).toContain(cls);
@@ -43,6 +44,13 @@ describe.each(designs)("the %s design", (id) => {
     expect(Object.keys(t.manifest.colorPresets).length).toBeGreaterThanOrEqual(3);
     for (const [key, preset] of Object.entries(t.manifest.colorPresets)) for (const v of REQUIRED_VARS) expect(preset.vars[v], `${key} ${v}`).toBeTruthy();
     expect(t.manifest.licence).toMatch(/Own design/);
+    // a template that declares motion settings must give the editor something coherent to offer
+    if (t.manifest.motion) {
+      expect(t.html).toContain("data-opening-ms");
+      expect(t.manifest.motion.effects).toContain("none");
+      expect(t.manifest.motion.effects).toContain(t.manifest.motion.defaults.effect);
+      expect(t.manifest.motion.openings).toContain(t.manifest.motion.defaults.opening);
+    }
   });
 
   it("renders in every colour and font, with the names and no leftover template code", async () => {
@@ -56,6 +64,18 @@ describe.each(designs)("the %s design", (id) => {
         expect(html).not.toMatch(/\{\{|\}\}/);
         expect(html).not.toContain("<script src=\"http");
       }
+    }
+  });
+
+  it("tells the motion engine what the host chose, and falls back to the template's defaults for anything unsupported", async () => {
+    const t = await loadTemplate(id);
+    const html = renderWedding(t, { ...wedding, opening_enabled: false, bg_effect: "snow", motion_intensity: "soft" }, { origin: "https://gatherbell.example" });
+    if (t.manifest.motion) {
+      expect(html).toContain('data-opening="none"');
+      expect(html).toContain(`data-effect="${t.manifest.motion.defaults.effect}"`);
+      expect(html).toContain('data-intensity="soft"');
+    } else {
+      expect(html).not.toMatch(/<body[^>]*data-opening=/);
     }
   });
 

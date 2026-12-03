@@ -236,3 +236,33 @@ a { color: var(--color-primary); }
 .gift__empty { padding: 28px 0; }
 .gbook select { min-height: 52px; padding: 0 14px; border: 1.5px solid var(--color-line); border-radius: var(--r-field); background: #fff; color: var(--color-ink); font: 17px var(--font-body); }
 @media (prefers-reduced-motion: reduce) { .gift__copy, .gift__open { transition: none !important; } }
+
+/* ---- Motion states shared by the designs (see base.effects.js) ---- */
+.cover.no-motion, .cover.no-motion * { transition: none !important; animation: none !important; }
+body[data-opening="none"] .cover__front { display: none; }
+.cover__skip {
+  position: absolute; top: 14px; left: 14px; z-index: 6; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center;
+  border: 0; border-radius: var(--r-pill); background: transparent; color: inherit; font: 600 14px var(--font-body); opacity: .8;
+  text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+}
+.cover__skip:hover { opacity: 1; }
+.cover.is-open .cover__skip { display: none; }
+.replay { margin-top: 6px; min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--color-muted); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.replay[hidden] { display: none; }
+
+/* Floating petals, only inside the cover's inside panel, paused when it is off screen. */
+.fx-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.fx-petals[data-paused="1"] .fx-petal { animation-play-state: paused; }
+.fx-petal { position: absolute; top: -24px; width: 13px; height: 17px; border-radius: 80% 0 80% 0; background: var(--fx-petal, var(--color-accent)); opacity: .7; animation: fx-fall linear infinite; }
+.fx-petal--1 { width: 10px; height: 14px; background: var(--fx-petal-2, var(--color-primary)); opacity: .5; }
+.fx-petal--2 { width: 16px; height: 20px; border-radius: 50% 0 50% 0; opacity: .55; }
+.cover__inside > *:not(.fx-petals) { position: relative; z-index: 1; }
+@keyframes fx-fall { 0% { transform: translate3d(0, -30px, 0) rotate(0); } 100% { transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(300deg); } }
+/* Confetti: one short burst. */
+.fx-confetti { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+.fx-confetti span { position: absolute; top: 0; border-radius: 2px; }
+
+/* Photo reveal and line drawing: hidden only once the script has switched them on, so nothing is lost without it. */
+.js-reveal [data-photo-reveal] { clip-path: inset(0 0 100% 0); transition: clip-path 1s cubic-bezier(.6, 0, .2, 1); }
+.js-reveal [data-photo-reveal].is-visible { clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) { .fx-petals { display: none; } .js-reveal [data-photo-reveal] { clip-path: none; } }

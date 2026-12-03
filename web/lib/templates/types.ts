@@ -21,6 +21,8 @@ export type Manifest = {
   fontPairs: Record<string, FontPair>;
   defaults: { colorPreset: string; fontPair: string };
   music?: { src: string; licence: string };
+  /** What the template's motion engine supports, so the editor only offers combinations that work. Absent: no motion settings. */
+  motion?: { openings: string[]; effects: string[]; defaults: { opening: string; effect: string } };
   licence: string;
   /** A picture under assets/ shown on the gallery card. */
   preview?: string;
@@ -73,6 +75,11 @@ export type WeddingData = {
   music_url: string | null;
   /** False when the family turned the music off. Missing counts as on. */
   music_enabled?: boolean;
+  /** Motion choices (see Manifest.motion). Missing means the template's own defaults. */
+  opening_enabled?: boolean;
+  opening_style?: string;
+  bg_effect?: string;
+  motion_intensity?: "soft" | "full";
   sections_enabled: string[];
   languages: string[];
   blessings_enabled: boolean;

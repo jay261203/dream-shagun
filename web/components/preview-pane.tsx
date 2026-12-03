@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { PREVIEW_EVENT } from "@/lib/preview-bus";
+import { PREVIEW_EVENT, REPLAY_EVENT } from "@/lib/preview-bus";
 
 /**
  * A phone-sized view of the invitation as it is saved right now. Editors announce each save and this redraws.
@@ -14,8 +14,16 @@ export function PreviewPane({ weddingId }: { weddingId: string }) {
 
   useEffect(() => {
     const redraw = () => setVersion((v) => v + 1);
+    const replay = () => {
+      setOpen(true);
+      redraw();
+    };
     window.addEventListener(PREVIEW_EVENT, redraw);
-    return () => window.removeEventListener(PREVIEW_EVENT, redraw);
+    window.addEventListener(REPLAY_EVENT, replay);
+    return () => {
+      window.removeEventListener(PREVIEW_EVENT, redraw);
+      window.removeEventListener(REPLAY_EVENT, replay);
+    };
   }, []);
 
   return (

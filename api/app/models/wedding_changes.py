@@ -20,6 +20,10 @@ class WeddingChanges(BaseModel):
     color_preset: str | None = Field(default=None, min_length=1, max_length=40, pattern=_CODE)
     font_pair: str | None = Field(default=None, min_length=1, max_length=40, pattern=_CODE)
     music_enabled: bool | None = None
+    opening_enabled: bool | None = None
+    opening_style: str | None = Field(default=None, min_length=1, max_length=40, pattern=_CODE)
+    bg_effect: str | None = Field(default=None, min_length=1, max_length=40, pattern=_CODE)
+    motion_intensity: Literal["soft", "full"] | None = None
     gift_mode: Literal["off", "link", "private"] | None = None
     sections_enabled: list[str] | None = Field(default=None, max_length=len(KNOWN_SECTIONS))
 

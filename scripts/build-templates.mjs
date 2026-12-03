@@ -16,7 +16,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = path.join(root, "template-src");
 const read = (...p) => readFileSync(path.join(src, ...p), "utf8");
 
-const base = { css: read("base.css"), sections: read("base.sections.html"), effects: read("base.effects.js") };
+const base = { kinds: read("base.kinds.css"), css: read("base.css"), sections: read("base.sections.html"), effects: read("base.effects.js") };
 const designs = readdirSync(path.join(src, "designs"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
 
 for (const id of designs) {
@@ -25,7 +25,7 @@ for (const id of designs) {
   const manifest = JSON.parse(read("designs", id, "manifest.json"));
   if (manifest.id !== id) throw new Error(`${id}: manifest id is ${manifest.id}`);
   writeFileSync(path.join(out, "template.html"), read("designs", id, "cover.html") + base.sections);
-  writeFileSync(path.join(out, "styles.css"), `/* ${manifest.name}: built by scripts/build-templates.mjs from template-src/. Edit the sources, not this file. */\n${base.css}\n/* ---- ${manifest.name} design ---- */\n${read("designs", id, "design.css")}`);
+  writeFileSync(path.join(out, "styles.css"), `/* ${manifest.name}: built by scripts/build-templates.mjs from template-src/. Edit the sources, not this file. */\n${base.css}\n/* ---- ${manifest.name} design ---- */\n${read("designs", id, "design.css")}\n${base.kinds}`);
   writeFileSync(path.join(out, "effects.js"), base.effects);
   writeFileSync(path.join(out, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
   console.log(`built templates/${id}`);

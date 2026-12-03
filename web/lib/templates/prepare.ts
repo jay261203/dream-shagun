@@ -64,6 +64,9 @@ export function prepare(data: WeddingData) {
   const dated = events.filter((e) => e.iso);
   const firstEvent = dated.reduce<(typeof dated)[number] | undefined>((a, e) => (!a || (e.iso as string) < (a.iso as string) ? e : a), undefined);
   const title = `${data.bride_name} & ${data.groom_name}`;
+  // Two letters for a wax seal or a monogram: the first letter of each name.
+  const initial = (name: string) => (Array.from(name.trim())[0] ?? "").toUpperCase();
+  const monogram = `${initial(data.bride_name)}${initial(data.groom_name)}`;
   const date_long = longDate(data.wedding_date) ?? firstEvent?.date_long ?? null;
 
   // Everything the reply form needs, as one piece of text for the page to hand to its script.
@@ -87,6 +90,9 @@ export function prepare(data: WeddingData) {
     bride_name: data.bride_name,
     groom_name: data.groom_name,
     title,
+    monogram,
+    bride_initial: initial(data.bride_name),
+    groom_initial: initial(data.groom_name),
     story: data.story,
     date_long,
     cover_photo_url: safeUrl(data.cover_photo_url),

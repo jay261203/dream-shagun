@@ -63,6 +63,19 @@ export function parseManifest(raw: unknown, expectedId: string): Manifest {
     fail(expectedId, "preview must be an image path under assets/");
   }
 
+  const motionRaw = m.motion as { openings?: unknown; effects?: unknown; defaults?: { opening?: unknown; effect?: unknown } } | undefined;
+  let motion: Manifest["motion"];
+  if (motionRaw) {
+    const openings = strings(expectedId, motionRaw.openings, "motion.openings");
+    const effects = strings(expectedId, motionRaw.effects, "motion.effects");
+    const word = /^[a-z0-9-]{1,40}$/;
+    if (![...openings, ...effects].every((v) => word.test(v))) fail(expectedId, "motion names are lowercase letters, numbers and dashes");
+    const d = motionRaw.defaults;
+    if (typeof d?.opening !== "string" || !openings.includes(d.opening)) fail(expectedId, "motion.defaults.opening must be one of motion.openings");
+    if (typeof d?.effect !== "string" || !effects.includes(d.effect)) fail(expectedId, "motion.defaults.effect must be one of motion.effects");
+    motion = { openings, effects, defaults: { opening: d.opening, effect: d.effect } };
+  }
+
   const music = m.music as { src?: unknown; licence?: unknown } | undefined;
 
   return {
@@ -76,6 +89,7 @@ export function parseManifest(raw: unknown, expectedId: string): Manifest {
     colorPresets,
     fontPairs,
     defaults: { colorPreset: defaults.colorPreset, fontPair: defaults.fontPair },
+    motion,
     music: music && typeof music.src === "string" && typeof music.licence === "string" ? { src: music.src, licence: music.licence } : undefined,
     licence: m.licence,
     preview: typeof m.preview === "string" ? m.preview : undefined,

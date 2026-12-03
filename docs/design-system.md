@@ -22,9 +22,11 @@ not UI chrome.
 - **Phone first.** Every screen is designed at 390 px wide, then widened. 48 px tap targets. The editor's phone preview
   stays beside the form on wide screens.
 
-Decided 28 Nov 2026 (DS-35): the owner chose direction D, a mix of concepts B and C (`docs/home-concepts/`). Product
-tokens: linen paper #F3F1EC, surface #E6E2D9, ink #1D2530, muted #5A6270, one harbour-blue accent #2C5877, a dark
-ground #1D2530 for the close; Chivo for everything. Set in `web/app/globals.css`; templates keep their own colours.
+Revised 3 Dec 2026 from the owner's brand notes (supersedes the 28 Nov harbour-blue and Chivo tokens; the home
+layout of direction D stays). Tokens: paper #F7F4EC, sage #DDE4D8 and surface #E9EADF for quiet grounds, ink #202722,
+muted #566057, forest #243D32 as the one accent and the dark close, antique gold #C19B63 and terracotta #B76E55 for small
+decoration only. Type: Fraunces for marketing headings (home, templates, features, the name), DM Sans for everything
+else; the editor, forms and dashboard stay sans. Set in `web/app/globals.css`; templates keep their own colours.
 
 ## Token layers
 

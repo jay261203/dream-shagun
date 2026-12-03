@@ -1,22 +1,27 @@
 @import "tailwindcss";
 
-/* Product colours and type (DS-35, the owner's chosen direction D, 28 Nov 2026): warm linen paper, near-black blue ink,
-   one harbour-blue accent for the one main action on a screen, Chivo for everything. Invitation templates keep their
-   own colours and fonts. */
+/* Product colours and type (28 Nov 2026 direction D, revised 3 Dec 2026 with the owner's brand notes): warm paper,
+   deep forest green for the one main action and the brand, sage for quiet surfaces, antique gold for small
+   decoration. Fraunces for the marketing headings, DM Sans for everything else. Invitation templates keep their own
+   colours and fonts. */
 @theme inline {
-  --color-paper: #f3f1ec;
-  --color-surface: #e6e2d9;
-  --color-ink: #1d2530;
-  --color-muted: #5a6270;
-  --color-line: #d4d0c8;
-  --color-field: #9aa0a8;
-  --color-accent: #2c5877;
-  --color-accent-dark: #1f4560;
-  --color-night: #1d2530;
-  --color-night-ink: #f3f1ec;
-  --color-night-muted: #a9aeb5;
+  --color-paper: #f7f4ec;
+  --color-surface: #e9eadf;
+  --color-sage: #dde4d8;
+  --color-ink: #202722;
+  --color-muted: #566057;
+  --color-line: #d9d8cb;
+  --color-field: #9a9f96;
+  --color-accent: #243d32;
+  --color-accent-dark: #182a22;
+  --color-gold: #c19b63;
+  --color-terracotta: #b76e55;
+  --color-night: #243d32;
+  --color-night-ink: #f7f4ec;
+  --color-night-muted: #b9c4bb;
   --color-danger: #b3261e;
-  --font-sans: var(--font-chivo), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -30,14 +35,6 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
-}
-
-/* The home page's row of event names: it moves slowly sideways, pauses on hover or with its button, and wraps into a
-   still row under reduced motion. */
-@keyframes marquee {
-  to {
-    transform: translateX(calc(-50% - 32px));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

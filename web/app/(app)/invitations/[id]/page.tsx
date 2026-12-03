@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import { StatTile, StatusPill, btnPrimary, btnQuiet, card } from "@/components/app-ui";
 import { CopyLink } from "@/components/copy-link";
-import { WorkspaceHeader, WorkspaceShell } from "@/components/workspace";
+import { WorkspaceShell } from "@/components/workspace";
 import { pageTitle } from "@/lib/brand";
 import { loadEditorWedding } from "@/lib/editor-context";
 import { countsByEvent, type ReplyRow } from "@/lib/replies";
@@ -15,7 +15,6 @@ export const metadata: Metadata = { title: pageTitle("Overview") };
 export default function OverviewPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <WorkspaceHeader />
       <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading...</main>}>
         <Content params={params} />
       </Suspense>

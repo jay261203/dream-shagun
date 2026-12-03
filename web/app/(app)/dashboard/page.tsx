@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { StatusPill, btnPrimary, btnQuiet } from "@/components/app-ui";
-import { WorkspaceHeader } from "@/components/workspace";
 import { pageTitle } from "@/lib/brand";
 import { type MyInvitation, loadMyInvitations } from "@/lib/my-invitations";
 import { createClient } from "@/lib/supabase/server";
@@ -33,7 +32,6 @@ function shortDate(value: string | null): string | null {
 export default function DashboardPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <>
-      <WorkspaceHeader />
       <main className="mx-auto flex w-full max-w-[1000px] flex-1 flex-col gap-5 px-5 py-6 sm:px-8 sm:py-8">
         <Suspense fallback={<p className="text-muted">Loading your invitations...</p>}>
           <Invitations searchParams={searchParams} />

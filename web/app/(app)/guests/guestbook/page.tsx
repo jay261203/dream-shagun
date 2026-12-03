@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { GuestsShell } from "@/components/guests-shell";
-import { WorkspaceHeader } from "@/components/workspace";
 import { pageTitle } from "@/lib/brand";
 import { invitationNames, loadMyInvitations } from "@/lib/my-invitations";
 import { createClient } from "@/lib/supabase/server";
@@ -15,7 +14,7 @@ const when = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: 
 
 export default function GuestbookPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <Suspense fallback={<><WorkspaceHeader /><main className="flex-1 px-5 py-16 text-center text-muted">Loading messages...</main></>}>
+    <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading messages...</main>}>
       <Content searchParams={searchParams} />
     </Suspense>
   );

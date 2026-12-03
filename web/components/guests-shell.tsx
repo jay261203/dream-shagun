@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { WorkspaceHeader } from "@/components/workspace";
 import { type MyInvitation, invitationNames } from "@/lib/my-invitations";
 
 const TABS = [
@@ -33,7 +32,6 @@ export function GuestsShell({ active, invitations, selected, children }: Props) 
   );
   return (
     <>
-      <WorkspaceHeader />
       <main className="mx-auto flex w-full max-w-[1100px] flex-1 flex-col gap-5 px-5 py-6 sm:px-8 sm:py-8">
         <div>
           <h1 className="font-display text-4xl tracking-tight">Guests</h1>

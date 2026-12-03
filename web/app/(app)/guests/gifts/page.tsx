@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { GuestsShell } from "@/components/guests-shell";
-import { WorkspaceHeader } from "@/components/workspace";
 import { pageTitle } from "@/lib/brand";
 import { GIFT_COLUMNS, type GiftRow } from "@/lib/gifts";
 import { loadMyInvitations } from "@/lib/my-invitations";
@@ -16,7 +15,7 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export default function GiftsPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <Suspense fallback={<><WorkspaceHeader /><main className="flex-1 px-5 py-16 text-center text-muted">Loading the register...</main></>}>
+    <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading the register...</main>}>
       <Content searchParams={searchParams} />
     </Suspense>
   );

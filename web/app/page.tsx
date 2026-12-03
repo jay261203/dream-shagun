@@ -212,7 +212,7 @@ export default function Home() {
           <p aria-hidden="true" className="mt-16 overflow-hidden whitespace-nowrap text-[19vw] leading-[1.05] tracking-[-0.045em] lg:text-[16vw]">{brand.name}</p>
           <div className="mt-12 grid gap-8 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <Logo className="[&>span]:border-night-ink" />
+              <Logo onDark />
               <p className="mt-2 text-night-muted">Invitations with replies per event.</p>
             </div>
             {[

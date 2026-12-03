@@ -86,6 +86,11 @@ describe("the music switch", () => {
     const render = (extra: Partial<WeddingData>) => renderWedding(template, { ...sample, ...extra }, { origin: "https://gatherbell.example" });
     expect(render({})).toContain("data-music-button");
     expect(render({ music_enabled: true })).toContain("data-music-button");
+    // it starts by itself and can be stopped: the button offers Play and Pause, the track loads ahead, and it is never "tap to play"
+    const on = render({});
+    expect(on).toContain(">Play music</button>");
+    expect(on).toContain('preload="auto"');
+    expect(on).not.toContain("Tap to play");
     const off = render({ music_enabled: false });
     expect(off).not.toContain("data-music-button");
     expect(off).not.toContain("<audio");

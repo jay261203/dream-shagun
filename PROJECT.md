@@ -61,7 +61,7 @@ templates/<template-id>/
 **Dynamic effects, with limits**
 
 - Opening animation, scroll-reveal, countdown, floating petals or lights, and a music button.
-- Music never starts by itself with sound; browsers block that. Show a "Tap to play music" button.
+- Music starts by itself and the guest can stop it (changed 3 Dec 2026 at the owner's request). Browsers block sound until the guest touches the page, so it tries at once and otherwise starts on the first tap; the Pause button is always on screen, a guest who stopped it is never restarted, and previews inside our own pages stay quiet. The family can switch music off for the whole invitation.
 - Honour the phone's reduced-motion setting, and keep the first load light (aim under about 1.5 MB) because guests open it on mobile data.
 - `effects.js` may not call any outside server.
 

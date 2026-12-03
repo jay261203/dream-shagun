@@ -1,14 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
 import { currentClaims } from "@/lib/supabase/server";
 import { brand } from "@/lib/brand";
 
-/** The ring mark and the name, as in the header and the footer. */
-export function Logo({ className = "" }: { className?: string }) {
+/** The bell mark to the left of the name, in the header and the footer. On a dark ground it sits on a cream tile. */
+export function Logo({ onDark = false }: { onDark?: boolean }) {
   return (
-    <Link href="/" className={`inline-flex min-h-12 items-center gap-2.5 text-xl font-medium tracking-tight ${className}`}>
-      <span aria-hidden="true" className="size-[18px] rounded-full border-[4.5px] border-accent" />
+    <Link href="/" className="inline-flex min-h-12 items-center gap-2.5 text-xl font-medium tracking-tight">
+      <span className={onDark ? "flex size-10 items-center justify-center rounded-xl bg-night-ink" : "flex size-10 items-center justify-center"}>
+        <Image src="/brand/gatherbell-mark.png" alt="" width={144} height={144} unoptimized className={onDark ? "size-8" : "size-10"} />
+      </span>
       {brand.name}
     </Link>
   );

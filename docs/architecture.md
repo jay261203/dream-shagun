@@ -169,7 +169,7 @@ templates/<id>/
 - **Sections**: `<section data-section="journey">` so the editor can switch them on or off.
 - **Slots**: `<div data-slot="rsvp">` is filled by our React components, so RSVP and blessing behave the same in every template.
 - **Themes**: each colour preset or font pair only sets CSS variables.
-- **Limits**: music never autoplays with sound; reduced-motion is honoured; first load stays light for mobile data; `effects.js` may not call any outside server.
+- **Limits**: music starts by itself and the guest can stop it (browsers hold the sound until the first tap, so it starts then; a stopped track is never restarted; previews inside our own pages stay quiet); reduced-motion is honoured; first load stays light for mobile data; `effects.js` may not call any outside server.
 
 ## 8. Security and privacy rules in the architecture
 

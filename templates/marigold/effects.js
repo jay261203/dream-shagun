@@ -74,30 +74,63 @@
     }
   }
 
-  // Music: a button the guest taps. Never plays by itself.
+  // Music: it starts by itself and the guest can stop it. Browsers refuse sound until the guest has touched the page, so we
+  // try at once and, if the browser says no, start on the guest's first tap or key press (usually "Open invitation").
+  // A guest who stops it, with the button or the phone's own controls, is never started again. Previews inside our own
+  // pages (the editor, the home page) are framed and stay quiet until their button is pressed.
   var button = doc.querySelector("[data-music-button]");
   var audio = doc.querySelector("[data-music]");
   if (button && audio) {
+    var framed = window.self !== window.top;
+    var stopped = false;       // the guest stopped it: leave it stopped
+    var leaving = false;       // we paused it because the page went to the background
     var showPlaying = function (playing) {
       button.setAttribute("aria-pressed", playing ? "true" : "false");
-      button.textContent = playing ? "Pause music" : "Tap to play music";
+      button.textContent = playing ? "Pause music" : "Play music";
     };
     // The button follows the audio, whatever stopped it (the button, the phone's media controls, the end of the file).
     audio.addEventListener("play", function () { showPlaying(true); });
-    audio.addEventListener("pause", function () { showPlaying(false); });
+    audio.addEventListener("pause", function () {
+      showPlaying(false);
+      if (!leaving && doc.visibilityState === "visible") stopped = true;
+    });
+
+    var gestures = ["pointerup", "click", "keydown", "touchend"];
+    var drop = function () { gestures.forEach(function (name) { doc.removeEventListener(name, onGesture, true); }); };
+    var start = function () {
+      if (stopped || !audio.paused) return;
+      var tried = audio.play();
+      if (tried && tried.then) tried.then(drop, function () { /* blocked until the guest touches the page */ });
+    };
+    var onGesture = function (event) {
+      if (button.contains(event.target)) return;   // the button decides for itself
+      start();
+    };
 
     button.addEventListener("click", function () {
       if (audio.paused) {
+        stopped = false;
         audio.play().catch(function () { /* the browser said no; the button stays as it is */ });
       } else {
         audio.pause();
       }
     });
 
-    // Music never carries on in the background: switching tabs, locking the phone or leaving the page stops it.
-    // The guest taps again to resume, so it can never start by surprise.
-    var stopInBackground = function () { if (!audio.paused) audio.pause(); };
-    doc.addEventListener("visibilitychange", function () { if (doc.visibilityState === "hidden") stopInBackground(); });
-    window.addEventListener("pagehide", stopInBackground);
+    // Switching tabs, locking the phone or leaving the page stops it; coming back starts it again unless the guest stopped it.
+    doc.addEventListener("visibilitychange", function () {
+      if (doc.visibilityState === "hidden") {
+        leaving = true;
+        if (!audio.paused) audio.pause();
+        leaving = false;
+      } else if (!framed) {
+        start();
+      }
+    });
+    window.addEventListener("pagehide", function () { leaving = true; if (!audio.paused) audio.pause(); });
+
+    if (!framed) {
+      gestures.forEach(function (name) { doc.addEventListener(name, onGesture, true); });
+      start();
+    }
   }
 })();

@@ -67,3 +67,16 @@ screen restyles these by hand with long utility strings; they become small React
 3. Create, dashboard and editor on the components.
 4. Occasion-specific templates (birthday, baby shower, anniversary, corporate), each a data folder.
 5. Global: time zone per invitation, currency-neutral gifts, translations (see `PROJECT.md`).
+
+
+## Token layers in the signed-in app (3 Dec 2026)
+
+Three layers, in `web/app/globals.css` and `web/components/app-ui.tsx`:
+
+- **Primitive** (raw values): paper, sage, ink, forest, gold, terracotta, and the greens, ambers and reds behind statuses.
+- **Semantic** (what a colour means): `accent` (the one main action), `ok`, `warn` and `bad` (each a background and an ink
+  colour for statuses), `line`, `muted`. A status is always a `StatusPill` with one of these tones, never a hex value.
+- **Component**: `--radius-card`, `--radius-control`, and the shared `StatusPill`, `StatTile`, `btnPrimary`, `btnQuiet` and
+  `card`. One screen has one `btnPrimary`.
+
+Rows over cards for lists the host scans (invitations, replies); cards for things with a few facts (overview panels).

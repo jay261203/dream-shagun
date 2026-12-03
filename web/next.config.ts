@@ -17,9 +17,12 @@ const nextConfig: NextConfig = {
   // Replies, messages and the gift register moved out of the editor into the guests area (28 Nov 2026). Old links,
   // bookmarks and emails keep working; the guests area itself opens on its replies.
   async redirects() {
-    return [
-      { source: "/editor/:id/:tab(replies|messages|gifts)", destination: "/invitations/:id/:tab", permanent: true },
-    ];
+    // Replies, messages and gifts moved out of the editor and then out of the invitation into the Guests area (3 Dec 2026).
+    const tabs = { replies: "/guests", messages: "/guests/guestbook", gifts: "/guests/gifts" } as const;
+    return Object.entries(tabs).flatMap(([tab, to]) => [
+      { source: `/editor/:id/${tab}`, destination: `${to}?invitation=:id`, permanent: true },
+      { source: `/invitations/:id/${tab}`, destination: `${to}?invitation=:id`, permanent: true },
+    ]);
   },
   partialPrefetching: true,
   turbopack: {

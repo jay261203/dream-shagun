@@ -20,6 +20,16 @@
   --color-night-ink: #f7f4ec;
   --color-night-muted: #b9c4bb;
   --color-danger: #b3261e;
+  /* Semantic layer: what a colour means, so a status looks the same on every screen. */
+  --color-ok-bg: #e1f0e4;
+  --color-ok-ink: #1b4a2a;
+  --color-warn-bg: #fbe9d6;
+  --color-warn-ink: #7a3d0c;
+  --color-bad-bg: #f8e0dc;
+  --color-bad-ink: #8a1f15;
+  /* Component layer: the shape shared by cards and rows in the signed-in app. */
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }

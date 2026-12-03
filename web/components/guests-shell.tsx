@@ -1,16 +1,64 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { WorkspaceShell, type WorkspaceKey } from "@/components/workspace";
+import { WorkspaceHeader } from "@/components/workspace";
+import { type MyInvitation, invitationNames } from "@/lib/my-invitations";
 
-export type GuestsTab = Extract<WorkspaceKey, "replies" | "messages" | "gifts">;
+const TABS = [
+  { key: "replies", label: "Replies", path: "/guests" },
+  { key: "guestbook", label: "Guestbook", path: "/guests/guestbook" },
+  { key: "gifts", label: "Gift register", path: "/guests/gifts" },
+] as const;
 
-type Props = { weddingId: string; names: string; status: string; active: GuestsTab; children: ReactNode };
+export type GuestsTab = (typeof TABS)[number]["key"];
 
-/** The guest pages (replies, guestbook, gift register): the workspace at full width, no preview beside lists. */
-export function GuestsShell({ weddingId, names, status, active, children }: Props) {
+type Props = {
+  active: GuestsTab;
+  invitations: MyInvitation[];
+  /** The chosen invitation's id, or null for all of them (not offered for the gift register). */
+  selected: string | null;
+  children: ReactNode;
+};
+
+/**
+ * The Guests area: everything guests sent back, across all of the host's invitations, kept apart from managing one
+ * invitation. Tabs choose what to look at; the chips choose which invitation.
+ */
+export function GuestsShell({ active, invitations, selected, children }: Props) {
+  const path = TABS.find((t) => t.key === active)?.path ?? "/guests";
+  const chip = (href: string, label: string, on: boolean) => (
+    <Link key={href} href={href} aria-current={on ? "true" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-4 text-[15px] ${on ? "border-accent bg-accent font-medium text-white" : "border-line bg-white hover:bg-surface"}`}>
+      {label}
+    </Link>
+  );
   return (
-    <WorkspaceShell weddingId={weddingId} names={names} status={status} active={active}>
-      {children}
-    </WorkspaceShell>
+    <>
+      <WorkspaceHeader />
+      <main className="mx-auto flex w-full max-w-[1100px] flex-1 flex-col gap-5 px-5 py-6 sm:px-8 sm:py-8">
+        <div>
+          <h1 className="font-display text-4xl tracking-tight">Guests</h1>
+          <p className="mt-1 text-[15px] text-muted">Everything your guests sent back. Only the people managing an invitation can see it.</p>
+        </div>
+        <nav aria-label="Guests" className="-mb-2 flex gap-1 overflow-x-auto border-b border-line">
+          {TABS.map((t) => (
+            <Link
+              key={t.key}
+              href={selected ? `${t.path}?invitation=${selected}` : t.path}
+              aria-current={t.key === active ? "page" : undefined}
+              className={`-mb-px inline-flex min-h-11 shrink-0 items-center border-b-2 px-4 text-[15px] ${t.key === active ? "border-accent font-medium" : "border-transparent text-muted hover:text-ink"}`}
+            >
+              {t.label}
+            </Link>
+          ))}
+        </nav>
+        {invitations.length > 1 || (active === "gifts" && invitations.length > 0) ? (
+          <div role="group" aria-label="Invitation" className="flex flex-wrap gap-2">
+            {active === "gifts" ? null : chip(path, "All invitations", selected === null)}
+            {invitations.map((w) => chip(`${path}?invitation=${w.id}`, invitationNames(w), selected === w.id))}
+          </div>
+        ) : null}
+        {children}
+      </main>
+    </>
   );
 }

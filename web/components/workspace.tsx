@@ -1,15 +1,16 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
+import { AppNav } from "@/components/app-nav";
 import { PreviewPane } from "@/components/preview-pane";
 import { Logo } from "@/components/site-chrome";
 import { createClient } from "@/lib/supabase/server";
 
-/* The host's workspace: one bar and one sidebar for everything about an invitation, so editing, events, replies and
-   guest messages feel like one place (3 Dec 2026). Only modules that exist are listed; the gift register appears only
-   when the invitation has gifts switched on. */
+/* The host's workspace for one invitation: one bar and one sidebar for editing, events and publishing, so they feel like
+   one place. What guests sent back (replies, guestbook, gifts) lives in the separate Guests area (3 Dec 2026).
+   Only modules that exist are listed. */
 
-export type WorkspaceKey = "overview" | "story" | "journey" | "sections" | "look" | "wishes" | "events" | "publish" | "replies" | "messages" | "gifts";
+export type WorkspaceKey = "overview" | "story" | "journey" | "sections" | "look" | "wishes" | "events" | "publish";
 
 /** The editing pages that live under the "Invitation" item, shown as tabs inside it. */
 const INVITATION_TABS = [
@@ -26,8 +27,13 @@ const isInvitationTab = (k: WorkspaceKey) => INVITATION_TABS.some((t) => t.key =
 export function WorkspaceHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-paper">
-      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 py-2 sm:px-8">
-        <Logo />
+      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center gap-x-4 px-5 py-1 sm:px-8 sm:py-2">
+        <div className="mr-auto sm:mr-0">
+          <Logo />
+        </div>
+        <Suspense fallback={<div className="order-last min-h-11 basis-full sm:order-none sm:ml-4 sm:mr-auto sm:basis-auto" />}>
+          <AppNav className="order-last basis-full sm:order-none sm:ml-4 sm:mr-auto sm:basis-auto" />
+        </Suspense>
         <form action="/auth/signout" method="post">
           <button type="submit" className="inline-flex min-h-11 items-center rounded-lg px-4 text-[15px] font-medium hover:bg-surface">
             Sign out
@@ -60,7 +66,7 @@ export async function WorkspaceShell({ weddingId, names, status, active, preview
   // Row-level security: only this invitation's family can read the row. Anyone else gets nothing and the page's own check
   // has already sent them away.
   const supabase = await createClient();
-  const { data } = await supabase.from("weddings").select("slug, wedding_date, gift_mode").eq("id", weddingId).maybeSingle();
+  const { data } = await supabase.from("weddings").select("slug, wedding_date").eq("id", weddingId).maybeSingle();
   const live = status === "published";
   const base = `/invitations/${weddingId}`;
   const edit = `/editor/${weddingId}`;
@@ -75,18 +81,7 @@ export async function WorkspaceShell({ weddingId, names, status, active, preview
         { key: "publish", label: "Publish and share", href: `${edit}/publish`, on: active === "publish" },
       ],
     },
-    {
-      title: "Guests",
-      items: [
-        { key: "replies", label: "Replies", href: `${base}/replies`, on: active === "replies" },
-        { key: "messages", label: "Guestbook", href: `${base}/messages`, on: active === "messages" },
-      ],
-    },
   ];
-  if ((data?.gift_mode ?? "off") !== "off" || active === "gifts") {
-    groups.push({ title: "Extras", items: [{ key: "gifts", label: "Gift register", href: `${base}/gifts`, on: active === "gifts" }] });
-  }
-
   return (
     <>
       <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 px-5 py-4 sm:px-8 lg:flex-row lg:gap-8 lg:py-8">

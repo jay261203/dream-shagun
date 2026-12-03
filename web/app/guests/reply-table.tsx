@@ -18,9 +18,9 @@ type Status = "yes" | "maybe" | "no" | "none";
 const PAGE = 50;
 const LABEL: Record<Status, string> = { yes: "Coming", maybe: "Maybe", no: "Can't come", none: "Not replied" };
 const STYLE: Record<Status, string> = {
-  yes: "bg-[#e1f0e4] text-[#1b4a2a]",
-  maybe: "bg-[#fbe9d6] text-[#7a3d0c]",
-  no: "bg-[#f8e0dc] text-[#8a1f15]",
+  yes: "bg-ok-bg text-ok-ink",
+  maybe: "bg-warn-bg text-warn-ink",
+  no: "bg-bad-bg text-bad-ink",
   none: "bg-surface text-muted",
 };
 

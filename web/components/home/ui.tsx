@@ -1,12 +1,13 @@
 import Link from "next/link";
 
-/** Shared pieces of the marketing pages (home, templates, features). */
+/* Shared pieces and measures of the marketing pages (home, templates, features).
+   Spacing scale: sections are 40 px (phone) to 80 px (desktop) of padding, one step each; the hero has a little more. */
 
-export const wrap = "mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-20";
-export const section = "py-20 sm:py-24 lg:py-28";
-export const h1 = "font-display text-[42px] font-normal leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:text-[72px]";
-export const h2 = "font-display text-[32px] font-normal leading-[1.1] tracking-[-0.01em] sm:text-5xl";
-export const card = "rounded-2xl border border-line bg-white";
+export const wrap = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12";
+export const section = "py-10 sm:py-14 lg:py-20";
+export const h1 = "font-display text-[clamp(2.5rem,1.2rem+4.6vw,4.5rem)] font-normal leading-[1.04] tracking-[-0.02em]";
+export const h2 = "font-display text-[clamp(1.875rem,1.2rem+2.2vw,3rem)] font-normal leading-[1.1] tracking-[-0.01em]";
+export const lead = "text-lg leading-relaxed sm:text-xl";
 export const primary =
   "inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-accent px-6 text-lg font-medium text-white transition hover:-translate-y-px hover:bg-accent-dark active:translate-y-px";
 export const secondary =
@@ -39,9 +40,11 @@ export function Ornament() {
   );
 }
 
-/** The colour looks of the one template; each is shown as the live invitation (see LookFrame). */
-export const LOOKS = [
-  { id: "marigold", name: "Marigold" },
-  { id: "rose", name: "Rose" },
-  { id: "forest", name: "Forest" },
+/** The colour looks of the one Marigold design, each with a still picture of the real invitation in that colour. */
+export const COLOUR_LOOKS = [
+  { id: "marigold", name: "Marigold", img: "/previews/marigold-inside.webp", alt: "The journey part of the Marigold invitation in warm orange" },
+  { id: "rose", name: "Rose", img: "/previews/rose-inside.webp", alt: "The journey part of the Marigold invitation in rose pink" },
+  { id: "forest", name: "Forest", img: "/previews/forest-inside.webp", alt: "The journey part of the Marigold invitation in forest green" },
 ] as const;
+
+export const COVER = { src: "/previews/marigold-cover.webp", width: 780, height: 1280, alt: "The cover of the Marigold wedding invitation for Meera and Dev, on a field of marigolds, with an Open invitation button" } as const;

@@ -12,8 +12,8 @@ import { listTemplates } from "@/lib/templates/list";
 export function Logo() {
   return (
     <Link href="/" className="inline-flex min-h-12 items-center gap-2.5 font-display text-2xl font-medium tracking-tight">
-      <span className="flex size-10 items-center justify-center">
-        <Image src={`/brand/${brand.slug}-mark.png`} alt="" width={144} height={144} unoptimized className="size-10" />
+      <span className="flex size-9 items-center justify-center">
+        <Image src={`/brand/${brand.slug}-mark.png`} alt="" width={96} height={96} unoptimized className="size-8" />
       </span>
       {brand.name}
     </Link>
@@ -26,7 +26,7 @@ export { TRY_HREF, TRY_LABEL } from "@/components/nav-links";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur">
-      <div className="relative mx-auto grid w-full max-w-[1440px] grid-cols-[1fr_auto] items-center gap-4 px-5 py-2 sm:px-10 md:grid-cols-[1fr_auto_1fr] lg:px-20">
+      <div className="relative mx-auto grid w-full max-w-[1280px] grid-cols-[1fr_auto] items-center gap-4 px-5 py-2 sm:px-8 md:grid-cols-[1fr_auto_1fr] lg:px-12">
         <Logo />
         <Suspense fallback={<SiteNav signedIn={false} />}>
           <SiteNavLoader />
@@ -42,16 +42,16 @@ async function SiteNavLoader() {
   return <SiteNav signedIn={claims !== null} />;
 }
 
-/** A short footer: the name, where to go, how to write, and the licence credits for the template photographs. */
+/** A short footer: what the product is, where to go, and the licence credits for the pictures and music used. Only pages that exist are linked. */
 export function SiteFooter({ credits = [] }: { credits?: string[] }) {
   return (
-    <footer className="mt-auto border-t border-line px-5 py-8 sm:px-10 lg:px-20">
-      <div className="mx-auto grid w-full max-w-[1440px] gap-6 sm:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+    <footer className="mt-auto border-t border-line px-5 py-8 sm:px-8 lg:px-12">
+      <div className="mx-auto grid w-full max-w-[1280px] gap-6 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="lg:col-span-6">
           <Logo />
-          <p className="mt-1 max-w-[34ch] text-[15px] text-muted">Invitations your guests can open and answer from their phones.</p>
+          <p className="mt-1 max-w-[38ch] text-[15px] text-muted">Wedding invitations your guests can open and reply to from their phones.</p>
         </div>
-        <nav aria-label="Explore" className="lg:col-span-3 lg:col-start-7">
+        <nav aria-label="Explore" className="lg:col-span-3 lg:col-start-8">
           <h2 className="text-sm text-muted">Explore</h2>
           <ul className="mt-1 text-[15px]">
             {[...NAV_LINKS, { href: TRY_HREF, label: TRY_LABEL }].map((l) => (
@@ -61,15 +61,22 @@ export function SiteFooter({ credits = [] }: { credits?: string[] }) {
             ))}
           </ul>
         </nav>
-        <div className="lg:col-span-3">
-          <h2 className="text-sm text-muted">Write to us</h2>
-          <a href={`mailto:hello@${brand.domain}`} className="mt-1 inline-flex min-h-11 items-center text-[15px] hover:underline">hello@{brand.domain}</a>
-        </div>
+        <nav aria-label="Account" className="lg:col-span-2">
+          <h2 className="text-sm text-muted">Account</h2>
+          <ul className="mt-1 text-[15px]">
+            <li>
+              <Link href="/login" className="inline-flex min-h-11 items-center hover:underline">Sign in</Link>
+            </li>
+            <li>
+              <Link href="/dashboard" className="inline-flex min-h-11 items-center hover:underline">Your invitations</Link>
+            </li>
+          </ul>
+        </nav>
       </div>
-      <p className="mx-auto mt-6 flex w-full max-w-[1440px] flex-wrap gap-x-6 gap-y-1 border-t border-line pt-5 text-[13px] text-muted">
-        <span>&copy; 2026 {brand.name}. {brand.name} is a working name.</span>
+      <div className="mx-auto mt-6 flex w-full max-w-[1280px] flex-wrap gap-x-6 gap-y-1 border-t border-line pt-5 text-[13px] text-muted">
+        <span>&copy; 2026 {brand.name}</span>
         {credits.length > 0 ? <span>{credits.join(" · ")}</span> : null}
-      </p>
+      </div>
     </footer>
   );
 }

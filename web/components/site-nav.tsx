@@ -2,21 +2,33 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 
 import { NAV_LINKS, TRY_HREF, TRY_LABEL } from "@/components/nav-links";
+
+type ViewProps = { signedIn: boolean; path: string; open: boolean; onToggle: () => void };
 
 /**
  * The marketing bar's links. On a computer: two pages in the middle, sign in and the main button on the right, and the
  * page you are on marked. On a phone: one menu button that opens all four. `signedIn` swaps "Sign in" for the way back
  * to the host's invitations.
+ *
+ * The page you are on is only known in the browser, so the first, pre-built version (the Suspense fallback) shows the
+ * same bar with nothing marked and the menu closed, and the live one replaces it a moment later.
  */
 export function SiteNav({ signedIn }: { signedIn: boolean }) {
+  return (
+    <Suspense fallback={<NavView signedIn={signedIn} path="" open={false} onToggle={() => {}} />}>
+      <LiveNav signedIn={signedIn} />
+    </Suspense>
+  );
+}
+
+function LiveNav({ signedIn }: { signedIn: boolean }) {
   const path = usePathname();
   // The menu remembers the page it was opened on, so going to another page closes it without any extra effect.
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === path;
-  const setOpen = (value: boolean) => setOpenAt(value ? path : null);
 
   useEffect(() => {
     if (!open) return;
@@ -25,6 +37,10 @@ export function SiteNav({ signedIn }: { signedIn: boolean }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  return <NavView signedIn={signedIn} path={path} open={open} onToggle={() => setOpenAt(open ? null : path)} />;
+}
+
+function NavView({ signedIn, path, open, onToggle }: ViewProps) {
   const account = signedIn ? { href: "/dashboard", label: "Your invitations" } : { href: "/login", label: "Sign in" };
   const here = (href: string) => path === href || path.startsWith(`${href}/`);
 
@@ -50,7 +66,7 @@ export function SiteNav({ signedIn }: { signedIn: boolean }) {
           type="button"
           aria-expanded={open}
           aria-controls="site-menu"
-          onClick={() => setOpen(!open)}
+          onClick={onToggle}
           className="inline-flex size-11 items-center justify-center rounded-lg border border-line transition hover:bg-surface md:hidden"
         >
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>

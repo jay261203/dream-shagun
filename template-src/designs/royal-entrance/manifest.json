@@ -1,0 +1,194 @@
+{
+  "id": "royal-entrance",
+  "name": "The Royal Entrance",
+  "tradition": [
+    "hindu",
+    "sikh",
+    "any"
+  ],
+  "style": "palace",
+  "languages": [
+    "en"
+  ],
+  "sections": [
+    "cover",
+    "couple",
+    "journey",
+    "events",
+    "rsvp",
+    "guestbook"
+  ],
+  "alwaysOn": [
+    "cover"
+  ],
+  "motion": {
+    "openings": [
+      "doors"
+    ],
+    "effects": [
+      "petals",
+      "none"
+    ],
+    "defaults": {
+      "opening": "doors",
+      "effect": "petals"
+    }
+  },
+  "colorPresets": {
+    "golden": {
+      "name": "Golden hour",
+      "vars": {
+        "--color-primary": "#8c3b1d",
+        "--color-primary-dark": "#63270f",
+        "--color-accent": "#c9972f",
+        "--color-bg": "#fbf6ec",
+        "--color-surface": "#fffdf8",
+        "--color-ink": "#2a1a10",
+        "--color-muted": "#74604a",
+        "--color-line": "#ead9bb",
+        "--wall-hi": "#e9cf9f",
+        "--wall-lo": "#c49a5e",
+        "--wall-shade": "#a97d42",
+        "--wall-crown": "#f5e9d3",
+        "--brass": "#d6a53c",
+        "--brass-dark": "#9a6f1f",
+        "--door-1": "#6b3a1c",
+        "--door-2": "#46230f",
+        "--doorway-dark": "#2a1409",
+        "--sky-1": "#fbe3b0",
+        "--sky-2": "#f6c585",
+        "--sky-3": "#e99d6b",
+        "--sky-4": "#b86a58",
+        "--sun": "rgba(255,224,150,.75)",
+        "--palace-far": "#c9855f",
+        "--tile-1": "#e9d3a4",
+        "--tile-2": "#d3b57c",
+        "--tile-fade": "rgba(60,30,10,.55)",
+        "--arch-in": "#b97c45",
+        "--arch-line": "#8e5a2c",
+        "--arch-top": "#a8703a",
+        "--card": "#fff6e2",
+        "--card-ink": "#3a2412",
+        "--card-head": "#6b2d12",
+        "--flower-a": "#e9a23b",
+        "--flower-b": "#d4553a",
+        "--leaf": "#4f7a3f",
+        "--fx-petal": "#e9a23b",
+        "--fx-petal-2": "#d6a53c"
+      }
+    },
+    "twilight": {
+      "name": "Twilight",
+      "vars": {
+        "--color-primary": "#2f3f6b",
+        "--color-primary-dark": "#1e2a4c",
+        "--color-accent": "#c9a24d",
+        "--color-bg": "#f7f6f3",
+        "--color-surface": "#fffdf8",
+        "--color-ink": "#1c2233",
+        "--color-muted": "#5e6678",
+        "--color-line": "#dcdfe6",
+        "--wall-hi": "#d9cdb4",
+        "--wall-lo": "#a89b83",
+        "--wall-shade": "#8d8068",
+        "--wall-crown": "#ede8dd",
+        "--brass": "#d8b25a",
+        "--brass-dark": "#a07c28",
+        "--door-1": "#2a3558",
+        "--door-2": "#171f3b",
+        "--doorway-dark": "#0d1328",
+        "--sky-1": "#101a3d",
+        "--sky-2": "#2e3d73",
+        "--sky-3": "#7a5a8c",
+        "--sky-4": "#d48c7e",
+        "--sun": "rgba(255,190,140,.5)",
+        "--palace-far": "#2a3559",
+        "--tile-1": "#c9bfa6",
+        "--tile-2": "#a99f86",
+        "--tile-fade": "rgba(8,12,30,.6)",
+        "--arch-in": "#3a4573",
+        "--arch-line": "#6d77a0",
+        "--arch-top": "#56608a",
+        "--card": "#fff9ee",
+        "--card-ink": "#1f2638",
+        "--card-head": "#1e2a4c",
+        "--flower-a": "#f0c25a",
+        "--flower-b": "#e07a63",
+        "--leaf": "#4a7a5a",
+        "--fx-petal": "#f0c25a",
+        "--fx-petal-2": "#d8b25a"
+      }
+    },
+    "rosewater": {
+      "name": "Rosewater",
+      "vars": {
+        "--color-primary": "#9a3f56",
+        "--color-primary-dark": "#6e2a3c",
+        "--color-accent": "#c8a05a",
+        "--color-bg": "#fcf6f4",
+        "--color-surface": "#fffdf8",
+        "--color-ink": "#2b1d20",
+        "--color-muted": "#76606a",
+        "--color-line": "#ecd9dd",
+        "--wall-hi": "#f0d3c9",
+        "--wall-lo": "#d2a99b",
+        "--wall-shade": "#b98a7c",
+        "--wall-crown": "#f8ebe6",
+        "--brass": "#d1a24e",
+        "--brass-dark": "#9c7226",
+        "--door-1": "#8a3a4b",
+        "--door-2": "#5a1f2d",
+        "--doorway-dark": "#3a1019",
+        "--sky-1": "#fde4dc",
+        "--sky-2": "#f7c2c0",
+        "--sky-3": "#e89aa6",
+        "--sky-4": "#c06a86",
+        "--sun": "rgba(255,230,210,.7)",
+        "--palace-far": "#d7959f",
+        "--tile-1": "#f1d9d2",
+        "--tile-2": "#dcbbb0",
+        "--tile-fade": "rgba(70,25,35,.5)",
+        "--arch-in": "#c9808e",
+        "--arch-line": "#9a5563",
+        "--arch-top": "#b06c79",
+        "--card": "#fff8f4",
+        "--card-ink": "#3a1c24",
+        "--card-head": "#7a2e42",
+        "--flower-a": "#f3b6bf",
+        "--flower-b": "#d96a85",
+        "--leaf": "#5a8a62",
+        "--fx-petal": "#f3b6bf",
+        "--fx-petal-2": "#d1a24e"
+      }
+    }
+  },
+  "fontPairs": {
+    "royal": {
+      "name": "Royal",
+      "vars": {
+        "--font-heading": "'Cormorant SC', Georgia, serif",
+        "--font-body": "'Hind', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "Cormorant SC:wght@500;600;700",
+        "Hind:wght@400;500;600"
+      ]
+    },
+    "regal": {
+      "name": "Regal",
+      "vars": {
+        "--font-heading": "'Playfair Display', Georgia, serif",
+        "--font-body": "'Mukta', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "Playfair Display:ital,wght@0,500;0,600;0,700;1,500",
+        "Mukta:wght@400;500;700"
+      ]
+    }
+  },
+  "defaults": {
+    "colorPreset": "golden",
+    "fontPair": "royal"
+  },
+  "licence": "Own design, made for this product, no photographs or music. The gateway, domes, doors, arcades, courtyard and garlands are original drawings in CSS and SVG. Fonts: Cormorant SC, Hind, Playfair Display and Mukta, SIL Open Font Licence, Google Fonts."
+}

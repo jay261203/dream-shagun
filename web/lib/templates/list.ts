@@ -13,6 +13,8 @@ export type TemplateSummary = {
   preview: string | null;
   credit: string | null;
   colors: { id: string; name: string; color: string }[];
+  /** How the invitation opens (envelope, curtain, doors), when the template has an opening of its own. */
+  opening: string | null;
 };
 
 /** Every template folder that loads and passes the safety checks. A broken one is skipped, not fatal. */
@@ -38,6 +40,7 @@ export async function listTemplates(dir: string = templatesDir()): Promise<Templ
             languages: manifest.languages,
             credit: manifest.credit ?? null,
             preview: manifest.preview ? `/t/${manifest.id}/${manifest.preview}` : null,
+            opening: manifest.motion?.defaults.opening ?? null,
             colors: Object.entries(manifest.colorPresets).map(([id, p]) => ({ id, name: p.name, color: p.vars["--color-primary"] ?? "#222222" })),
           };
         } catch (error) {

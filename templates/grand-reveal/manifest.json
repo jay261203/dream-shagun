@@ -1,0 +1,157 @@
+{
+  "id": "grand-reveal",
+  "name": "The Grand Reveal",
+  "tradition": [
+    "any"
+  ],
+  "style": "cinematic",
+  "languages": [
+    "en"
+  ],
+  "sections": [
+    "cover",
+    "couple",
+    "journey",
+    "events",
+    "rsvp",
+    "guestbook"
+  ],
+  "alwaysOn": [
+    "cover"
+  ],
+  "motion": {
+    "openings": [
+      "curtain"
+    ],
+    "effects": [
+      "petals",
+      "confetti",
+      "none"
+    ],
+    "defaults": {
+      "opening": "curtain",
+      "effect": "petals"
+    }
+  },
+  "colorPresets": {
+    "burgundy": {
+      "name": "Burgundy and gold",
+      "vars": {
+        "--color-primary": "#7a1f33",
+        "--color-primary-dark": "#561526",
+        "--color-accent": "#c9a14d",
+        "--color-bg": "#fbf7f1",
+        "--color-surface": "#fffdf9",
+        "--color-ink": "#2a1a1d",
+        "--color-muted": "#74605f",
+        "--color-line": "#eadccf",
+        "--c-main": "#7d1d34",
+        "--c-dark": "#4d0f1f",
+        "--c-hi": "#a3344d",
+        "--c-trim": "#d8b25a",
+        "--c-on": "#f6e6c4",
+        "--stage-wall": "#4a1020",
+        "--stage-wall-2": "#2a0912",
+        "--stage-floor": "#1f0710",
+        "--stage-floor-hi": "#3a0f1d",
+        "--stage-spot": "rgba(255,205,130,.30)",
+        "--stage-ink": "#fbeed6",
+        "--stage-gold": "#e2bd68",
+        "--flower-a": "#e08aa0",
+        "--flower-b": "#f5c9d2",
+        "--leaf": "#3f6b4a",
+        "--fx-petal": "#e08aa0",
+        "--fx-petal-2": "#d8b25a"
+      }
+    },
+    "emerald": {
+      "name": "Emerald and gold",
+      "vars": {
+        "--color-primary": "#14614c",
+        "--color-primary-dark": "#0c4637",
+        "--color-accent": "#c9a14d",
+        "--color-bg": "#f6faf7",
+        "--color-surface": "#fffdf9",
+        "--color-ink": "#16241f",
+        "--color-muted": "#53665d",
+        "--color-line": "#d6e5dc",
+        "--c-main": "#0f5a45",
+        "--c-dark": "#08382b",
+        "--c-hi": "#1c7a5f",
+        "--c-trim": "#d8b25a",
+        "--c-on": "#f6ebc8",
+        "--stage-wall": "#0a3f32",
+        "--stage-wall-2": "#06281f",
+        "--stage-floor": "#041c16",
+        "--stage-floor-hi": "#0e4a3b",
+        "--stage-spot": "rgba(255,215,140,.28)",
+        "--stage-ink": "#f7efd6",
+        "--stage-gold": "#e2bd68",
+        "--flower-a": "#f1d89a",
+        "--flower-b": "#fff3d8",
+        "--leaf": "#3f8a5e",
+        "--fx-petal": "#f1d89a",
+        "--fx-petal-2": "#d8b25a"
+      }
+    },
+    "champagne": {
+      "name": "Champagne",
+      "vars": {
+        "--color-primary": "#8a6a2c",
+        "--color-primary-dark": "#654c1c",
+        "--color-accent": "#b88a35",
+        "--color-bg": "#fbf8f1",
+        "--color-surface": "#fffdf9",
+        "--color-ink": "#2c2417",
+        "--color-muted": "#74684f",
+        "--color-line": "#ebe1cb",
+        "--c-main": "#c8b184",
+        "--c-dark": "#9c8458",
+        "--c-hi": "#e3d2a6",
+        "--c-trim": "#5e4414",
+        "--c-on": "#2a200c",
+        "--stage-wall": "#eadfc4",
+        "--stage-wall-2": "#d9c8a0",
+        "--stage-floor": "#c9b68a",
+        "--stage-floor-hi": "#e6d8b4",
+        "--stage-spot": "rgba(255,255,255,.55)",
+        "--stage-ink": "#3b2e14",
+        "--stage-gold": "#8a6a2c",
+        "--flower-a": "#d7a98f",
+        "--flower-b": "#f3d9c9",
+        "--leaf": "#7f8f62",
+        "--fx-petal": "#d7a98f",
+        "--fx-petal-2": "#5e4414"
+      }
+    }
+  },
+  "fontPairs": {
+    "cinema": {
+      "name": "Cinema",
+      "vars": {
+        "--font-heading": "'Bodoni Moda', Georgia, serif",
+        "--font-body": "'Jost', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "Bodoni Moda:ital,wght@0,400;0,500;0,600;1,400",
+        "Jost:wght@400;500;600"
+      ]
+    },
+    "classic": {
+      "name": "Classic",
+      "vars": {
+        "--font-heading": "'Cormorant Garamond', Georgia, serif",
+        "--font-body": "'DM Sans', system-ui, sans-serif"
+      },
+      "googleFonts": [
+        "Cormorant Garamond:ital,wght@0,500;0,600;0,700;1,500",
+        "DM Sans:wght@400;500;700"
+      ]
+    }
+  },
+  "defaults": {
+    "colorPreset": "burgundy",
+    "fontPair": "cinema"
+  },
+  "licence": "Own design, made for this product, no photographs or music. The curtains, plate, stage, arch, garland and florals are drawn in CSS and SVG. Fonts: Bodoni Moda, Jost, Cormorant Garamond and DM Sans, SIL Open Font Licence, Google Fonts."
+}

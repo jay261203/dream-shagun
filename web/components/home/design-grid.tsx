@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { OPENING_LABELS } from "@/lib/preview-bus";
 import { LANGUAGE_LABELS, TRADITION_LABELS, listTemplates, type TemplateSummary } from "@/lib/templates/list";
 
 /** How a design's `style` reads on its card. */
@@ -10,6 +11,9 @@ const STYLE_LABELS: Record<string, string> = {
   traditional: "Traditional, red and gold",
   botanical: "Soft and botanical",
   geometric: "Geometric, deep colours",
+  stationery: "Paper stationery",
+  cinematic: "Cinematic and theatrical",
+  palace: "Palace-inspired",
 };
 
 /** The pictures of a design are stills made from the real template by scripts/make-previews.mjs. */
@@ -36,6 +40,7 @@ export async function DesignGrid({ limit }: { limit?: number }) {
               <p className="text-[15px] text-muted">
                 Wedding · {t.tradition.map((x) => TRADITION_LABELS[x] ?? x).join(", ")} · {t.languages.map((x) => LANGUAGE_LABELS[x] ?? x).join(" and ")}
               </p>
+              {t.opening ? <p className="text-[15px] text-muted">Opens with: {(OPENING_LABELS[t.opening] ?? t.opening).toLowerCase()}</p> : null}
             </div>
             <div>
               <p className="text-[14px] text-muted">One design, {t.colors.length} colours</p>

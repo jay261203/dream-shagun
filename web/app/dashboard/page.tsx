@@ -107,6 +107,9 @@ async function Weddings({ searchParams }: { searchParams: SearchParams }) {
                 <Link href={`/editor/${wedding.id}/events`} className="inline-flex min-h-11 items-center rounded-xl border border-ink px-5 text-[15px] font-bold hover:bg-surface">
                   Edit invitation
                 </Link>
+                <Link href={`/invitations/${wedding.id}/replies`} className="inline-flex min-h-11 items-center rounded-xl border border-ink px-5 text-[15px] font-bold hover:bg-surface">
+                  Replies and gifts
+                </Link>
                 {wedding.status === "published" ? (
                   <Link href={`/w/${wedding.slug}`} className="inline-flex min-h-11 items-center text-[15px] font-bold text-accent underline">
                     View invitation

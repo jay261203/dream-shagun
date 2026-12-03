@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { EditorShell } from "@/components/editor-shell";
+import { GuestsShell } from "@/components/guests-shell";
 import { SiteHeader } from "@/components/site-chrome";
 import { loadEditorWedding } from "@/lib/editor-context";
 import { answerLabel, countsByEvent, foodLabel, repliesByGuest, type ReplyGuest, type ReplyRow } from "@/lib/replies";
@@ -23,7 +23,7 @@ export default function RepliesPage({ params }: { params: Promise<{ id: string }
 
 async function Content({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const w = await loadEditorWedding(id, "replies");
+  const w = await loadEditorWedding(id, "replies", "invitations");
 
   // Row-level security lets only this wedding's family read guests and replies, so no extra check is needed here.
   const supabase = await createClient();
@@ -41,7 +41,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   const replies = repliesByGuest(eventList, (guests ?? []) as ReplyGuest[], (rows ?? []) as ReplyRow[]);
 
   return (
-    <EditorShell weddingId={id} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="replies">
+    <GuestsShell weddingId={id} slug={w.slug} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="replies">
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-1">
           <h1 className="text-3xl font-bold tracking-tight">Replies</h1>
@@ -85,6 +85,6 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
           </ul>
         )}
       </div>
-    </EditorShell>
+    </GuestsShell>
   );
 }

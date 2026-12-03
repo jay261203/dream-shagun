@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { EditorShell } from "@/components/editor-shell";
+import { GuestsShell } from "@/components/guests-shell";
 import { SiteHeader } from "@/components/site-chrome";
 import { pageTitle } from "@/lib/brand";
 import { loadEditorWedding } from "@/lib/editor-context";
@@ -25,7 +25,7 @@ export default function GiftsPage({ params }: { params: Promise<{ id: string }> 
 
 async function Content({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const w = await loadEditorWedding(id, "gifts");
+  const w = await loadEditorWedding(id, "gifts", "invitations");
 
   // Row-level security lets only this invitation's hosts read the register, so a guest or another host gets no rows.
   const supabase = await createClient();
@@ -36,8 +36,8 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   ]);
 
   return (
-    <EditorShell weddingId={id} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="gifts">
+    <GuestsShell weddingId={id} slug={w.slug} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="gifts">
       <GiftRegister weddingId={id} rows={(rows ?? []) as GiftRow[]} myMemberId={me?.id ?? null} brideName={w.bride_name} groomName={w.groom_name} />
-    </EditorShell>
+    </GuestsShell>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { EditorShell } from "@/components/editor-shell";
+import { GuestsShell } from "@/components/guests-shell";
 import { SiteHeader } from "@/components/site-chrome";
 import { pageTitle } from "@/lib/brand";
 import { loadEditorWedding } from "@/lib/editor-context";
@@ -24,7 +24,7 @@ const when = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: 
 
 async function Content({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const w = await loadEditorWedding(id, "messages");
+  const w = await loadEditorWedding(id, "messages", "invitations");
 
   // Row-level security lets only this invitation's hosts read messages, so a guest or another host gets nothing.
   const supabase = await createClient();
@@ -32,7 +32,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   const messages = data ?? [];
 
   return (
-    <EditorShell weddingId={id} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="messages">
+    <GuestsShell weddingId={id} slug={w.slug} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="messages">
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-1">
           <h1 className="text-3xl font-bold tracking-tight">Messages</h1>
@@ -55,6 +55,6 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
           </ul>
         )}
       </div>
-    </EditorShell>
+    </GuestsShell>
   );
 }

@@ -12,9 +12,6 @@ const SECTIONS = [
   { key: "sections", label: "Sections", href: "sections" },
   { key: "look", label: "Look and music", href: "look" },
   { key: "wishes", label: "Gifts and wishes", href: "wishes" },
-  { key: "gifts", label: "Gift register", href: "gifts" },
-  { key: "replies", label: "Replies", href: "replies" },
-  { key: "messages", label: "Messages", href: "messages" },
   { key: "publish", label: "Publish", href: "publish" },
 ] as const;
 
@@ -32,7 +29,7 @@ type Props = {
 export function EditorShell({ weddingId, names, status, active, children }: Props) {
   return (
     <>
-      <div className="border-b border-line bg-white">
+      <div className="border-b border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-10">
           <div className="flex flex-wrap items-center gap-3">
             <Link href="/dashboard" className="inline-flex min-h-11 items-center text-[15px] font-semibold text-muted hover:text-ink">
@@ -43,6 +40,9 @@ export function EditorShell({ weddingId, names, status, active, children }: Prop
               {status === "published" ? "Live" : "Draft"}
             </span>
           </div>
+          <Link href={`/invitations/${weddingId}/replies`} className="inline-flex min-h-12 items-center rounded-lg border border-ink px-5 text-[15px] font-medium hover:bg-surface">
+            Replies, messages and gifts
+          </Link>
         </div>
       </div>
 

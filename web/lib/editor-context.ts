@@ -25,10 +25,10 @@ const COLUMNS = "id, status, slug, bride_name, groom_name, wedding_date, story, 
  * Who may edit this wedding, in one place for every editor page: not signed in goes to login, and anyone who is not in
  * the family gets "not found", exactly as for a wedding that does not exist (row-level security hides the rows).
  */
-export async function loadEditorWedding(id: string, section: string): Promise<EditorWedding> {
+export async function loadEditorWedding(id: string, section: string, area: "editor" | "invitations" = "editor"): Promise<EditorWedding> {
   if (!isId(id)) notFound();
   const claims = await currentClaims().catch(() => null);
-  if (!claims) redirect(`/login?next=${encodeURIComponent(`/editor/${id}/${section}`)}`);
+  if (!claims) redirect(`/login?next=${encodeURIComponent(`/${area}/${id}/${section}`)}`);
 
   const supabase = await createClient();
   const { data } = await supabase.from("family_members").select(`role, weddings(${COLUMNS})`).eq("wedding_id", id).maybeSingle();

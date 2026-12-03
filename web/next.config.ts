@@ -14,6 +14,14 @@ const nextConfig: NextConfig = {
   // Vercel builds leave it unset and use their own output.
   output: process.env.DOCKER_BUILD ? "standalone" : undefined,
   cacheComponents: true,
+  // Replies, messages and the gift register moved out of the editor into the guests area (28 Nov 2026). Old links,
+  // bookmarks and emails keep working; the guests area itself opens on its replies.
+  async redirects() {
+    return [
+      { source: "/editor/:id/:tab(replies|messages|gifts)", destination: "/invitations/:id/:tab", permanent: true },
+      { source: "/invitations/:id", destination: "/invitations/:id/replies", permanent: false },
+    ];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

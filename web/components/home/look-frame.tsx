@@ -8,9 +8,9 @@ const HEIGHT = 500;
 /**
  * A live invitation in one colour look, shrunk to fit its box. It is the real template filled with sample names, so
  * the colours shown are the colours a host gets. `offset` starts the view that many pixels (at 400 wide) down the
- * invitation. The frame ignores the pointer, so a link around it still works.
+ * invitation. `src` shows a different page, such as a host's own draft. The frame ignores the pointer, so a link around it still works.
  */
-export function LookFrame({ template, color, title, offset = 0 }: { template: string; color: string; title: string; offset?: number }) {
+export function LookFrame({ template, color, title, offset = 0, src }: { template: string; color: string; title: string; offset?: number; src?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.7);
 
@@ -27,7 +27,7 @@ export function LookFrame({ template, color, title, offset = 0 }: { template: st
   return (
     <div ref={box} className="relative w-full overflow-hidden bg-surface" style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}>
       <iframe
-        src={`/preview/${template}?bride=Meera&groom=Dev&date=2027-02-13&color=${color}`}
+        src={src ?? `/preview/${template}?bride=Meera&groom=Dev&date=2027-02-13&color=${color}`}
         title={title}
         tabIndex={-1}
         loading="lazy"

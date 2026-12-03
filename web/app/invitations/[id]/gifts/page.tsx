@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { GuestsShell } from "@/components/guests-shell";
-import { SiteHeader } from "@/components/site-chrome";
+import { WorkspaceHeader } from "@/components/workspace";
 import { pageTitle } from "@/lib/brand";
 import { loadEditorWedding } from "@/lib/editor-context";
 import { GIFT_COLUMNS, type GiftRow } from "@/lib/gifts";
@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: pageTitle("Gift register") };
 export default function GiftsPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <SiteHeader />
+      <WorkspaceHeader />
       <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading the register...</main>}>
         <Content params={params} />
       </Suspense>
@@ -36,7 +36,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   ]);
 
   return (
-    <GuestsShell weddingId={id} slug={w.slug} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="gifts">
+    <GuestsShell weddingId={id} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="gifts">
       <GiftRegister weddingId={id} rows={(rows ?? []) as GiftRow[]} myMemberId={me?.id ?? null} brideName={w.bride_name} groomName={w.groom_name} />
     </GuestsShell>
   );

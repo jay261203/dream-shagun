@@ -19,7 +19,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/editor/:id/:tab(replies|messages|gifts)", destination: "/invitations/:id/:tab", permanent: true },
-      { source: "/invitations/:id", destination: "/invitations/:id/replies", permanent: false },
     ];
   },
   partialPrefetching: true,

@@ -28,7 +28,7 @@ const COLUMNS = "id, status, slug, bride_name, groom_name, wedding_date, story, 
 export async function loadEditorWedding(id: string, section: string, area: "editor" | "invitations" = "editor"): Promise<EditorWedding> {
   if (!isId(id)) notFound();
   const claims = await currentClaims().catch(() => null);
-  if (!claims) redirect(`/login?next=${encodeURIComponent(`/${area}/${id}/${section}`)}`);
+  if (!claims) redirect(`/login?next=${encodeURIComponent(`/${area}/${id}${section ? `/${section}` : ""}`)}`);
 
   const supabase = await createClient();
   const { data } = await supabase.from("family_members").select(`role, weddings(${COLUMNS})`).eq("wedding_id", id).maybeSingle();

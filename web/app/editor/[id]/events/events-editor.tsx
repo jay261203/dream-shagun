@@ -162,16 +162,15 @@ export function EventsEditor({ weddingId, weddingDate, initialEvents }: Props) {
             {editing?.mode === "edit" && editing.id === event.id ? (
               <EventFormFields initial={formFromEvent(event)} serverErrors={serverErrors} busy={busy} submitLabel="Save changes" onSubmit={save} onCancel={() => setEditing(null)} />
             ) : (
-              <article className="flex flex-col gap-3 rounded-[20px] border border-line p-5">
+              <article className="flex flex-col gap-2 rounded-xl border border-line bg-white p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-xl font-bold tracking-tight">{event.name}</h2>
-                      <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-bold">{kindInfo(event.kind).label}</span>
+                      <h2 className="font-display text-xl tracking-tight">{event.name}</h2>
+                      {kindInfo(event.kind).label.toLowerCase() !== event.name.trim().toLowerCase() ? <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-bold">{kindInfo(event.kind).label}</span> : null}
                     </div>
                     <p className="font-semibold">{whenLabel(event)}</p>
-                    {event.venue_name ? <p>{event.venue_name}</p> : null}
-                    {event.venue_address ? <p className="text-[15px] text-muted">{event.venue_address}</p> : null}
+                    {event.venue_name || event.venue_address ? <p className="text-[15px]">{[event.venue_name, event.venue_address].filter(Boolean).join(", ")}</p> : null}
                     {event.dress_code ? <p className="text-[15px] text-muted">Dress code: {event.dress_code}</p> : null}
                     {event.note ? <p className="text-[15px] text-muted">{event.note}</p> : null}
                     {event.map_url ? (

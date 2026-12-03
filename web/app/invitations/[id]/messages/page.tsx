@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { GuestsShell } from "@/components/guests-shell";
-import { SiteHeader } from "@/components/site-chrome";
+import { WorkspaceHeader } from "@/components/workspace";
 import { pageTitle } from "@/lib/brand";
 import { loadEditorWedding } from "@/lib/editor-context";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: pageTitle("Messages") };
+export const metadata: Metadata = { title: pageTitle("Guestbook") };
 
 export default function MessagesPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <SiteHeader />
+      <WorkspaceHeader />
       <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading messages...</main>}>
         <Content params={params} />
       </Suspense>
@@ -32,10 +32,10 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   const messages = data ?? [];
 
   return (
-    <GuestsShell weddingId={id} slug={w.slug} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="messages">
+    <GuestsShell weddingId={id} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="messages">
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-1">
-          <h1 className="text-3xl font-bold tracking-tight">Messages</h1>
+          <h1 className="font-display text-3xl tracking-tight">Guestbook</h1>
           <p className="text-base text-muted">What your guests wrote. Only you can read these.</p>
         </div>
         {messages.length === 0 ? (

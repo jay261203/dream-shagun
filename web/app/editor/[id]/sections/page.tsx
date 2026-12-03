@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { EditorShell } from "@/components/editor-shell";
-import { SiteHeader } from "@/components/site-chrome";
+import { WorkspaceHeader } from "@/components/workspace";
 import { loadEditorWedding } from "@/lib/editor-context";
 
 import { SectionsEditor } from "./sections-editor";
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: pageTitle("Sections") };
 export default function SectionsPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <SiteHeader />
+      <WorkspaceHeader />
       <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading...</main>}>
         <Content params={params} />
       </Suspense>

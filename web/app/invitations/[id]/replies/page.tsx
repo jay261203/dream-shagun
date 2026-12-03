@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { GuestsShell } from "@/components/guests-shell";
-import { SiteHeader } from "@/components/site-chrome";
+import { WorkspaceHeader } from "@/components/workspace";
 import { loadEditorWedding } from "@/lib/editor-context";
-import { answerLabel, countsByEvent, foodLabel, repliesByGuest, type ReplyGuest, type ReplyRow } from "@/lib/replies";
+import { repliesByGuest, type ReplyGuest, type ReplyRow } from "@/lib/replies";
 import { createClient } from "@/lib/supabase/server";
 import { pageTitle } from "@/lib/brand";
+
+import { ReplyTable, type TableGuest } from "./reply-table";
 
 export const metadata: Metadata = { title: pageTitle("Replies") };
 
 export default function RepliesPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <SiteHeader />
+      <WorkspaceHeader />
       <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading replies...</main>}>
         <Content params={params} />
       </Suspense>
@@ -37,52 +39,27 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
     : { data: [] };
 
   const eventList = events ?? [];
-  const counts = countsByEvent(eventList, (rows ?? []) as ReplyRow[]);
   const replies = repliesByGuest(eventList, (guests ?? []) as ReplyGuest[], (rows ?? []) as ReplyRow[]);
+  const tableGuests: TableGuest[] = replies.map(({ guest, food, allergies }) => ({
+    id: guest.id,
+    name: guest.display_name,
+    phone: guest.phone,
+    food,
+    allergies,
+    answers: ((rows ?? []) as ReplyRow[]).filter((r) => r.guest_id === guest.id).map((r) => ({ eventId: r.event_id, response: r.response, people: r.party_size })),
+  }));
 
   return (
-    <GuestsShell weddingId={id} slug={w.slug} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="replies">
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-3xl font-bold tracking-tight">Replies</h1>
-          <p className="text-base text-muted">What your guests said. Only the family can see this page.</p>
+    <GuestsShell weddingId={id} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="replies">
+      <div className="flex flex-col gap-5">
+        <div>
+          <h1 className="font-display text-3xl tracking-tight">Replies</h1>
+          <p className="mt-1 text-[15px] text-muted">See who is joining your celebrations. Only the family can see this page.</p>
         </div>
-
-        {counts.length > 0 ? (
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {counts.map((c) => (
-              <li key={c.event.id} className="rounded-[20px] border border-line p-5">
-                <h2 className="text-lg font-bold">{c.event.name}</h2>
-                <p className="text-[15px]">
-                  <span className="font-semibold">{c.coming}</span> coming, <span className="font-semibold">{c.maybe}</span> maybe, <span className="font-semibold">{c.notComing}</span> not coming
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        {replies.length === 0 ? (
-          <div className="rounded-[20px] border border-line p-7">
-            <p className="text-lg text-muted">No replies yet. They appear here as guests answer from the invitation link.</p>
-          </div>
+        {eventList.length === 0 ? (
+          <p className="rounded-xl border border-line bg-white p-6 text-muted">Add an event first. Guests reply to each event, and their answers appear here.</p>
         ) : (
-          <ul className="flex flex-col gap-3">
-            {replies.map(({ guest, answers, food, allergies }) => (
-              <li key={guest.id} className="flex flex-col gap-1 rounded-[20px] border border-line p-5">
-                <h2 className="text-lg font-bold">{guest.display_name}</h2>
-                {guest.phone ? <p className="text-[15px] text-muted">{guest.phone}</p> : null}
-                <ul className="mt-1 flex flex-col gap-0.5 text-[15px]">
-                  {answers.map((a) => (
-                    <li key={a.event.id}>
-                      <span className="font-semibold">{a.event.name}:</span> {answerLabel(a)}
-                    </li>
-                  ))}
-                </ul>
-                {foodLabel(food) ? <p className="text-[15px] text-muted">Food: {foodLabel(food)}</p> : null}
-                {allergies ? <p className="text-[15px] text-muted">Allergies: {allergies}</p> : null}
-              </li>
-            ))}
-          </ul>
+          <ReplyTable events={eventList} guests={tableGuests} />
         )}
       </div>
     </GuestsShell>

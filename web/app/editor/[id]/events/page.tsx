@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { EditorShell } from "@/components/editor-shell";
-import { SiteHeader } from "@/components/site-chrome";
+import { WorkspaceHeader } from "@/components/workspace";
 import { isId } from "@/lib/ids";
 import { rowToEvent } from "@/lib/events";
 import { createClient, currentClaims } from "@/lib/supabase/server";
@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: pageTitle("Events") };
 export default function EventsPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <SiteHeader />
+      <WorkspaceHeader />
       <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading your events...</main>}>
         <EventsContent params={params} />
       </Suspense>

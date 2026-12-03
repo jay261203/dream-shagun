@@ -6,6 +6,7 @@ import { type MyInvitation, invitationNames } from "@/lib/my-invitations";
 const TABS = [
   { key: "replies", label: "Replies", path: "/guests" },
   { key: "guestbook", label: "Guestbook", path: "/guests/guestbook" },
+  { key: "catering", label: "Catering", path: "/guests/catering" },
   { key: "gifts", label: "Gift register", path: "/guests/gifts" },
 ] as const;
 
@@ -24,6 +25,8 @@ type Props = {
  * invitation. Tabs choose what to look at; the chips choose which invitation.
  */
 export function GuestsShell({ active, invitations, selected, children }: Props) {
+  /** The gift register and catering numbers belong to one invitation, so "All invitations" is not offered there. */
+  const oneOnly = active === "gifts" || active === "catering";
   const path = TABS.find((t) => t.key === active)?.path ?? "/guests";
   const chip = (href: string, label: string, on: boolean) => (
     <Link key={href} href={href} aria-current={on ? "true" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-4 text-[15px] ${on ? "border-accent bg-accent font-medium text-white" : "border-line bg-white hover:bg-surface"}`}>
@@ -33,11 +36,11 @@ export function GuestsShell({ active, invitations, selected, children }: Props) 
   return (
     <>
       <main className="mx-auto flex w-full max-w-[1100px] flex-1 flex-col gap-5 px-5 py-6 sm:px-8 sm:py-8">
-        <div>
+        <div className="print:hidden">
           <h1 className="font-display text-4xl tracking-tight">Guests</h1>
           <p className="mt-1 text-[15px] text-muted">Everything your guests sent back. Only the people managing an invitation can see it.</p>
         </div>
-        <nav aria-label="Guests" className="-mb-2 flex gap-1 overflow-x-auto border-b border-line">
+        <nav aria-label="Guests" className="-mb-2 flex print:hidden gap-1 overflow-x-auto border-b border-line">
           {TABS.map((t) => (
             <Link
               key={t.key}
@@ -49,9 +52,9 @@ export function GuestsShell({ active, invitations, selected, children }: Props) 
             </Link>
           ))}
         </nav>
-        {invitations.length > 1 || (active === "gifts" && invitations.length > 0) ? (
-          <div role="group" aria-label="Invitation" className="flex flex-wrap gap-2">
-            {active === "gifts" ? null : chip(path, "All invitations", selected === null)}
+        {invitations.length > 1 || (oneOnly && invitations.length > 0) ? (
+          <div role="group" aria-label="Invitation" className="flex flex-wrap gap-2 print:hidden">
+            {oneOnly ? null : chip(path, "All invitations", selected === null)}
             {invitations.map((w) => chip(`${path}?invitation=${w.id}`, invitationNames(w), selected === w.id))}
           </div>
         ) : null}

@@ -26,7 +26,7 @@ const isInvitationTab = (k: WorkspaceKey) => INVITATION_TABS.some((t) => t.key =
 /** The slim bar for signed-in pages (each page renders it, outside its loading boundary): the name and sign out, none of the marketing links. */
 export function WorkspaceHeader() {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-paper">
+    <header className="sticky top-0 z-20 border-b border-line bg-paper print:hidden">
       <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center gap-x-4 px-5 py-1 sm:px-8 sm:py-2">
         <div className="mr-auto sm:mr-0">
           <Logo />

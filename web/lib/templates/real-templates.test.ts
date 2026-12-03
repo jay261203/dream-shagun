@@ -81,6 +81,15 @@ describe("templates in the repo", async () => {
 });
 
 describe("the music switch", () => {
+  it("has a Share this invitation button that carries only the names, and loads its script", async () => {
+    const template = await loadTemplate("marigold");
+    const html = renderWedding(template, { ...sample, bride_name: "Meera <b>", groom_name: "Dev" }, { origin: "https://gatherbell.example" });
+    expect(html).toContain(">Share this invitation</button>");
+    // the button is hidden until the script runs, the names are escaped, and nothing else (no phone, no address) is in the attributes
+    expect(html).toMatch(/data-share data-share-names="Meera &lt;b&gt; &amp; Dev" hidden/);
+    expect(html).toContain("/guest/share.js?v=");
+  });
+
   it("plays the template's tune by default and not at all when the family turns it off", async () => {
     const template = await loadTemplate("marigold");
     const render = (extra: Partial<WeddingData>) => renderWedding(template, { ...sample, ...extra }, { origin: "https://gatherbell.example" });

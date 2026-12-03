@@ -25,12 +25,14 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const w = await loadEditorWedding(id, "wishes");
 
-  // Row-level security lets only this wedding's family read the UPI columns, so guests can never see them.
+  // UPI IDs and payee names are not readable from the weddings table by anyone signed in; this function returns them
+  // only to the wedding's own family (DS-28).
   const supabase = await createClient();
-  const [{ data: money }, { data: wishes }] = await Promise.all([
-    supabase.from("weddings").select("bride_side_upi, bride_side_payee_name, groom_side_upi, groom_side_payee_name").eq("id", id).maybeSingle(),
+  const [{ data: moneyRows }, { data: wishes }] = await Promise.all([
+    supabase.rpc("my_gift_sides", { p_wedding_id: id }),
     supabase.from("wishes").select("side, title").eq("wedding_id", id),
   ]);
+  const money = moneyRows?.[0] ?? null;
   const wish = (side: string) => wishes?.find((x) => x.side === side)?.title ?? "";
   const initial: Record<"bride" | "groom", SideForm> = {
     bride: { upi_id: money?.bride_side_upi ?? "", payee_name: money?.bride_side_payee_name ?? "", wish: wish("bride") },

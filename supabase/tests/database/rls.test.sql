@@ -1,6 +1,6 @@
 -- P1-01 (DS-10): proves who can read what. Run with `npx supabase test db`.
 begin;
-select plan(46);
+select plan(50);
 
 -- Every check below looks only at its own fixture rows (by id), so seed data or rows made by hand in a dev
 -- database cannot change the result.
@@ -50,6 +50,8 @@ select is((select count(*) from public.events where wedding_id in ('10000000-000
   'anon sees events of the published wedding only');
 select throws_ok('select bride_side_upi from public.weddings', '42501', null,
   'anon cannot read UPI IDs from weddings');
+select throws_ok($$select * from public.my_gift_sides('10000000-0000-0000-0000-00000000000a')$$, '42501', null,
+  'anon cannot call my_gift_sides');
 select throws_ok('select * from public.guestbook', '42501', null, 'anon cannot read the guestbook');
 select throws_ok(
   $$insert into public.guestbook (wedding_id, guest_name, message) values ('10000000-0000-0000-0000-00000000000a', 'x', 'y')$$,
@@ -73,8 +75,8 @@ select is((select count(*) from public.rsvps where guest_id = '30000000-0000-000
   'family A reads its own rsvps');
 select is((select count(*) from public.weddings where id in ('10000000-0000-0000-0000-00000000000a','10000000-0000-0000-0000-00000000000b'))::int, 1,
   'family A sees wedding A only (wedding B is a draft of someone else)');
-select is((select bride_side_upi from public.weddings where id = '10000000-0000-0000-0000-00000000000a'), 'diya@upi',
-  'family A can read its own UPI ID');
+select is((select bride_side_upi from public.my_gift_sides('10000000-0000-0000-0000-00000000000a')), 'diya@upi',
+  'family A can read its own UPI ID (through my_gift_sides)');
 select is((select count(*) from public.guestbook where wedding_id in ('10000000-0000-0000-0000-00000000000a','10000000-0000-0000-0000-00000000000b'))::int, 1,
   'family A reads its own guestbook');
 
@@ -101,6 +103,12 @@ select is((select count(*) from public.guestbook where wedding_id in ('10000000-
   'family B cannot read wedding A guestbook');
 select is((select count(*) from public.events where wedding_id in ('10000000-0000-0000-0000-00000000000a','10000000-0000-0000-0000-00000000000b'))::int, 2,
   'family B sees the published wedding A event and its own draft event');
+select throws_ok('select bride_side_upi from public.weddings', '42501', null,
+  'a signed-in person cannot read UPI IDs straight from the weddings table, not even of a published wedding');
+select is((select count(*) from public.my_gift_sides('10000000-0000-0000-0000-00000000000a'))::int, 0,
+  'family B gets no UPI IDs of wedding A from my_gift_sides');
+select is((select bride_side_upi from public.my_gift_sides('10000000-0000-0000-0000-00000000000b')), 'bela@upi',
+  'family B gets its own UPI ID from my_gift_sides');
 
 reset role;
 

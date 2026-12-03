@@ -34,73 +34,73 @@
     }
   },
   "colorPresets": {
-    "sage": {
-      "name": "Sage and gold",
+    "forest": {
+      "name": "Forest seal",
       "vars": {
-        "--color-primary": "#5f7a66",
-        "--color-primary-dark": "#44594a",
-        "--color-accent": "#b89b5e",
-        "--color-bg": "#f8f5ec",
-        "--color-surface": "#fffdf8",
-        "--color-ink": "#26302a",
-        "--color-muted": "#667068",
-        "--color-line": "#dfd9c6",
-        "--color-seal": "#b08a3e",
-        "--color-seal-dark": "#7d5d28",
-        "--seal-hi": "#e2c47e",
-        "--seal-ink": "#fff3cf",
-        "--env-body": "#cdd8c6",
-        "--env-body-2": "#b9c8b1",
-        "--env-flap": "#d8e2d0",
-        "--env-in": "#a3b49c",
-        "--fx-petal": "#b89b5e",
-        "--fx-petal-2": "#7f9a86"
+        "--color-primary": "#3d5a44",
+        "--color-primary-dark": "#2a4030",
+        "--color-accent": "#b2995f",
+        "--color-bg": "#fbfaf6",
+        "--color-surface": "#fffdf9",
+        "--color-ink": "#232a24",
+        "--color-muted": "#667066",
+        "--color-line": "#e2ded1",
+        "--color-seal": "#2f4a36",
+        "--color-seal-dark": "#1f3324",
+        "--seal-hi": "#4d6b54",
+        "--seal-ink": "#a9c0a8",
+        "--env-body": "#eee6da",
+        "--env-body-2": "#e6dccd",
+        "--env-flap": "#f3ece2",
+        "--env-in": "#d8ccb9",
+        "--fx-petal": "#fbf7e8",
+        "--fx-petal-2": "#9db894"
       }
     },
-    "blush": {
-      "name": "Blush and gold",
+    "burgundy": {
+      "name": "Burgundy seal",
       "vars": {
-        "--color-primary": "#9a5560",
-        "--color-primary-dark": "#733e47",
-        "--color-accent": "#c2a06a",
-        "--color-bg": "#fbf5f1",
-        "--color-surface": "#fffdf8",
-        "--color-ink": "#2d2022",
+        "--color-primary": "#7a2e3b",
+        "--color-primary-dark": "#561f29",
+        "--color-accent": "#b79a60",
+        "--color-bg": "#fbf8f5",
+        "--color-surface": "#fffdf9",
+        "--color-ink": "#2b2123",
         "--color-muted": "#72605f",
-        "--color-line": "#ecdad4",
-        "--color-seal": "#a4545e",
-        "--color-seal-dark": "#6d2f38",
-        "--seal-hi": "#d98c96",
-        "--seal-ink": "#ffe9e6",
-        "--env-body": "#e6c9c4",
-        "--env-body-2": "#d8b3ad",
-        "--env-flap": "#eed6d1",
-        "--env-in": "#c79d97",
-        "--fx-petal": "#d9a3a8",
-        "--fx-petal-2": "#c2a06a"
+        "--color-line": "#e8dcd6",
+        "--color-seal": "#6a2230",
+        "--color-seal-dark": "#4a1520",
+        "--seal-hi": "#8e3b4a",
+        "--seal-ink": "#e6bcc2",
+        "--env-body": "#eee6da",
+        "--env-body-2": "#e6dccd",
+        "--env-flap": "#f3ece2",
+        "--env-in": "#d8ccb9",
+        "--fx-petal": "#fbf7e8",
+        "--fx-petal-2": "#9db894"
       }
     },
-    "navy": {
-      "name": "Navy and gold",
+    "slate": {
+      "name": "Slate seal",
       "vars": {
-        "--color-primary": "#34506b",
-        "--color-primary-dark": "#233a50",
-        "--color-accent": "#b8a36a",
-        "--color-bg": "#f5f6f4",
-        "--color-surface": "#fffdf8",
-        "--color-ink": "#1e2630",
-        "--color-muted": "#5c6670",
-        "--color-line": "#dadfe0",
-        "--color-seal": "#b08a3e",
-        "--color-seal-dark": "#7d5d28",
-        "--seal-hi": "#e2c47e",
-        "--seal-ink": "#fff3cf",
-        "--env-body": "#c6d0da",
-        "--env-body-2": "#b0bdca",
-        "--env-flap": "#d3dce5",
-        "--env-in": "#97a8ba",
-        "--fx-petal": "#b8a36a",
-        "--fx-petal-2": "#6f8aa3"
+        "--color-primary": "#3c566a",
+        "--color-primary-dark": "#2a3f4f",
+        "--color-accent": "#b3a272",
+        "--color-bg": "#f8f9f9",
+        "--color-surface": "#fffdf9",
+        "--color-ink": "#1f2830",
+        "--color-muted": "#5d6870",
+        "--color-line": "#dde1e3",
+        "--color-seal": "#3e586b",
+        "--color-seal-dark": "#2b3f4e",
+        "--seal-hi": "#5a778b",
+        "--seal-ink": "#b9ccda",
+        "--env-body": "#eee6da",
+        "--env-body-2": "#e6dccd",
+        "--env-flap": "#f3ece2",
+        "--env-in": "#d8ccb9",
+        "--fx-petal": "#fbf7e8",
+        "--fx-petal-2": "#9db894"
       }
     }
   },
@@ -129,8 +129,8 @@
     }
   },
   "defaults": {
-    "colorPreset": "sage",
+    "colorPreset": "forest",
     "fontPair": "stationery"
   },
-  "licence": "Own design, made for this product, no photographs or music. The envelope, wax seal, paper grain and leaves are drawn in CSS and SVG. Fonts: EB Garamond, Mulish, Cormorant Garamond and Karla, SIL Open Font Licence, Google Fonts."
+  "licence": "Own design, made for this product, no photographs or music. The envelope, wax seal, paper wash, tulips, lily and laurel are drawn in CSS and SVG. Fonts: EB Garamond, Mulish, Cormorant Garamond and Karla, SIL Open Font Licence, Google Fonts."
 }

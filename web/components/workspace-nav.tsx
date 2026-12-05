@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 export type WorkspaceKey =
   | "overview"
   | "story" | "journey" | "events" | "sections" | "look" | "wishes"
-  | "replies" | "guestbook" | "catering" | "gifts"
+  | "list" | "replies" | "guestbook" | "catering" | "gifts"
   | "publish";
 
 export type NavItem = { key: WorkspaceKey; label: string; href: string; badge?: number };
@@ -16,11 +16,11 @@ export type NavGroup = { title: string | null; items: NavItem[] };
 
 export type Mode = "manage" | "guests";
 
-const GUEST_KEYS: WorkspaceKey[] = ["replies", "guestbook", "catering", "gifts"];
+const GUEST_KEYS: WorkspaceKey[] = ["list", "replies", "guestbook", "catering", "gifts"];
 export const modeOf = (key: WorkspaceKey | null): Mode => (key && GUEST_KEYS.includes(key) ? "guests" : "manage");
 
 /** What each of the two parts lists. Manage: look at it, edit it, share it. Guests: what guests sent back. */
-export function workspaceGroups(weddingId: string, mode: Mode, badges: { replies?: number; guestbook?: number } = {}): NavGroup[] {
+export function workspaceGroups(weddingId: string, mode: Mode, badges: { list?: number; replies?: number; guestbook?: number } = {}): NavGroup[] {
   const edit = `/editor/${weddingId}`;
   const guests = (path: string) => `${path}?invitation=${weddingId}`;
   if (mode === "guests") {
@@ -28,6 +28,7 @@ export function workspaceGroups(weddingId: string, mode: Mode, badges: { replies
       {
         title: null,
         items: [
+          { key: "list", label: "Guest list", href: guests("/guests/list"), badge: badges.list },
           { key: "replies", label: "Replies", href: guests("/guests"), badge: badges.replies },
           { key: "guestbook", label: "Guestbook", href: guests("/guests/guestbook"), badge: badges.guestbook },
           { key: "catering", label: "Catering", href: guests("/guests/catering") },
@@ -59,8 +60,9 @@ export function activeKeyFromPath(pathname: string): WorkspaceKey | null {
   const editor = /^\/editor\/[^/]+\/([a-z]+)/.exec(pathname)?.[1];
   if (editor && ["story", "journey", "events", "sections", "look", "wishes", "publish"].includes(editor)) return editor as WorkspaceKey;
   if (pathname === "/guests") return "replies";
+  if (pathname === "/guests/list") return "list";
   const guests = /^\/guests\/([a-z]+)/.exec(pathname)?.[1];
-  if (guests === "guestbook" || guests === "catering") return guests;
+  if (guests === "guestbook" || guests === "catering" || guests === "list") return guests;
   if (guests === "gifts") return "gifts";
   return null;
 }

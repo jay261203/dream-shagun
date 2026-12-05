@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import get_settings
-from app.routers import events, gifts, guestbook, health, me, moments, publishing, register, rsvp, sides, wedding_settings, weddings
+from app.routers import events, gifts, guestbook, health, invitees, me, moments, publishing, register, rsvp, sides, wedding_settings, weddings
 
 logger = logging.getLogger("dream_shagun")
 
@@ -31,6 +31,7 @@ app.include_router(me.router)
 app.include_router(weddings.router)
 app.include_router(events.router)
 app.include_router(moments.router)
+app.include_router(invitees.router)
 app.include_router(wedding_settings.router)
 app.include_router(publishing.router)
 app.include_router(rsvp.router)

@@ -1,6 +1,6 @@
 -- P1-01 (DS-10): proves who can read what. Run with `npx supabase test db`.
 begin;
-select plan(50);
+select plan(55);
 
 -- Every check below looks only at its own fixture rows (by id), so seed data or rows made by hand in a dev
 -- database cannot change the result.
@@ -32,6 +32,7 @@ insert into public.rsvps (guest_id, event_id, response, party_size)
 
 insert into public.guestbook (wedding_id, guest_name, message)
   values ('10000000-0000-0000-0000-00000000000a', 'Rohan', 'Wishing you both a lifetime of happiness.');
+insert into public.invitees (wedding_id, name, phone) values ('10000000-0000-0000-0000-00000000000a', 'Mehta family', '98765 43210');
 insert into public.blessings (wedding_id, giver_name, amount_paise, method, side) values
   ('10000000-0000-0000-0000-00000000000a', 'Mehta family', 110100, 'upi', 'bride');
 
@@ -53,6 +54,10 @@ select throws_ok('select bride_side_upi from public.weddings', '42501', null,
 select throws_ok($$select * from public.my_gift_sides('10000000-0000-0000-0000-00000000000a')$$, '42501', null,
   'anon cannot call my_gift_sides');
 select throws_ok('select * from public.guestbook', '42501', null, 'anon cannot read the guestbook');
+select throws_ok('select * from public.invitees', '42501', null, 'anon cannot read the guest list');
+select throws_ok(
+  $$insert into public.invitees (wedding_id, name) values ('10000000-0000-0000-0000-00000000000a', 'x')$$,
+  '42501', null, 'anon cannot write to the guest list directly (API only)');
 select throws_ok(
   $$insert into public.guestbook (wedding_id, guest_name, message) values ('10000000-0000-0000-0000-00000000000a', 'x', 'y')$$,
   '42501', null, 'anon cannot write to the guestbook directly (API only)');
@@ -79,6 +84,11 @@ select is((select bride_side_upi from public.my_gift_sides('10000000-0000-0000-0
   'family A can read its own UPI ID (through my_gift_sides)');
 select is((select count(*) from public.guestbook where wedding_id in ('10000000-0000-0000-0000-00000000000a','10000000-0000-0000-0000-00000000000b'))::int, 1,
   'family A reads its own guestbook');
+select is((select count(*) from public.invitees where wedding_id in ('10000000-0000-0000-0000-00000000000a','10000000-0000-0000-0000-00000000000b'))::int, 1,
+  'family A reads its own guest list');
+select throws_ok(
+  $$insert into public.invitees (wedding_id, name) values ('10000000-0000-0000-0000-00000000000a', 'x')$$,
+  '42501', null, 'a family member cannot write to the guest list straight in the database');
 
 -- Events are written through the API only (it checks who belongs to the wedding). A family member's own
 -- database login must not be able to write them, or the API's membership check could be bypassed.
@@ -101,6 +111,8 @@ select is((select count(*) from public.guests where wedding_id in ('10000000-000
   'family B cannot read wedding A guests');
 select is((select count(*) from public.guestbook where wedding_id in ('10000000-0000-0000-0000-00000000000a','10000000-0000-0000-0000-00000000000b'))::int, 0,
   'family B cannot read wedding A guestbook');
+select is((select count(*) from public.invitees where wedding_id in ('10000000-0000-0000-0000-00000000000a','10000000-0000-0000-0000-00000000000b'))::int, 0,
+  'family B cannot read wedding A guest list');
 select is((select count(*) from public.events where wedding_id in ('10000000-0000-0000-0000-00000000000a','10000000-0000-0000-0000-00000000000b'))::int, 2,
   'family B sees the published wedding A event and its own draft event');
 select throws_ok('select bride_side_upi from public.weddings', '42501', null,

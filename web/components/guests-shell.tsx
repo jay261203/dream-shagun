@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { WorkspaceShell } from "@/components/workspace";
 import { type MyInvitation, invitationNames } from "@/lib/my-invitations";
 
-const LABELS = { replies: "Replies", guestbook: "Guestbook", catering: "Catering", gifts: "Gift register" } as const;
+const LABELS = { list: "Guest list", replies: "Replies", guestbook: "Guestbook", catering: "Catering", gifts: "Gift register" } as const;
 
 export type GuestsTab = keyof typeof LABELS;
 

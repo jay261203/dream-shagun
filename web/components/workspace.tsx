@@ -54,10 +54,11 @@ export async function WorkspaceShell({ weddingId, names, status, active, preview
   // Row-level security: only this invitation's family can read the rows. Anyone else gets nothing and the page's own
   // check has already sent them away.
   const supabase = await createClient();
-  const [{ data }, { count: guestCount }, { count: messageCount }] = await Promise.all([
+  const [{ data }, { count: guestCount }, { count: messageCount }, { count: listCount }] = await Promise.all([
     supabase.from("weddings").select("slug, wedding_date").eq("id", weddingId).maybeSingle(),
     supabase.from("guests").select("id", { count: "exact", head: true }).eq("wedding_id", weddingId),
     supabase.from("guestbook").select("id", { count: "exact", head: true }).eq("wedding_id", weddingId),
+    supabase.from("invitees").select("id", { count: "exact", head: true }).eq("wedding_id", weddingId),
   ]);
   const live = status === "published";
   const date = longDate(data?.wedding_date ?? null);
@@ -65,7 +66,7 @@ export async function WorkspaceShell({ weddingId, names, status, active, preview
   return (
     <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 px-5 py-4 sm:px-8 lg:flex-row lg:gap-8 lg:py-8">
       <WorkspaceSidebar
-        groups={workspaceGroups(weddingId, modeOf(active), { replies: guestCount ?? undefined, guestbook: messageCount ?? undefined })}
+        groups={workspaceGroups(weddingId, modeOf(active), { list: listCount ?? undefined, replies: guestCount ?? undefined, guestbook: messageCount ?? undefined })}
         active={active}
         weddingId={weddingId}
         names={names}

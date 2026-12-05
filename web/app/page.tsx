@@ -101,7 +101,7 @@ export default function Home() {
                 </div>
                 <span aria-hidden="true" className="mx-auto rotate-90 text-2xl text-gold sm:rotate-0">→</span>
                 <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-xl border border-line bg-surface">
-                  <Image src="/previews/rose-events.webp" alt="The events part of the invitation filled in with the same names, in the Rose colours" width={780} height={1000} loading="lazy" sizes="240px" className="block h-auto w-full" />
+                  <Image src="/previews/events-card.webp" alt="The events part of the invitation filled in with the same names, in the Rose colours" width={780} height={1280} loading="lazy" sizes="240px" className="block h-auto w-full" />
                 </div>
               </div>
             </div>

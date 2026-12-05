@@ -29,9 +29,9 @@ for (const id of ids) {
   // a design with one colour shows the invitation just after it opens; the others show a section in each colour
   for (const color of colors) SHOTS.push([`${id}-${color}-inside`, id, color, colors.length === 1 ? "opened" : "journey", colors.length === 1 ? 640 : 500]);
 }
-SHOTS.push(["rose-events", "marigold", "rose", 1166, 500], ["marigold-reply", "marigold", "marigold", 2234, 500], ["forest-guestbook", "marigold", "forest", 3830, 500]);
+SHOTS.push(["events-card", "marigold", "rose", "events", 640], ["marigold-reply", "marigold", "marigold", "rsvp", 640], ["guestbook-card", "marigold", "forest", "guestbook", 735]);
 
-// ONLY=noor,garden makes the pictures of those templates only
+// ONLY=noor,marigold makes the pictures of those templates only
 const only = process.env.ONLY?.split(",");
 const browser = await chromium.launch({ channel: process.env.CHANNEL });
 for (const [name, id, color, where, height] of SHOTS.filter(([, id]) => !only || only.includes(id))) {

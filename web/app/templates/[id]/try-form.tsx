@@ -76,20 +76,23 @@ export function TryForm({ template, others }: { template: TemplateSummary; other
           <iframe key={template.id} src={src} title={`${template.name} invitation, live preview`} sandbox="allow-scripts" className="size-full border-0 bg-white" />
         </div>
         {others.length > 0 ? (
-          <div className="flex gap-2.5" aria-label="Other templates">
+          <nav aria-label="Other designs" className="flex flex-wrap justify-center gap-3">
             {others.map((o) => (
-              <Link key={o.id} href={`/templates/${o.id}`} aria-label={`Try ${o.name}`} className="relative size-16 overflow-hidden rounded-[14px] border border-line">
-                {o.preview ? <Image src={o.preview} alt="" fill unoptimized sizes="64px" className="object-cover" /> : null}
+              <Link key={o.id} href={`/templates/${o.id}`} aria-label={`Try ${o.name}`} className="group flex w-[72px] flex-col items-center gap-1.5 text-center">
+                <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-xl border border-line bg-surface transition group-hover:-translate-y-0.5">
+                  <Image src={`/previews/${o.id}-cover.webp`} alt="" fill sizes="72px" className="object-cover transition duration-300 group-hover:scale-[1.03]" />
+                </span>
+                <span className="text-[12px] leading-tight text-muted group-hover:text-ink">{o.name.replace(/^The /, "")}</span>
               </Link>
             ))}
-          </div>
+          </nav>
         ) : null}
       </div>
 
       <form onSubmit={submit} noValidate className="flex w-full max-w-lg flex-col gap-7 lg:flex-1">
         <div className="flex flex-col gap-2.5">
           <p className="text-[15px] font-bold text-accent">{template.name} template</p>
-          <h1 className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-[44px]">Try {template.name} with your names</h1>
+          <h1 className="font-display text-4xl leading-[1.08] sm:text-[48px]">See it with your names</h1>
           <p className="text-lg leading-relaxed text-muted">The preview changes as you type. Nothing is saved until you sign in.</p>
         </div>
 

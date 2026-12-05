@@ -17,8 +17,8 @@ type Visual = { kind: "image"; src: string; alt: string; width: number; height: 
 const FEATURES: { title: string; text: string; visual: Visual }[] = [
   { title: "An invitation that feels like you.", text: "Add your story, photos, event details and colours. Share an invitation that reflects your celebration.", visual: { kind: "image", src: COVER.src, alt: COVER.alt, width: COVER.width, height: COVER.height } },
   { title: "Know who's coming.", text: "Guests reply from the invitation. Keep track of responses without chasing messages, with each guest's food choice beside their name.", visual: { kind: "replies" } },
-  { title: "One invitation, many celebrations.", text: "From the first function to the reception, give your guests every detail in one place, and let them answer for each one.", visual: { kind: "image", src: "/previews/rose-events.webp", alt: "The events part of the invitation, each function with its time and place, in the Rose colours", width: 780, height: 1000 } },
-  { title: "A place for their wishes.", text: "Let friends and family leave a personal message, even if they can't attend.", visual: { kind: "image", src: "/previews/forest-guestbook.webp", alt: "The message form of the invitation in the Forest colours", width: 780, height: 1000 } },
+  { title: "One invitation, many celebrations.", text: "From the first function to the reception, give your guests every detail in one place, and let them answer for each one.", visual: { kind: "image", src: "/previews/events-card.webp", alt: "The events part of the invitation, each function with its time and place, in the Rose colours", width: 780, height: 1280 } },
+  { title: "A place for their wishes.", text: "Let friends and family leave a personal message, even if they can't attend.", visual: { kind: "image", src: "/previews/guestbook-card.webp", alt: "The message form of the invitation in the Forest colours", width: 780, height: 1470 } },
 ];
 
 export default function Features() {
@@ -26,7 +26,7 @@ export default function Features() {
     <>
       <SiteHeader />
       <main>
-        <section className={`${wrap} pb-4 pt-10 sm:pt-14`}>
+        <section className={`${wrap} pb-2 pt-10 sm:pt-14`}>
           <Ornament />
           <h1 className={`${h1} mt-5 max-w-[16ch]`}>Everything an invitation can do.</h1>
           <p className={`${lead} mt-5 max-w-[48ch]`}>Made for the way people actually celebrate: many functions, many families, one link.</p>

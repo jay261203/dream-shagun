@@ -46,8 +46,8 @@ describe("PATCH /api/weddings/[id]/details", () => {
   });
 
   it("checks colours against the invitation's own template, not the default one", async () => {
-    template = "ivory";
-    expect((await PATCH(patch(JSON.stringify({ color_preset: "blush", font_pair: "editorial" })), ctx())).status).toBe(200);
+    template = "noor";
+    expect((await PATCH(patch(JSON.stringify({ color_preset: "sand", font_pair: "classic" })), ctx())).status).toBe(200);
     template = "marigold";
     expect((await PATCH(patch(JSON.stringify({ color_preset: "blush" })), ctx())).status).toBe(422);
   });
@@ -57,7 +57,7 @@ describe("PATCH /api/weddings/[id]/details", () => {
     expect((await PATCH(patch(JSON.stringify({ bg_effect: "default", opening_style: "default" })), ctx())).status).toBe(200);
     forward.mockClear();
     for (const change of [{ bg_effect: "snow" }, { opening_style: "curtain" }, { bg_effect: 4 }]) expect((await PATCH(patch(JSON.stringify(change)), ctx())).status).toBe(422);
-    template = "ivory"; // no motion settings at all
+    template = "noor"; // no motion settings at all
     expect((await PATCH(patch(JSON.stringify({ opening_style: "envelope" })), ctx())).status).toBe(422);
     expect(forward).not.toHaveBeenCalled();
   });

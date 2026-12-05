@@ -34,71 +34,17 @@
     }
   },
   "colorPresets": {
-    "forest": {
-      "name": "Forest seal",
+    "sage": {
+      "name": "Sage and brass",
       "vars": {
-        "--color-primary": "#3d5a44",
-        "--color-primary-dark": "#2a4030",
-        "--color-accent": "#b2995f",
-        "--color-bg": "#fbfaf6",
-        "--color-surface": "#fffdf9",
-        "--color-ink": "#232a24",
-        "--color-muted": "#667066",
-        "--color-line": "#e2ded1",
-        "--color-seal": "#2f4a36",
-        "--color-seal-dark": "#1f3324",
-        "--seal-hi": "#4d6b54",
-        "--seal-ink": "#a9c0a8",
-        "--env-body": "#eee6da",
-        "--env-body-2": "#e6dccd",
-        "--env-flap": "#f3ece2",
-        "--env-in": "#d8ccb9",
-        "--fx-petal": "#fbf7e8",
-        "--fx-petal-2": "#9db894"
-      }
-    },
-    "burgundy": {
-      "name": "Burgundy seal",
-      "vars": {
-        "--color-primary": "#7a2e3b",
-        "--color-primary-dark": "#561f29",
-        "--color-accent": "#b79a60",
-        "--color-bg": "#fbf8f5",
-        "--color-surface": "#fffdf9",
-        "--color-ink": "#2b2123",
-        "--color-muted": "#72605f",
-        "--color-line": "#e8dcd6",
-        "--color-seal": "#6a2230",
-        "--color-seal-dark": "#4a1520",
-        "--seal-hi": "#8e3b4a",
-        "--seal-ink": "#e6bcc2",
-        "--env-body": "#eee6da",
-        "--env-body-2": "#e6dccd",
-        "--env-flap": "#f3ece2",
-        "--env-in": "#d8ccb9",
-        "--fx-petal": "#fbf7e8",
-        "--fx-petal-2": "#9db894"
-      }
-    },
-    "slate": {
-      "name": "Slate seal",
-      "vars": {
-        "--color-primary": "#3c566a",
-        "--color-primary-dark": "#2a3f4f",
-        "--color-accent": "#b3a272",
-        "--color-bg": "#f8f9f9",
-        "--color-surface": "#fffdf9",
-        "--color-ink": "#1f2830",
-        "--color-muted": "#5d6870",
-        "--color-line": "#dde1e3",
-        "--color-seal": "#3e586b",
-        "--color-seal-dark": "#2b3f4e",
-        "--seal-hi": "#5a778b",
-        "--seal-ink": "#b9ccda",
-        "--env-body": "#eee6da",
-        "--env-body-2": "#e6dccd",
-        "--env-flap": "#f3ece2",
-        "--env-in": "#d8ccb9",
+        "--color-primary": "#3d5847",
+        "--color-primary-dark": "#2c4333",
+        "--color-accent": "#b18b58",
+        "--color-bg": "#f7f0e4",
+        "--color-surface": "#fffaf2",
+        "--color-ink": "#3c4d3d",
+        "--color-muted": "#656f60",
+        "--color-line": "#ded2be",
         "--fx-petal": "#fbf7e8",
         "--fx-petal-2": "#9db894"
       }
@@ -129,8 +75,8 @@
     }
   },
   "defaults": {
-    "colorPreset": "forest",
+    "colorPreset": "sage",
     "fontPair": "stationery"
   },
-  "licence": "Own design, made for this product, no photographs or music. The envelope, wax seal, paper wash, tulips, lily and laurel are drawn in CSS and SVG. Fonts: EB Garamond, Mulish, Cormorant Garamond and Karla, SIL Open Font Licence, Google Fonts."
+  "licence": "Own layout, script and typography. Artwork (art/closed.webp, art/scene.webp): AI-generated photographic-style images supplied by the owner in the realistic pack, about 416 by 626 px, fixed colours, not photographs of real objects; replace with higher-resolution art before a large-screen launch, and confirm the generator's usage terms. Fonts: EB Garamond, Mulish, Cormorant Garamond and Karla, SIL Open Font Licence, Google Fonts."
 }

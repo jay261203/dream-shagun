@@ -252,7 +252,8 @@ body[data-opening="none"] .cover__front { display: none; }
 .replay[hidden] { display: none; }
 
 /* Floating petals, only inside the cover's inside panel, paused when it is off screen. */
-.fx-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.fx-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; animation: fx-in 1.4s ease both; }
+@keyframes fx-in { from { opacity: 0; } to { opacity: 1; } }
 .fx-petals[data-paused="1"] .fx-petal { animation-play-state: paused; }
 .fx-petal { position: absolute; top: -24px; width: 13px; height: 17px; border-radius: 80% 0 80% 0; background: var(--fx-petal, var(--color-accent)); opacity: .7; animation: fx-fall linear infinite; }
 .fx-petal--1 { width: 10px; height: 14px; background: var(--fx-petal-2, var(--color-primary)); opacity: .5; }
@@ -269,103 +270,73 @@ body[data-opening="none"] .cover__front { display: none; }
 @media (prefers-reduced-motion: reduce) { .fx-petals { display: none; } .js-reveal [data-photo-reveal] { clip-path: none; } }
 
 /* ---- Sealed With Love design ---- */
-/* Sealed With Love: stationery. A cream watercolour-paper envelope with four fold seams meeting under a wax seal, laurel sprigs
-   either side of it, tulips and a lily in the corners. Tap the seal and the invitation letter slides out and unfolds into the page.
-   Timeline of the opening (2 s): the seal splits (0 to 0.5 s), the flap turns back (0.35 to 1.15 s), the letter rises out
-   (0.9 to 1.9 s), the envelope fades as the letter becomes the page (1.5 to 2 s). */
-:root { --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .5  0 0 0 0 .36  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"); --r-btn: 999px; --r-card: 14px; --r-card-lg: 22px; --r-field: 12px; --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .25  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-body { background: var(--color-bg) var(--grain); }
+/* Sealed With Love. A photographic envelope (the owner's pack art, cut into layers here) lies on linen among white blossom. Tap the seal: the flap lifts and turns
+   back (the wax tears along the fold, half on the flap and half on the envelope, as real wax does), the invitation rises out of the envelope, and then unfolds from
+   its top edge into the page, a photographic sheet of botanical paper. The artwork is AI-generated photographic-style imagery supplied by the owner (art/closed.webp
+   and art/scene.webp, about 416 by 626 px, fixed colours); it is not a photograph of a real object. Only transforms and opacity move.
+   Timeline (2.1 s): the flap lifts a little (0 to 0.3 s), turns back (0.25 to 1.15 s), the letter rises (0.85 to 1.65 s), the page unfolds as the scene dissolves (1.2 to 2.1 s). */
+:root { --col: min(100vw, 520px); --r-btn: 999px; --r-card: 14px; --r-card-lg: 22px; --r-field: 12px; }
+body { background: var(--color-bg); }
 h1, h2, h3 { font-weight: 500; }
 h2 { text-align: center; font-size: 36px; color: var(--color-primary-dark); }
-h2::after { content: ""; display: block; width: 120px; height: 16px; margin: 14px auto 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M2 8 H48 M72 8 H118' stroke='%23b2995f' stroke-width='1' fill='none'/%3E%3Cg fill='%235f8a55'%3E%3Cellipse cx='54' cy='8' rx='6' ry='2.6' transform='rotate(-24 54 8)'/%3E%3Cellipse cx='66' cy='8' rx='6' ry='2.6' transform='rotate(24 66 8)'/%3E%3C/g%3E%3Ccircle cx='60' cy='8' r='2.2' fill='%23b2995f'/%3E%3C/svg%3E") center / contain no-repeat; }
+h2::after { content: ""; display: block; width: 120px; height: 16px; margin: 14px auto 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M2 8 H48 M72 8 H118' stroke='%23b18b58' stroke-width='1' fill='none'/%3E%3Cg fill='%235f7a50'%3E%3Cellipse cx='54' cy='8' rx='6' ry='2.6' transform='rotate(-24 54 8)'/%3E%3Cellipse cx='66' cy='8' rx='6' ry='2.6' transform='rotate(24 66 8)'/%3E%3C/g%3E%3Ccircle cx='60' cy='8' r='2.2' fill='%23b18b58'/%3E%3C/svg%3E") center / contain no-repeat; }
 .muted { text-align: center; }
 .story { text-align: center; font-family: var(--font-heading); font-size: 22px; font-style: italic; line-height: 1.6; }
-.block--tint { background: color-mix(in srgb, var(--color-primary) 7%, var(--color-bg)) var(--grain); }
+.block--tint { background: color-mix(in srgb, var(--color-primary) 7%, var(--color-bg)); }
 .kicker { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--color-muted); }
 
-.cover { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: var(--color-bg) var(--grain); }
+.cover { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #e9dfce; }
+.cover[data-offscreen="1"] * { animation-play-state: paused !important; }
 
-/* The letter the guest ends up reading: it is the page's first screen. */
-.cover__inside { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; }
+/* The invitation the guest ends up reading: a sheet of botanical paper in a phone-width column. */
+.cover__inside { position: absolute; inset: 0; display: flex; align-items: stretch; justify-content: center; perspective: 1400px; }
 .letter {
-  position: relative; width: min(100%, 440px); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 54px 30px 40px; text-align: center;
-  background: var(--color-surface) var(--grain); box-shadow: 0 30px 60px -36px rgba(40, 36, 20, .5), 0 0 0 1px var(--color-line);
+  position: relative; width: var(--col); height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 26% 16% 22%; text-align: center;
+  background: url(assets/scene.webp) 50% 50% / cover; transform-origin: 50% 0; box-shadow: 0 0 60px rgba(40, 36, 20, .25);
 }
-.letter__frame { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); pointer-events: none; }
-.letter__sprig { position: absolute; width: 130px; height: auto; pointer-events: none; opacity: .9; }
-.letter__sprig--a { left: -14px; bottom: -14px; transform: rotate(8deg); }
-.letter__sprig--b { right: -14px; top: -14px; transform: rotate(188deg); }
-.letter__photo { width: 120px; height: 150px; object-fit: cover; border-radius: 999px 999px 4px 4px; box-shadow: 0 0 0 4px var(--color-surface), 0 0 0 5px var(--color-line); }
+.letter__photo { width: 120px; height: 150px; object-fit: cover; border-radius: 999px 999px 4px 4px; box-shadow: 0 0 0 4px #fffaf2, 0 0 0 5px var(--color-line); }
 .names--inside { position: relative; z-index: 1; font-family: var(--font-heading); font-size: clamp(38px, 11vw, 54px); font-style: italic; font-weight: 500; line-height: 1.08; color: var(--color-primary-dark); }
 .names--inside span { font-style: normal; color: var(--color-accent); }
 .letter__line { font-size: 15px; font-style: italic; color: var(--color-muted); }
-.cover__date { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; }
+.cover__date { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-ink); }
 .cover__cue { margin-top: 10px; font-size: 13px; color: var(--color-muted); }
-.cover__inside .countdown { font-size: 16px; }
+.cover__inside .countdown { font-size: 16px; color: var(--color-primary); }
 
-/* The envelope scene: near-white page, flowers in two corners, the envelope in the middle. */
-.cover__front {
-  position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; padding: 56px 20px 40px; overflow: hidden;
-  background: var(--color-bg) var(--grain); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center;
-}
-.cover__flowers { position: absolute; height: auto; overflow: visible; pointer-events: none; }
-.cover__flowers--tr { right: -6px; top: -64px; width: min(52vw, 250px); transform: rotate(180deg); }
-.cover__flowers--bl { left: -10px; bottom: -8px; width: min(60vw, 290px); }
-.cover__hint { position: relative; font-size: 14px; letter-spacing: .08em; color: var(--color-muted); }
+/* The scene: the photograph in a column; beyond the column a blurred copy of it, so a tall phone shows no bars. */
+.cover__front { position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.cover__front::before { content: ""; position: absolute; inset: -6%; background: url(assets/closed.webp) 50% 50% / cover; filter: blur(18px) brightness(.97); }
+.cover__hint { position: relative; z-index: 1; margin: 0; font-size: 14px; letter-spacing: .08em; color: #4a4638; text-shadow: 0 1px 6px rgba(255, 255, 255, .7); }
+.cover__skip { color: #3d3a2e; z-index: 6; text-shadow: 0 1px 6px rgba(255, 255, 255, .8); }
 
-.env { --w: min(86vw, 390px); position: relative; width: var(--w); height: calc(var(--w) * .72); perspective: 1400px; filter: drop-shadow(0 22px 20px rgba(80, 60, 40, .2)); }
-.env__back { position: absolute; inset: 0; border-radius: 3px; background: var(--env-in); }
-.env__letter {
-  position: absolute; left: 7%; right: 7%; top: 9%; height: 86%; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 12px 0;
-  background: var(--color-surface) var(--grain); border-radius: 2px; box-shadow: 0 0 0 1px var(--color-line);
+.pe { position: relative; width: var(--col); aspect-ratio: 416 / 626; perspective: 1500px; }
+.pe__body, .pe__front, .pe__flapfront { position: absolute; inset: 0; background: url(assets/closed.webp) 0 0 / 100% 100% no-repeat; }
+.pe__body { z-index: 1; clip-path: polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 7.933% 24.920%, 96.394% 24.920%, 53.125% 55.911%, 7.933% 24.920%, 0% 0%); }
+.pe__front { z-index: 4; clip-path: polygon(0% 24.920%, 7.933% 24.920%, 53.125% 55.911%, 96.394% 24.920%, 100% 24.920%, 100% 100%, 0% 100%); }
+.pe__interior { position: absolute; inset: 0; z-index: 2; clip-path: polygon(7.212% 24.601%, 97.115% 24.601%, 97.115% 57.508%, 7.212% 57.508%); background: radial-gradient(ellipse 70% 60% at 50% 25%, #6f7d62, #46543f 70%); box-shadow: inset 0 14px 22px rgba(0, 0, 0, .35); }
+.pe__letter {
+  position: absolute; left: 12%; width: 76%; top: 29%; height: 41%; z-index: 3; display: grid; place-items: center;
+  background: url(assets/scene.webp) 50% 38% / 150% auto; box-shadow: 0 0 0 1px rgba(120, 100, 70, .35), 0 6px 14px rgba(0, 0, 0, .25);
 }
-.env__letter-line { width: 70%; height: 3px; border-radius: 2px; background: var(--color-line); }
-.env__letter-line--short { width: 42%; }
-.env__letter-mono { margin-top: 6px; font-family: var(--font-heading); font-style: italic; font-size: 22px; color: var(--color-primary); }
+.pe__mono { font-family: var(--font-heading); font-style: italic; font-size: 26px; color: var(--color-primary); }
+.pe__flap { position: absolute; inset: 0; z-index: 5; transform-origin: 50% 24.920%; transform-style: preserve-3d; }
+.pe__flapfront { clip-path: polygon(6.731% 24.441%, 97.596% 24.441%, 53.125% 56.869%); backface-visibility: hidden; }
+.pe__flapback { position: absolute; inset: 0; clip-path: polygon(6.731% 24.441%, 97.596% 24.441%, 53.125% 56.869%); backface-visibility: hidden; transform: rotateX(180deg); background: linear-gradient(180deg, #5e6d52, #7b8a6c); }
+.pe__seal { position: absolute; z-index: 6; left: 52.9%; top: 51.1%; width: 21%; aspect-ratio: 1; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pe__seal:hover { box-shadow: 0 0 0 3px rgba(255, 236, 170, .55), 0 0 22px 6px rgba(255, 224, 140, .45); }
+.pe__seal:focus-visible { outline: 3px solid #fff3c4; outline-offset: 5px; }
 
-/* The three front flaps meet at the middle like a real envelope; the fold seams are a fine shadow along their edges. */
-.env__faces { position: absolute; inset: 0; z-index: 3; filter: drop-shadow(0 0 .7px rgba(110, 80, 50, .65)); }
-.env__face { position: absolute; inset: 0; background-color: var(--env-body); background-image: var(--paper); }
-.env__face--l { clip-path: polygon(0 0, 50% 50%, 0 100%); background-image: linear-gradient(100deg, rgba(120, 90, 60, .14), transparent 70%), var(--paper); }
-.env__face--r { clip-path: polygon(100% 0, 50% 50%, 100% 100%); background-image: linear-gradient(260deg, rgba(120, 90, 60, .14), transparent 70%), var(--paper); }
-.env__face--b { clip-path: polygon(0 100%, 50% 50%, 100% 100%); background-color: var(--env-body-2); background-image: linear-gradient(0deg, rgba(120, 90, 60, .12), transparent 65%), var(--paper); }
-.env__flap {
-  position: absolute; left: 0; right: 0; top: 0; height: 50%; z-index: 5; transform-origin: top center; clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background-color: var(--env-flap); background-image: linear-gradient(180deg, rgba(255, 255, 255, .35), transparent 60%), var(--paper);
-}
-.flap__laurel { position: absolute; left: 50%; bottom: 6%; width: 46%; height: auto; overflow: visible; translate: -50% 0; }
-.env__seal {
-  position: absolute; left: 50%; top: 50%; z-index: 6; width: 26%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
-  translate: -50% -50%; animation: seal-pulse 2.8s ease-in-out infinite; -webkit-tap-highlight-color: transparent;
-  filter: drop-shadow(0 5px 6px rgba(25, 35, 25, .4));
-}
-.env__seal:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 8px; border-radius: 50%; }
-.seal__half { position: absolute; inset: 0; }
-.seal__half--l { clip-path: inset(0 49.2% 0 0); }
-.seal__half--r { clip-path: inset(0 0 0 49.2%); }
-.seal__art { display: block; width: 100%; height: 100%; }
-.seal__mono {
-  position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-heading); font-size: clamp(20px, 6.4vw, 30px); font-weight: 500; letter-spacing: .08em;
-  color: var(--seal-ink); text-shadow: 0 1px 0 rgba(255, 255, 255, .16), 0 -1px 0 rgba(0, 0, 0, .35);
-}
-@keyframes seal-pulse { 0%, 100% { scale: 1; } 50% { scale: 1.05; } }
-
-/* Opening. */
-.cover.is-opening .env__seal { animation: none; pointer-events: none; }
-.cover.is-opening .seal__mono { opacity: 0; transition: opacity .2s ease; }
-.cover.is-opening .seal__half--l { animation: seal-left .55s cubic-bezier(.3, .7, .3, 1) forwards; }
-.cover.is-opening .seal__half--r { animation: seal-right .55s cubic-bezier(.3, .7, .3, 1) forwards; }
-@keyframes seal-left { to { transform: translate(-34px, 12px) rotate(-22deg); opacity: 0; } }
-@keyframes seal-right { to { transform: translate(34px, 12px) rotate(22deg); opacity: 0; } }
-.cover.is-opening .env__flap { animation: flap-open .8s .4s cubic-bezier(.5, 0, .3, 1) forwards; }
-@keyframes flap-open { 0% { transform: rotateX(0); z-index: 5; } 49% { z-index: 5; } 50% { z-index: 1; } 100% { transform: rotateX(180deg); z-index: 1; } }
-.cover.is-opening .env__letter { animation: letter-out 1.1s .9s cubic-bezier(.5, 0, .2, 1) forwards; }
-@keyframes letter-out { 0% { transform: translateY(0) scale(1); } 55% { transform: translateY(-58%) scale(1); } 100% { transform: translateY(-34%) scale(2.1); opacity: 0; } }
-.cover.is-opening .cover__hint { opacity: 0; transition: opacity .4s ease; }
-.cover.is-opening .cover__front { animation: front-fade .5s 1.5s ease forwards; pointer-events: none; }
-@keyframes front-fade { to { opacity: 0; } }
+/* Opening: transforms and opacity only. */
+.cover.is-opening .pe__seal { pointer-events: none; box-shadow: none; }
+.cover.is-opening .pe__flap { will-change: transform; animation: flap-open .8s .1s cubic-bezier(.45, 0, .2, 1) forwards; }
+@keyframes flap-open { 0% { transform: rotateX(0); opacity: 1; } 14% { transform: rotateX(-5deg); } 72% { opacity: 1; } 100% { transform: rotateX(-180deg); opacity: 0; } }
+.cover.is-opening .pe__letter { will-change: transform; animation: letter-out .85s .7s cubic-bezier(.4, 0, .25, 1) forwards; }
+@keyframes letter-out { 0% { transform: translateY(0); opacity: 1; } 72% { transform: translateY(-36%) scale(1.02); opacity: 1; } 100% { transform: translateY(-44%) scale(1.07); opacity: 0; } }
+.cover.is-opening .cover__hint { opacity: 0; transition: opacity .3s ease; }
+.cover.is-opening .cover__front { will-change: opacity; animation: scene-dissolve .6s 1.35s cubic-bezier(.4, 0, .2, 1) forwards; pointer-events: none; }
+@keyframes scene-dissolve { to { opacity: 0; } }
+.cover.is-opening .letter { will-change: transform, opacity; animation: letter-unfold .8s 1.3s cubic-bezier(.22, .8, .24, 1) both; }
+@keyframes letter-unfold { from { opacity: 0; transform: perspective(1000px) rotateX(-82deg) translateY(-3%); } 55% { opacity: 1; } to { opacity: 1; transform: perspective(1000px) rotateX(0) translateY(0); } }
 .cover.is-open .cover__front { visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .env__seal { animation: none; } }
 
 .event h3 { font-size: 26px; }
 .timeline { border-left: 1px solid var(--color-accent); }

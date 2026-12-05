@@ -251,7 +251,8 @@ body[data-opening="none"] .cover__front { display: none; }
 .replay[hidden] { display: none; }
 
 /* Floating petals, only inside the cover's inside panel, paused when it is off screen. */
-.fx-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.fx-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; animation: fx-in 1.4s ease both; }
+@keyframes fx-in { from { opacity: 0; } to { opacity: 1; } }
 .fx-petals[data-paused="1"] .fx-petal { animation-play-state: paused; }
 .fx-petal { position: absolute; top: -24px; width: 13px; height: 17px; border-radius: 80% 0 80% 0; background: var(--fx-petal, var(--color-accent)); opacity: .7; animation: fx-fall linear infinite; }
 .fx-petal--1 { width: 10px; height: 14px; background: var(--fx-petal-2, var(--color-primary)); opacity: .5; }

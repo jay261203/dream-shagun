@@ -41,9 +41,10 @@ describe.each(designs)("the %s design", (id) => {
     }
     for (const cls of [".rsvp__event", ".gbook", ".gift__card", ".sharelink", ".music", ".sr-only", ".credits"]) expect(t.css, cls).toContain(cls);
     expect(t.hasEffects).toBe(true);
-    expect(Object.keys(t.manifest.colorPresets).length).toBeGreaterThanOrEqual(3);
+    // drawn designs have three colours; a design built on fixed photographic artwork has the one it was made in
+    expect(Object.keys(t.manifest.colorPresets).length).toBeGreaterThanOrEqual(1);
     for (const [key, preset] of Object.entries(t.manifest.colorPresets)) for (const v of REQUIRED_VARS) expect(preset.vars[v], `${key} ${v}`).toBeTruthy();
-    expect(t.manifest.licence).toMatch(/Own design/);
+    expect(t.manifest.licence).toMatch(/Own (design|layout)/);
     // a template that declares motion settings must give the editor something coherent to offer
     if (t.manifest.motion) {
       expect(t.html).toContain("data-opening-ms");

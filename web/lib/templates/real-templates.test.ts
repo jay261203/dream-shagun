@@ -56,9 +56,10 @@ describe("templates in the repo", async () => {
     if (template.hasEffects) expect(template.effectsVersion).toMatch(/^[0-9a-f]{10}$/);
   });
 
-  it.each(ids)("%s declares at least two colour presets and two font pairs", async (id) => {
+  it.each(ids)("%s declares a colour preset and at least two font pairs", async (id) => {
     const { manifest } = await loadTemplate(id);
-    expect(Object.keys(manifest.colorPresets).length).toBeGreaterThanOrEqual(2);
+    // a design built on fixed photographic artwork has the one colour it was made in
+    expect(Object.keys(manifest.colorPresets).length).toBeGreaterThanOrEqual(1);
     expect(Object.keys(manifest.fontPairs).length).toBeGreaterThanOrEqual(2);
   });
 

@@ -43,12 +43,12 @@ export async function DesignGrid({ limit }: { limit?: number }) {
               {t.opening ? <p className="text-[15px] text-muted">Opens with: {(OPENING_LABELS[t.opening] ?? t.opening).toLowerCase()}</p> : null}
             </div>
             <div>
-              <p className="text-[14px] text-muted">One design, {t.colors.length} colours</p>
-              <ul className="mt-2 grid grid-cols-3 gap-2">
+              <p className="text-[14px] text-muted">{t.colors.length === 1 ? "The invitation, opened" : `One design, ${t.colors.length} colours`}</p>
+              <ul className={`mt-2 grid gap-2 ${t.colors.length === 1 ? "grid-cols-1" : "grid-cols-3"}`}>
                 {t.colors.map((c) => (
                   <li key={c.id}>
                     <div className="overflow-hidden rounded-md border border-line bg-surface">
-                      <Image src={inside(t, c.id)} alt={`${t.name} in ${c.name}`} width={780} height={1000} loading="lazy" sizes="120px" className="block aspect-[4/3] w-full object-cover object-top" />
+                      <Image src={inside(t, c.id)} alt={`${t.name} in ${c.name}`} width={780} height={1280} loading="lazy" sizes={t.colors.length === 1 ? "(min-width: 1024px) 340px, 90vw" : "120px"} className={`block w-full object-cover ${t.colors.length === 1 ? "aspect-[16/10] object-[50%_38%]" : "aspect-[4/3] object-top"}`} />
                     </div>
                     <p className="mt-1.5 flex items-center gap-1.5 text-[13px]">
                       <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{ background: c.color }} />

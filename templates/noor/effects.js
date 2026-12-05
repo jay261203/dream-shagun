@@ -56,6 +56,33 @@
     window.setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3600);
   };
 
+  // ---- Floating petals: a few, only in the cover's inside panel, only while the cover is on screen, and only once the opening has
+  // finished, so the opening itself carries no extra work and a phone keeps its frame rate. They fade in as the cover settles.
+  var inside = cover && cover.querySelector(".cover__inside");
+  var petalsMade = false;
+  var makePetals = function () {
+    if (petalsMade || effect !== "petals" || !inside || reduce) return;
+    petalsMade = true;
+    var layer = doc.createElement("div");
+    layer.className = "fx-petals";
+    layer.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < (soft ? 6 : 14); i++) {
+      var petal = doc.createElement("span");
+      petal.className = "fx-petal fx-petal--" + (i % 3);
+      petal.style.left = Math.round(Math.random() * 96) + "%";
+      petal.style.animationDuration = 9 + Math.random() * 8 + "s";
+      petal.style.animationDelay = -Math.random() * 14 + "s";
+      petal.style.setProperty("--drift", Math.round(Math.random() * 90 - 45) + "px");
+      layer.appendChild(petal);
+    }
+    inside.appendChild(layer);
+    if (hasIO) {
+      new IntersectionObserver(function (entries) {
+        layer.setAttribute("data-paused", entries[0].isIntersecting ? "0" : "1");
+      }).observe(cover);
+    }
+  };
+
   // ---- The opening. The template's CSS draws every state; this only moves between them.
   // is-opening starts the transitions, is-open (after data-opening-ms) hides the front, no-motion makes it instant.
   var celebrate = function () {
@@ -63,6 +90,7 @@
   };
   var afterOpen = function () {
     remember();
+    makePetals();
     var inside = cover && cover.querySelector(".cover__inside");
     if (inside) {
       inside.setAttribute("tabindex", "-1");
@@ -77,6 +105,7 @@
     };
     if (openingOff || reduce || remembered()) {
       openNow();
+      makePetals();
     } else {
       var duration = parseInt(cover.getAttribute("data-opening-ms") || "1700", 10);
       var start = function (event) {
@@ -108,27 +137,11 @@
     });
   });
 
-  // ---- Floating petals: a few, only in the cover's inside panel, and only while the cover is on screen.
-  var inside = cover && cover.querySelector(".cover__inside");
-  if (effect === "petals" && inside && !reduce) {
-    var layer = doc.createElement("div");
-    layer.className = "fx-petals";
-    layer.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < (soft ? 6 : 14); i++) {
-      var petal = doc.createElement("span");
-      petal.className = "fx-petal fx-petal--" + (i % 3);
-      petal.style.left = Math.round(Math.random() * 96) + "%";
-      petal.style.animationDuration = 9 + Math.random() * 8 + "s";
-      petal.style.animationDelay = -Math.random() * 14 + "s";
-      petal.style.setProperty("--drift", Math.round(Math.random() * 90 - 45) + "px");
-      layer.appendChild(petal);
-    }
-    inside.appendChild(layer);
-    if (hasIO) {
-      new IntersectionObserver(function (entries) {
-        layer.setAttribute("data-paused", entries[0].isIntersecting ? "0" : "1");
-      }).observe(cover);
-    }
+  // ---- Nothing keeps animating once the cover has scrolled away: the cover gets data-offscreen="1" and the CSS pauses its animations.
+  if (cover && hasIO) {
+    new IntersectionObserver(function (entries) {
+      cover.setAttribute("data-offscreen", entries[0].isIntersecting ? "0" : "1");
+    }).observe(cover);
   }
 
   // ---- Scroll reveal, photo reveal and SVG line drawing: all start when the element scrolls into view.

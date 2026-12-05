@@ -25,7 +25,9 @@ const SHOTS = [];
 for (const id of ids) {
   const manifest = JSON.parse(readFileSync(`${templatesDir}${id}/manifest.json`, "utf8"));
   SHOTS.push([`${id}-cover`, id, manifest.defaults.colorPreset, "top", 640]);
-  for (const color of Object.keys(manifest.colorPresets)) SHOTS.push([`${id}-${color}-inside`, id, color, "journey", 500]);
+  const colors = Object.keys(manifest.colorPresets);
+  // a design with one colour shows the invitation just after it opens; the others show a section in each colour
+  for (const color of colors) SHOTS.push([`${id}-${color}-inside`, id, color, colors.length === 1 ? "opened" : "journey", colors.length === 1 ? 640 : 500]);
 }
 SHOTS.push(["rose-events", "marigold", "rose", 1166, 500], ["marigold-reply", "marigold", "marigold", 2234, 500], ["forest-guestbook", "marigold", "forest", 3830, 500]);
 
@@ -36,8 +38,12 @@ for (const [name, id, color, where, height] of SHOTS.filter(([, id]) => !only ||
   const page = await browser.newPage({ viewport: { width: 390, height }, deviceScaleFactor: 2 });
   await page.goto(`${WEB}/preview/${id}?bride=Meera&groom=Dev&date=2027-02-13&color=${color}`, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: ".music,[data-music-button]{display:none!important}" });
+  if (where === "opened") {
+    await page.click("[data-open]", { force: true });
+    await page.waitForTimeout(3600); // the opening, then the invitation settles
+  }
   await page.evaluate((w) => {
-    const y = w === "top" ? 0 : typeof w === "number" ? w : (document.querySelector(`[data-section="${w}"]`)?.getBoundingClientRect().top ?? 0) + window.scrollY - 20;
+    const y = w === "top" || w === "opened" ? 0 : typeof w === "number" ? w : (document.querySelector(`[data-section="${w}"]`)?.getBoundingClientRect().top ?? 0) + window.scrollY - 20;
     window.scrollTo({ top: y, behavior: "instant" });
   }, where);
   await page.waitForTimeout(1500); // petals settle and the sections fade in

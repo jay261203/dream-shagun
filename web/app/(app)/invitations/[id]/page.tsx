@@ -35,10 +35,11 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   const live = w.status === "published";
 
   const supabase = await createClient();
-  const [{ data: events }, { data: guests }, { count: messages }] = await Promise.all([
+  const [{ data: events }, { data: guests }, { count: messages }, { count: listed }] = await Promise.all([
     supabase.from("events").select("id, name, starts_at").eq("wedding_id", id).order("starts_at", { ascending: true }),
     supabase.from("guests").select("id").eq("wedding_id", id),
     supabase.from("guestbook").select("id", { count: "exact", head: true }).eq("wedding_id", id),
+    supabase.from("invitees").select("id", { count: "exact", head: true }).eq("wedding_id", id),
   ]);
   const guestIds = (guests ?? []).map((g) => g.id);
   const { data: rows } = guestIds.length ? await supabase.from("rsvps").select("guest_id, event_id, response, party_size, food_choice, allergies").in("guest_id", guestIds) : { data: [] };
@@ -49,11 +50,15 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   const dateText = m ? longDay.format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))) : null;
 
   const comingNow = counts.reduce((max, c) => Math.max(max, c.coming), 0);
-  const steps: [string, boolean][] = [
-    ["Add your names and date", Boolean(w.bride_name && w.groom_name && w.wedding_date)],
-    ["Add at least one event", eventList.length > 0],
-    ["Publish to get your link", live],
+  // What to do next, in order, each one a link to the page that does it. It stays until everything is done.
+  const steps: { label: string; done: boolean; href: string }[] = [
+    { label: "Add your names and date", done: Boolean(w.bride_name && w.groom_name && w.wedding_date), href: `/editor/${id}/story` },
+    { label: "Add at least one event", done: eventList.length > 0, href: `/editor/${id}/events` },
+    { label: "Publish to get your link", done: live, href: `/editor/${id}/publish` },
+    { label: "Add the people you are inviting", done: (listed ?? 0) > 0, href: `/guests/list?invitation=${id}` },
+    { label: "Send the link and collect replies", done: guestIds.length > 0, href: `/editor/${id}/publish` },
   ];
+  const nextStep = steps.find((x) => !x.done);
 
   return (
     <WorkspaceShell weddingId={id} names={`${w.bride_name} and ${w.groom_name}`} status={w.status} active="overview">
@@ -114,29 +119,33 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
           </section>
 
           <div className="flex flex-col gap-5">
+            {nextStep ? (
+              <section className={`${card} p-4`}>
+                <h2 className="text-lg font-medium">Next steps</h2>
+                <ol className="mt-2 flex flex-col gap-0.5 text-[15px]">
+                  {steps.map((x) => (
+                    <li key={x.label}>
+                      <Link href={x.href} aria-current={x === nextStep ? "step" : undefined} className={`flex min-h-11 items-center gap-2 rounded-lg px-1.5 hover:bg-surface ${x === nextStep ? "font-medium" : ""}`}>
+                        <span aria-hidden="true" className={`flex size-5 shrink-0 items-center justify-center rounded-full text-xs ${x.done ? "bg-accent text-white" : x === nextStep ? "border-2 border-accent" : "border border-field"}`}>{x.done ? "✓" : ""}</span>
+                        <span className={x.done ? "text-muted line-through decoration-muted/50" : ""}>{x.label}</span>
+                        <span className="sr-only">{x.done ? " (done)" : ""}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ) : null}
             {live ? (
               <section className={`${card} flex flex-col gap-3 p-4`}>
                 <h2 className="text-lg font-medium">Your link</h2>
                 <CopyLink path={`/w/${w.slug}`} />
                 <p className="text-[14px] text-muted">Send it on WhatsApp, email or anywhere. Guests need no account.</p>
               </section>
-            ) : (
-              <section className={`${card} p-4`}>
-                <h2 className="text-lg font-medium">Before you publish</h2>
-                <ul className="mt-2 flex flex-col gap-1.5 text-[15px]">
-                  {steps.map(([label, done]) => (
-                    <li key={label} className="flex items-center gap-2">
-                      <span aria-hidden="true" className={`flex size-5 items-center justify-center rounded-full text-xs ${done ? "bg-accent text-white" : "border border-field"}`}>{done ? "✓" : ""}</span>
-                      <span className={done ? "text-muted" : ""}>{label}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+            ) : null}
             <section className={`${card} flex flex-col gap-3 p-4`}>
               <h2 className="text-lg font-medium">Guests</h2>
-              <p className="text-[15px] text-muted">{guestIds.length} {guestIds.length === 1 ? "reply" : "replies"} and {messages ?? 0} {(messages ?? 0) === 1 ? "message" : "messages"} so far.</p>
-              <Link href={`/guests?invitation=${id}`} className={btnQuiet}>Open guests</Link>
+              <p className="text-[15px] text-muted">{listed ?? 0} on your guest list, {guestIds.length} {guestIds.length === 1 ? "reply" : "replies"} and {messages ?? 0} {(messages ?? 0) === 1 ? "message" : "messages"} so far.</p>
+              <Link href={`/guests/list?invitation=${id}`} className={btnQuiet}>Open guest list</Link>
             </section>
           </div>
         </div>

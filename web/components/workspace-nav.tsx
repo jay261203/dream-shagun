@@ -9,7 +9,7 @@ export type WorkspaceKey =
   | "overview"
   | "story" | "journey" | "events" | "sections" | "look" | "wishes"
   | "list" | "replies" | "guestbook" | "catering" | "gifts"
-  | "publish";
+  | "publish" | "settings";
 
 export type NavItem = { key: WorkspaceKey; label: string; href: string; badge?: number };
 export type NavGroup = { title: string | null; items: NavItem[] };
@@ -50,7 +50,13 @@ export function workspaceGroups(weddingId: string, mode: Mode, badges: { list?: 
         { key: "wishes", label: "Gifts and wishes", href: `${edit}/wishes` },
       ],
     },
-    { title: "Share", items: [{ key: "publish", label: "Publish and share", href: `${edit}/publish` }] },
+    {
+      title: "Share",
+      items: [
+        { key: "publish", label: "Publish and share", href: `${edit}/publish` },
+        { key: "settings", label: "Settings", href: `${edit}/settings` },
+      ],
+    },
   ];
 }
 
@@ -58,7 +64,7 @@ export function workspaceGroups(weddingId: string, mode: Mode, badges: { list?: 
 export function activeKeyFromPath(pathname: string): WorkspaceKey | null {
   if (/^\/invitations\/[^/]+\/?$/.test(pathname)) return "overview";
   const editor = /^\/editor\/[^/]+\/([a-z]+)/.exec(pathname)?.[1];
-  if (editor && ["story", "journey", "events", "sections", "look", "wishes", "publish"].includes(editor)) return editor as WorkspaceKey;
+  if (editor && ["story", "journey", "events", "sections", "look", "wishes", "publish", "settings"].includes(editor)) return editor as WorkspaceKey;
   if (pathname === "/guests") return "replies";
   if (pathname === "/guests/list") return "list";
   const guests = /^\/guests\/([a-z]+)/.exec(pathname)?.[1];

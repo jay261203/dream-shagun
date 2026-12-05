@@ -32,17 +32,17 @@ invitation and Sign out, and nothing else.
 | Dashboard | Your invitations: each row has Manage and Guests; Create invitation | `/dashboard`, `/create` |
 | Manage (one invitation) | Overview | `/invitations/[id]` |
 | Manage | Couple and story, Our journey, Events, Sections, Look and music, Gifts and wishes | `/editor/[id]/{story,journey,events,sections,look,wishes}` |
-| Manage | Publish and share | `/editor/[id]/publish` |
-| Guests (same invitation) | Replies, Guestbook, Catering, Gift register | `/guests?invitation=[id]`, `/guests/{guestbook,catering,gifts}?invitation=[id]` |
+| Manage | Publish and share, Settings (link and publish state, reply deadline, delete invitation) | `/editor/[id]/{publish,settings}` |
+| Guests (same invitation) | Guest list, Replies, Guestbook, Catering, Gift register | `/guests/list?invitation=[id]`, `/guests?invitation=[id]`, `/guests/{guestbook,catering,gifts}?invitation=[id]` |
 
-Public: home, Templates, Template detail (try it), Features, the guest invitation `/w/[slug]` and its gift page.
+Public: home, Templates, Template detail (try it), Features, Help, About, Contact, Privacy, Terms (the last four are in the footer; Help is in the top bar), the guest invitation `/w/[slug]` and its gift page.
 
 There is no view of guests across invitations: `/guests` without an invitation goes straight to the only invitation's
 guests, or to the dashboard to choose one. (Replies and Guestbook across invitations were dropped on 5 Dec 2026; a
 caterer, a gift register and a guest list all belong to one celebration.)
 
-Not built yet (kept out of the navigation until they exist): guest list with groups and import (DS-43), photos/album,
-settings, reminders and messaging, check-in.
+Not built yet (kept out of the navigation until they exist): photos/album, automatic reminders and messaging, check-in,
+groups with per-event invitation lists.
 
 ## Layout
 

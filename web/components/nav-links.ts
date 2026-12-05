@@ -6,4 +6,5 @@ export const TRY_LABEL = "Create invitation";
 export const NAV_LINKS = [
   { href: "/templates", label: "Templates" },
   { href: "/features", label: "Features" },
+  { href: "/help", label: "Help" },
 ] as const;

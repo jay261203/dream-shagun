@@ -73,8 +73,11 @@ export function SiteFooter({ credits = [] }: { credits?: string[] }) {
           </ul>
         </nav>
       </div>
-      <div className="mx-auto mt-6 flex w-full max-w-[1280px] flex-wrap gap-x-6 gap-y-1 border-t border-line pt-5 text-[13px] text-muted">
+      <div className="mx-auto mt-6 flex w-full max-w-[1280px] flex-wrap items-center gap-x-6 gap-y-1 border-t border-line pt-5 text-[13px] text-muted">
         <span>&copy; 2026 {brand.name}</span>
+        {[["/about", "About"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/terms", "Terms"]].map(([href, label]) => (
+          <Link key={href} href={href} className="inline-flex min-h-11 items-center hover:underline">{label}</Link>
+        ))}
         {credits.length > 0 ? <span>{credits.join(" · ")}</span> : null}
       </div>
     </footer>

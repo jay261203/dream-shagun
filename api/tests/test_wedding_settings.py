@@ -71,7 +71,7 @@ class TestChanges:
     def test_the_answer_never_includes_money_details(self, client, db, owner):
         body = client.patch(url(), json={"story": "x"}, headers=owner).json()
         assert "upi_id" not in body
-        assert set(body) == {"id", "bride_name", "groom_name", "wedding_date", "story", "color_preset", "font_pair", "music_enabled", "opening_enabled", "opening_style", "bg_effect", "motion_intensity", "gift_mode", "sections_enabled"}
+        assert set(body) == {"id", "bride_name", "groom_name", "wedding_date", "rsvp_deadline", "story", "color_preset", "font_pair", "music_enabled", "opening_enabled", "opening_style", "bg_effect", "motion_intensity", "gift_mode", "sections_enabled"}
 
     def test_names_dates_and_story(self, client, db, owner):
         res = client.patch(url(), json={"bride_name": "  Meera Shah ", "groom_name": "Dev", "wedding_date": "2028-03-04", "story": "  Hello  "}, headers=owner)
@@ -126,3 +126,25 @@ class TestChanges:
     def test_sending_null_for_a_required_field_does_not_clear_it(self, client, db, owner):
         client.patch(url(), json={"bride_name": None, "story": "kept going"}, headers=owner)
         assert row(db)["bride_name"] == "Meera"
+
+
+class TestReplyDeadlineAndDelete:
+    def test_the_reply_deadline_can_be_set_and_cleared(self, client, db, owner):
+        res = client.patch(url(), json={"rsvp_deadline": "2028-01-31"}, headers=owner)
+        assert res.status_code == 200 and res.json()["rsvp_deadline"] == "2028-01-31"
+        assert client.patch(url(), json={"rsvp_deadline": None}, headers=owner).json()["rsvp_deadline"] is None
+        assert client.patch(url(), json={"rsvp_deadline": "1999-01-01"}, headers=owner).status_code == 422
+
+    def test_a_helper_cannot_delete_and_a_stranger_gets_not_found(self, client, db, make_token):
+        wedding = f"/weddings/{WEDDING_A}"
+        assert client.delete(wedding, headers=auth(make_token(sub="helper-a"))).status_code == 403
+        assert client.delete(wedding, headers=auth(make_token(sub="owner-b"))).status_code == 404
+        assert client.delete(wedding).status_code == 401
+        assert len(db.tables["weddings"]) == 2
+
+    def test_the_owner_deletes_the_invitation_and_its_photos(self, client, db, make_token):
+        db.files[f"{WEDDING_A}/p.jpg"] = b"x"
+        db.files[f"{WEDDING_B}/q.jpg"] = b"y"
+        assert client.delete(f"/weddings/{WEDDING_A}", headers=auth(make_token(sub="owner-a"))).status_code == 204
+        assert [w["id"] for w in db.tables["weddings"]] == [WEDDING_B]
+        assert list(db.files) == [f"{WEDDING_B}/q.jpg"]

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
+
 import { GuestsShell } from "@/components/guests-shell";
 import { pageTitle } from "@/lib/brand";
 import { invitationNames, loadMyInvitations } from "@/lib/my-invitations";
@@ -14,7 +16,7 @@ const when = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: 
 
 export default function GuestbookPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading messages...</main>}>
+    <Suspense fallback={<Suspense fallback={null}><WorkspaceSkeleton /></Suspense>}>
       <Content searchParams={searchParams} />
     </Suspense>
   );
@@ -34,6 +36,7 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
 
   return (
     <GuestsShell active="guestbook" invitations={invitations} selected={selected?.id ?? null}>
+      {messages.length > 0 ? <p className="mb-3 text-[15px] text-muted">{messages.length === 1 ? "1 message" : `${messages.length} messages`}. Only the people managing {selected ? "this invitation" : "your invitations"} can read them.</p> : null}
       {messages.length === 0 ? (
         <p className="rounded-card border border-line bg-white p-6 text-muted">No messages yet. They appear here when guests leave one on an invitation.</p>
       ) : (

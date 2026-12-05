@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
+
 import { GuestsShell } from "@/components/guests-shell";
 import { pageTitle } from "@/lib/brand";
 import { invitationNames, loadMyInvitations } from "@/lib/my-invitations";
@@ -15,7 +17,7 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export default function CateringPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading the numbers...</main>}>
+    <Suspense fallback={<Suspense fallback={null}><WorkspaceSkeleton /></Suspense>}>
       <Content searchParams={searchParams} />
     </Suspense>
   );

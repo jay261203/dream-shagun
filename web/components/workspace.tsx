@@ -1,27 +1,17 @@
-import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 
 import { AppNav } from "@/components/app-nav";
 import { PreviewPane } from "@/components/preview-pane";
+import { WorkspaceSidebar, type WorkspaceKey, workspaceGroups } from "@/components/workspace-nav";
 import { Logo } from "@/components/site-chrome";
 import { createClient } from "@/lib/supabase/server";
 
-/* The host's workspace for one invitation: one bar and one sidebar for editing, events and publishing, so they feel like
-   one place. What guests sent back (replies, guestbook, gifts) lives in the separate Guests area (3 Dec 2026).
-   Only modules that exist are listed. */
+/* The host's workspace for one invitation: one bar and one sidebar, grouped the way hosts think about it: look at it,
+   edit it (Invitation), see what guests sent back (Guests), then share it. Everything about one invitation is here, so
+   there is no second row of tabs. The cross-invitation Guests view is still in the top bar. Only modules that exist are
+   listed. */
 
-export type WorkspaceKey = "overview" | "story" | "journey" | "sections" | "look" | "wishes" | "events" | "publish";
-
-/** The editing pages that live under the "Invitation" item, shown as tabs inside it. */
-const INVITATION_TABS = [
-  { key: "story", label: "Couple and story" },
-  { key: "journey", label: "Our journey" },
-  { key: "sections", label: "Sections" },
-  { key: "look", label: "Look and music" },
-  { key: "wishes", label: "Gifts and wishes" },
-] as const;
-
-const isInvitationTab = (k: WorkspaceKey) => INVITATION_TABS.some((t) => t.key === k);
+export type { WorkspaceKey };
 
 /** The slim bar for signed-in pages (each page renders it, outside its loading boundary): the name and sign out, none of the marketing links. */
 export function WorkspaceHeader() {
@@ -54,8 +44,6 @@ type Props = {
   children: ReactNode;
 };
 
-type Item = { key: WorkspaceKey; label: string; href: string; on: boolean };
-
 function longDate(value: string | null): string | null {
   const m = value ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(value) : null;
   if (!m) return null;
@@ -63,80 +51,38 @@ function longDate(value: string | null): string | null {
 }
 
 export async function WorkspaceShell({ weddingId, names, status, active, preview = false, children }: Props) {
-  // Row-level security: only this invitation's family can read the row. Anyone else gets nothing and the page's own check
-  // has already sent them away.
+  // Row-level security: only this invitation's family can read the rows. Anyone else gets nothing and the page's own
+  // check has already sent them away.
   const supabase = await createClient();
-  const { data } = await supabase.from("weddings").select("slug, wedding_date").eq("id", weddingId).maybeSingle();
+  const [{ data }, { count: guestCount }, { count: messageCount }] = await Promise.all([
+    supabase.from("weddings").select("slug, wedding_date").eq("id", weddingId).maybeSingle(),
+    supabase.from("guests").select("id", { count: "exact", head: true }).eq("wedding_id", weddingId),
+    supabase.from("guestbook").select("id", { count: "exact", head: true }).eq("wedding_id", weddingId),
+  ]);
   const live = status === "published";
-  const base = `/invitations/${weddingId}`;
-  const edit = `/editor/${weddingId}`;
+  const date = longDate(data?.wedding_date ?? null);
 
-  const groups: { title: string | null; items: Item[] }[] = [
-    {
-      title: "Workspace",
-      items: [
-        { key: "overview", label: "Overview", href: base, on: active === "overview" },
-        { key: "story", label: "Invitation", href: `${edit}/story`, on: isInvitationTab(active) },
-        { key: "events", label: "Events", href: `${edit}/events`, on: active === "events" },
-        { key: "publish", label: "Publish and share", href: `${edit}/publish`, on: active === "publish" },
-      ],
-    },
-  ];
   return (
-    <>
-      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 px-5 py-4 sm:px-8 lg:flex-row lg:gap-8 lg:py-8">
-        <aside className="lg:sticky lg:top-24 lg:w-60 lg:shrink-0 lg:self-start">
-          <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-2 text-[15px] text-muted hover:text-ink">
-            <span aria-hidden="true">←</span> All invitations
-          </Link>
-          <div className="mt-2 hidden rounded-xl bg-sage px-4 py-3 lg:block">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 px-5 py-4 sm:px-8 lg:flex-row lg:gap-8 lg:py-8">
+      <WorkspaceSidebar
+        groups={workspaceGroups(weddingId, { replies: guestCount ?? undefined, guestbook: messageCount ?? undefined })}
+        active={active}
+        names={names}
+        card={
+          <div className="rounded-xl bg-sage px-4 py-3">
             <p className="font-display text-xl leading-tight">{names}</p>
-            {longDate(data?.wedding_date ?? null) ? <p className="mt-1 text-[15px]">{longDate(data?.wedding_date ?? null)}</p> : null}
+            {date ? <p className="mt-1 text-[15px]">{date}</p> : null}
             <p className="mt-1 flex items-center gap-2 text-[14px]">
               <span aria-hidden="true" className={`size-2 rounded-full ${live ? "bg-accent" : "bg-gold"}`} />
               {live ? "Published" : "Draft"}
             </p>
           </div>
-          <nav aria-label="Invitation workspace" className="mt-2 flex gap-1 overflow-x-auto lg:mt-5 lg:flex-col lg:gap-0 lg:overflow-visible">
-            {groups.map((g) => (
-              <div key={g.title} className="flex gap-1 lg:mb-4 lg:flex-col lg:gap-0">
-                <p className="hidden px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wide text-muted lg:block">{g.title}</p>
-                {g.items.map((i) => (
-                  <Link
-                    key={i.key}
-                    href={i.href}
-                    aria-current={i.on ? "page" : undefined}
-                    className={`inline-flex min-h-11 shrink-0 items-center rounded-lg px-3 text-[15px] ${i.on ? "bg-sage font-medium" : "hover:bg-surface"}`}
-                  >
-                    {i.label}
-                  </Link>
-                ))}
-              </div>
-            ))}
-          </nav>
-        </aside>
-
-        <div className="flex min-w-0 flex-1 flex-col gap-6 xl:flex-row xl:gap-8">
-          <main className="min-w-0 flex-1">
-            {isInvitationTab(active) ? (
-              <nav aria-label="Invitation sections" className="-mt-1 mb-6 flex gap-1 overflow-x-auto border-b border-line">
-                {INVITATION_TABS.map((t) => (
-                  <Link
-                    key={t.key}
-                    href={`${edit}/${t.key}`}
-                    aria-current={t.key === active ? "page" : undefined}
-                    className={`inline-flex min-h-11 shrink-0 items-center border-b-2 px-3 text-[15px] ${t.key === active ? "-mb-px border-accent font-medium" : "-mb-px border-transparent text-muted hover:text-ink"}`}
-                  >
-                    {t.label}
-                  </Link>
-                ))}
-              </nav>
-            ) : null}
-            {children}
-          </main>
-          {preview ? <PreviewPane weddingId={weddingId} /> : null}
-        </div>
+        }
+      />
+      <div className="flex min-w-0 flex-1 flex-col gap-6 xl:flex-row xl:gap-8">
+        <main className="min-w-0 flex-1">{children}</main>
+        {preview ? <PreviewPane weddingId={weddingId} /> : null}
       </div>
-    </>
+    </div>
   );
 }

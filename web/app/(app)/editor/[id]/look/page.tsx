@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
+
 import { EditorShell } from "@/components/editor-shell";
 import { loadEditorWedding } from "@/lib/editor-context";
 import { loadTemplate } from "@/lib/templates/load";
@@ -13,7 +15,7 @@ export const metadata: Metadata = { title: pageTitle("Look and music") };
 export default function LookPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading...</main>}>
+      <Suspense fallback={<Suspense fallback={null}><WorkspaceSkeleton /></Suspense>}>
         <Content params={params} />
       </Suspense>
     </>

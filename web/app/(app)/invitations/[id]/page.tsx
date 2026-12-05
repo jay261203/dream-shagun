@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
+
 import { StatTile, StatusPill, btnPrimary, btnQuiet, card } from "@/components/app-ui";
 import { CopyLink } from "@/components/copy-link";
 import { WorkspaceShell } from "@/components/workspace";
@@ -15,7 +17,7 @@ export const metadata: Metadata = { title: pageTitle("Overview") };
 export default function OverviewPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading...</main>}>
+      <Suspense fallback={<Suspense fallback={null}><WorkspaceSkeleton /></Suspense>}>
         <Content params={params} />
       </Suspense>
     </>

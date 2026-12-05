@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 
+import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
+
 import { EditorShell } from "@/components/editor-shell";
 import { isId } from "@/lib/ids";
 import { rowToMoment } from "@/lib/moments";
@@ -15,7 +17,7 @@ export const metadata: Metadata = { title: pageTitle("Our journey") };
 export default function JourneyPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading your journey...</main>}>
+      <Suspense fallback={<Suspense fallback={null}><WorkspaceSkeleton /></Suspense>}>
         <JourneyContent params={params} />
       </Suspense>
     </>

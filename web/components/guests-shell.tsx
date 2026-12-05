@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { WorkspaceShell } from "@/components/workspace";
 import { type MyInvitation, invitationNames } from "@/lib/my-invitations";
 
 const TABS = [
@@ -20,11 +21,30 @@ type Props = {
   children: ReactNode;
 };
 
+/** "Meera and Dev, 13 Feb 2027": the date tells apart invitations for the same couple. */
+function chipLabel(w: MyInvitation): string {
+  const m = w.wedding_date ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(w.wedding_date) : null;
+  const date = m ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))) : null;
+  return date ? `${invitationNames(w)}, ${date}` : invitationNames(w);
+}
+
 /**
  * The Guests area: everything guests sent back, across all of the host's invitations, kept apart from managing one
  * invitation. Tabs choose what to look at; the chips choose which invitation.
  */
 export function GuestsShell({ active, invitations, selected, children }: Props) {
+  // One invitation chosen: show it inside that invitation's workspace, with the same sidebar as editing, so Replies and
+  // Guestbook are a click from the editor and the other way round.
+  const chosen = selected ? invitations.find((w) => w.id === selected) : undefined;
+  if (chosen) {
+    const label = TABS.find((t) => t.key === active)?.label ?? "Guests";
+    return (
+      <WorkspaceShell weddingId={chosen.id} names={invitationNames(chosen)} status={chosen.status} active={active}>
+        <h1 className="mb-5 font-display text-4xl tracking-tight print:hidden">{label}</h1>
+        {children}
+      </WorkspaceShell>
+    );
+  }
   /** The gift register and catering numbers belong to one invitation, so "All invitations" is not offered there. */
   const oneOnly = active === "gifts" || active === "catering";
   const path = TABS.find((t) => t.key === active)?.path ?? "/guests";
@@ -55,7 +75,7 @@ export function GuestsShell({ active, invitations, selected, children }: Props) 
         {invitations.length > 1 || (oneOnly && invitations.length > 0) ? (
           <div role="group" aria-label="Invitation" className="flex flex-wrap gap-2 print:hidden">
             {oneOnly ? null : chip(path, "All invitations", selected === null)}
-            {invitations.map((w) => chip(`${path}?invitation=${w.id}`, invitationNames(w), selected === w.id))}
+            {invitations.map((w) => chip(`${path}?invitation=${w.id}`, chipLabel(w), selected === w.id))}
           </div>
         ) : null}
         {children}

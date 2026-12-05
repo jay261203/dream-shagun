@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 
+import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
+
 import { EditorShell } from "@/components/editor-shell";
 import { isId } from "@/lib/ids";
 import { rowToEvent } from "@/lib/events";
@@ -15,7 +17,7 @@ export const metadata: Metadata = { title: pageTitle("Events") };
 export default function EventsPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading your events...</main>}>
+      <Suspense fallback={<Suspense fallback={null}><WorkspaceSkeleton /></Suspense>}>
         <EventsContent params={params} />
       </Suspense>
     </>

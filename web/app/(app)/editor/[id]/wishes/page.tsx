@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
+
 import { EditorShell } from "@/components/editor-shell";
 import { loadEditorWedding } from "@/lib/editor-context";
 import type { SideForm } from "@/lib/sides";
@@ -14,7 +16,7 @@ export const metadata: Metadata = { title: pageTitle("Gifts and wishes") };
 export default function WishesPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading...</main>}>
+      <Suspense fallback={<Suspense fallback={null}><WorkspaceSkeleton /></Suspense>}>
         <Content params={params} />
       </Suspense>
     </>

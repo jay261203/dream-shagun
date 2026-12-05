@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
+
 import { GuestsShell } from "@/components/guests-shell";
 import { btnPrimary } from "@/components/app-ui";
 import { pageTitle } from "@/lib/brand";
@@ -18,7 +20,7 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export default function GuestsPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <Suspense fallback={<main className="flex-1 px-5 py-16 text-center text-muted">Loading replies...</main>}>
+    <Suspense fallback={<Suspense fallback={null}><WorkspaceSkeleton /></Suspense>}>
       <Content searchParams={searchParams} />
     </Suspense>
   );

@@ -2,7 +2,7 @@
 
 import { useParams, usePathname, useSearchParams } from "next/navigation";
 
-import { WorkspaceSidebar, activeKeyFromPath, workspaceGroups } from "@/components/workspace-nav";
+import { WorkspaceSidebar, activeKeyFromPath, modeOf, workspaceGroups } from "@/components/workspace-nav";
 
 /**
  * What shows while a workspace page loads: the sidebar exactly where it will be, and a quiet block for the content. The
@@ -15,11 +15,13 @@ export function WorkspaceSkeleton() {
   const path = usePathname();
   const id = params.id ?? search.get("invitation");
   if (!id) return <main className="flex-1 px-5 py-16 text-center text-muted">Loading...</main>;
+  const active = activeKeyFromPath(path);
   return (
     <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 px-5 py-4 sm:px-8 lg:flex-row lg:gap-8 lg:py-8">
       <WorkspaceSidebar
-        groups={workspaceGroups(id)}
-        active={activeKeyFromPath(path)}
+        groups={workspaceGroups(id, modeOf(active))}
+        active={active}
+        weddingId={id}
         names=""
         card={<div className="h-[104px] animate-pulse rounded-xl bg-sage/70" aria-hidden="true" />}
       />

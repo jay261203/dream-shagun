@@ -1,31 +1,31 @@
-import { Suspense, type ReactNode } from "react";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
-import { AppNav } from "@/components/app-nav";
 import { PreviewPane } from "@/components/preview-pane";
-import { WorkspaceSidebar, type WorkspaceKey, workspaceGroups } from "@/components/workspace-nav";
 import { Logo } from "@/components/site-chrome";
+import { WorkspaceSidebar, type WorkspaceKey, modeOf, workspaceGroups } from "@/components/workspace-nav";
 import { createClient } from "@/lib/supabase/server";
 
-/* The host's workspace for one invitation: one bar and one sidebar, grouped the way hosts think about it: look at it,
-   edit it (Invitation), see what guests sent back (Guests), then share it. Everything about one invitation is here, so
-   there is no second row of tabs. The cross-invitation Guests view is still in the top bar. Only modules that exist are
-   listed. */
+/* An invitation's workspace has two separate parts, switched at the top of the sidebar: Manage (look at it, edit it,
+   publish and share it) and Guests (replies, guestbook, catering, gift register). Everything about one invitation is in
+   here; the dashboard is the only place outside it. Only modules that exist are listed. */
 
 export type { WorkspaceKey };
 
-/** The slim bar for signed-in pages (each page renders it, outside its loading boundary): the name and sign out, none of the marketing links. */
+/** The slim bar for signed-in pages: the name (back to the dashboard), Create invitation and sign out. There are no other
+    places to go: the dashboard is home, and each invitation has its own Manage and Guests inside it. */
 export function WorkspaceHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-paper print:hidden">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center gap-x-4 px-5 py-1 sm:px-8 sm:py-2">
-        <div className="mr-auto sm:mr-0">
-          <Logo />
+      <div className="mx-auto flex w-full max-w-[1440px] items-center gap-2 px-5 py-1 sm:px-8 sm:py-2">
+        <div className="mr-auto">
+          <Logo href="/dashboard" />
         </div>
-        <Suspense fallback={<div className="order-last min-h-11 basis-full sm:order-none sm:ml-4 sm:mr-auto sm:basis-auto" />}>
-          <AppNav className="order-last basis-full sm:order-none sm:ml-4 sm:mr-auto sm:basis-auto" />
-        </Suspense>
+        <Link href="/create" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-[15px] font-medium hover:bg-surface sm:px-4" aria-label="Create invitation">
+          <span aria-hidden="true" className="mr-1.5">+</span> <span className="sm:hidden">New</span><span className="hidden sm:inline">Create invitation</span>
+        </Link>
         <form action="/auth/signout" method="post">
-          <button type="submit" className="inline-flex min-h-11 items-center rounded-lg px-4 text-[15px] font-medium hover:bg-surface">
+          <button type="submit" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-[15px] font-medium hover:bg-surface sm:px-4">
             Sign out
           </button>
         </form>
@@ -65,8 +65,9 @@ export async function WorkspaceShell({ weddingId, names, status, active, preview
   return (
     <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 px-5 py-4 sm:px-8 lg:flex-row lg:gap-8 lg:py-8">
       <WorkspaceSidebar
-        groups={workspaceGroups(weddingId, { replies: guestCount ?? undefined, guestbook: messageCount ?? undefined })}
+        groups={workspaceGroups(weddingId, modeOf(active), { replies: guestCount ?? undefined, guestbook: messageCount ?? undefined })}
         active={active}
+        weddingId={weddingId}
         names={names}
         card={
           <div className="rounded-xl bg-sage px-4 py-3">

@@ -9,9 +9,9 @@ import { brand } from "@/lib/brand";
 import { listTemplates } from "@/lib/templates/list";
 
 /** The bell mark to the left of the name, in the header and the footer. On a dark ground it sits on a cream tile. */
-export function Logo() {
+export function Logo({ href = "/" }: { href?: string }) {
   return (
-    <Link href="/" className="inline-flex min-h-12 items-center gap-2.5 font-display text-2xl font-medium tracking-tight">
+    <Link href={href} className="inline-flex min-h-12 items-center gap-2.5 font-display text-2xl font-medium tracking-tight">
       <span className="flex size-9 items-center justify-center">
         <Image src={`/brand/${brand.slug}-mark.png`} alt="" width={96} height={96} unoptimized className="size-8" />
       </span>

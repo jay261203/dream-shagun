@@ -20,11 +20,11 @@ describe("safeNext", () => {
     "/redirect?to=https://evil.example",
     "",
   ])("falls back for %j", (p) => {
-    expect(safeNext(p)).toBe("/create");
+    expect(safeNext(p)).toBe("/dashboard");
   });
 
   it("falls back for a missing value and honours a custom fallback", () => {
-    expect(safeNext(null)).toBe("/create");
+    expect(safeNext(null)).toBe("/dashboard");
     expect(safeNext(undefined, "/dashboard")).toBe("/dashboard");
   });
 });

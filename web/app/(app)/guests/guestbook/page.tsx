@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
@@ -26,7 +27,8 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
   const wanted = (await searchParams).invitation;
   const { invitations } = await loadMyInvitations("/guests/guestbook");
   const selected = invitations.find((w) => w.id === (Array.isArray(wanted) ? wanted[0] : wanted)) ?? null;
-  const ids = (selected ? [selected] : invitations).map((w) => w.id);
+  if (!selected) redirect(invitations.length === 1 ? `/guests/guestbook?invitation=${invitations[0].id}` : "/dashboard");
+  const ids = [selected.id];
 
   // Row-level security lets only each invitation's hosts read its messages.
   const supabase = await createClient();

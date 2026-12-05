@@ -107,8 +107,8 @@ async function Invitations({ searchParams }: { searchParams: SearchParams }) {
                 <StatusPill tone={live ? "ok" : "quiet"}>{live ? "Published" : "Draft"}</StatusPill>
                 <p className="w-24 text-[14px] text-muted sm:text-right">{live ? `${n} ${n === 1 ? "reply" : "replies"}` : "Not live yet"}</p>
                 <div className="flex w-full gap-2 sm:w-auto">
-                  <Link href={`/invitations/${w.id}`} className={`${live ? btnPrimary : btnQuiet} flex-1 sm:flex-none`}>Manage</Link>
-                  {live ? <Link href={`/guests?invitation=${w.id}`} className={`${btnQuiet} flex-1 sm:flex-none`}>Replies</Link> : <Link href={`/editor/${w.id}/story`} className={`${btnQuiet} flex-1 sm:flex-none`}>Edit</Link>}
+                  <Link href={`/invitations/${w.id}`} className={`${btnPrimary} flex-1 sm:flex-none`}>Manage</Link>
+                  <Link href={`/guests?invitation=${w.id}`} className={`${btnQuiet} flex-1 sm:flex-none`}>Guests</Link>
                 </div>
               </li>
             );

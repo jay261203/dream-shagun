@@ -23,27 +23,31 @@ how you send it. Guest data belongs to the event, not to a separate place.
 
 ## Page list (signed in)
 
-| Group | Page | Address |
+After sign-in the host lands on the dashboard (the default when no `next` is given; the try-it flow asks for `/create`).
+The dashboard is the only place outside an invitation. The top bar has the name (back to the dashboard), Create
+invitation and Sign out, and nothing else.
+
+| Where | Page | Address |
 |---|---|---|
-| Home | Invitations (list, create) | `/dashboard`, `/create` |
-| Home | Guests across all invitations | `/guests`, `/guests/guestbook` |
-| Overview | Overview of one invitation | `/invitations/[id]` |
-| Invitation | Couple and story, Our journey, Events, Sections, Look and music, Gifts and wishes | `/editor/[id]/{story,journey,events,sections,look,wishes}` |
-| Guests | Replies, Guestbook, Catering, Gift register (for this invitation) | `/guests?invitation=[id]`, `/guests/{guestbook,catering,gifts}?invitation=[id]` |
-| Share | Publish and share | `/editor/[id]/publish` |
+| Dashboard | Your invitations: each row has Manage and Guests; Create invitation | `/dashboard`, `/create` |
+| Manage (one invitation) | Overview | `/invitations/[id]` |
+| Manage | Couple and story, Our journey, Events, Sections, Look and music, Gifts and wishes | `/editor/[id]/{story,journey,events,sections,look,wishes}` |
+| Manage | Publish and share | `/editor/[id]/publish` |
+| Guests (same invitation) | Replies, Guestbook, Catering, Gift register | `/guests?invitation=[id]`, `/guests/{guestbook,catering,gifts}?invitation=[id]` |
 
 Public: home, Templates, Template detail (try it), Features, the guest invitation `/w/[slug]` and its gift page.
+
+There is no view of guests across invitations: `/guests` without an invitation goes straight to the only invitation's
+guests, or to the dashboard to choose one. (Replies and Guestbook across invitations were dropped on 5 Dec 2026; a
+caterer, a gift register and a guest list all belong to one celebration.)
 
 Not built yet (kept out of the navigation until they exist): guest list with groups and import (DS-43), photos/album,
 settings, reminders and messaging, check-in.
 
 ## Layout
 
-- One sidebar per invitation, in four groups: Overview, Invitation, Guests (with counts for Replies and Guestbook),
-  Share. The tab row is gone; its pages are plain sidebar items. On phones the sidebar is one line ("Meera and Dev ·
-  Guestbook") that opens the same list.
-- Guests pages opened for one invitation render inside that invitation's workspace. The top bar's Guests item is the
-  view across all invitations, and is only highlighted there; inside an invitation, Invitations is highlighted.
-- The all-invitations chips carry the date so two invitations for the same couple can be told apart.
+- One sidebar per invitation with a switch at the top: **Manage** | **Guests**. Manage lists Overview, Invitation
+  (six pages) and Share. Guests lists Replies and Guestbook (with counts), Catering and Gift register. The tab row is
+  gone. On phones the switch stays and the list is one line ("Meera and Dev · Guestbook") that opens the list.
 - While a page loads, a placeholder draws the same sidebar at once (the invitation id and the address are enough to
   draw its links and mark the current page), so the navigation never disappears.

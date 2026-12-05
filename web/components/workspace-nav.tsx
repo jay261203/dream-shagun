@@ -14,13 +14,30 @@ export type WorkspaceKey =
 export type NavItem = { key: WorkspaceKey; label: string; href: string; badge?: number };
 export type NavGroup = { title: string | null; items: NavItem[] };
 
-/** Group them the way hosts think: look at it, edit it, see what guests sent back, share it. */
-export function workspaceGroups(weddingId: string, badges: { replies?: number; guestbook?: number } = {}): NavGroup[] {
-  const base = `/invitations/${weddingId}`;
+export type Mode = "manage" | "guests";
+
+const GUEST_KEYS: WorkspaceKey[] = ["replies", "guestbook", "catering", "gifts"];
+export const modeOf = (key: WorkspaceKey | null): Mode => (key && GUEST_KEYS.includes(key) ? "guests" : "manage");
+
+/** What each of the two parts lists. Manage: look at it, edit it, share it. Guests: what guests sent back. */
+export function workspaceGroups(weddingId: string, mode: Mode, badges: { replies?: number; guestbook?: number } = {}): NavGroup[] {
   const edit = `/editor/${weddingId}`;
   const guests = (path: string) => `${path}?invitation=${weddingId}`;
+  if (mode === "guests") {
+    return [
+      {
+        title: null,
+        items: [
+          { key: "replies", label: "Replies", href: guests("/guests"), badge: badges.replies },
+          { key: "guestbook", label: "Guestbook", href: guests("/guests/guestbook"), badge: badges.guestbook },
+          { key: "catering", label: "Catering", href: guests("/guests/catering") },
+          { key: "gifts", label: "Gift register", href: guests("/guests/gifts") },
+        ],
+      },
+    ];
+  }
   return [
-    { title: null, items: [{ key: "overview", label: "Overview", href: base }] },
+    { title: null, items: [{ key: "overview", label: "Overview", href: `/invitations/${weddingId}` }] },
     {
       title: "Invitation",
       items: [
@@ -30,15 +47,6 @@ export function workspaceGroups(weddingId: string, badges: { replies?: number; g
         { key: "sections", label: "Sections", href: `${edit}/sections` },
         { key: "look", label: "Look and music", href: `${edit}/look` },
         { key: "wishes", label: "Gifts and wishes", href: `${edit}/wishes` },
-      ],
-    },
-    {
-      title: "Guests",
-      items: [
-        { key: "replies", label: "Replies", href: guests("/guests"), badge: badges.replies },
-        { key: "guestbook", label: "Guestbook", href: guests("/guests/guestbook"), badge: badges.guestbook },
-        { key: "catering", label: "Catering", href: guests("/guests/catering") },
-        { key: "gifts", label: "Gift register", href: guests("/guests/gifts") },
       ],
     },
     { title: "Share", items: [{ key: "publish", label: "Publish and share", href: `${edit}/publish` }] },
@@ -60,13 +68,15 @@ export function activeKeyFromPath(pathname: string): WorkspaceKey | null {
 type Props = {
   groups: NavGroup[];
   active: WorkspaceKey | null;
+  weddingId: string;
   /** The invitation's header card (names, date, state); a placeholder while they load. */
   card: ReactNode;
   /** Names for the phone menu's one-line summary. */
   names: string;
 };
 
-export function WorkspaceSidebar({ groups, active, card, names }: Props) {
+export function WorkspaceSidebar({ groups, active, weddingId, card, names }: Props) {
+  const mode = modeOf(active);
   const current = groups.flatMap((g) => g.items).find((i) => i.key === active);
   const link = (i: NavItem) => (
     <Link
@@ -91,6 +101,18 @@ export function WorkspaceSidebar({ groups, active, card, names }: Props) {
         <span aria-hidden="true">←</span> All invitations
       </Link>
       <div className="mt-2 hidden lg:block">{card}</div>
+      <div role="group" aria-label="Part of this invitation" className="mt-3 grid grid-cols-2 gap-1 rounded-xl bg-surface p-1">
+        {(["manage", "guests"] as const).map((m) => (
+          <Link
+            key={m}
+            href={m === "manage" ? `/invitations/${weddingId}` : `/guests?invitation=${weddingId}`}
+            aria-current={m === mode ? "true" : undefined}
+            className={`flex min-h-10 items-center justify-center rounded-lg text-[15px] ${m === mode ? "bg-white font-medium shadow-sm ring-1 ring-line" : "text-muted hover:text-ink"}`}
+          >
+            {m === "manage" ? "Manage" : "Guests"}
+          </Link>
+        ))}
+      </div>
       {/* Phones: one line that says where you are and opens the whole list. */}
       <details className="group mt-1 rounded-xl border border-line bg-white lg:hidden">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-[15px] [&::-webkit-details-marker]:hidden">

@@ -28,14 +28,14 @@ describe("GET /auth/callback", () => {
     expect(location(res).origin).toBe("http://localhost:3000");
   });
 
-  it("defaults to the create-wedding page", async () => {
-    expect(location(await callback("?code=abc")).pathname).toBe("/create");
+  it("defaults to the dashboard", async () => {
+    expect(location(await callback("?code=abc")).pathname).toBe("/dashboard");
   });
 
   it.each(["https://evil.example", "//evil.example", "/\\evil.example", "javascript:alert(1)"])("never leaves the site, even for next=%s", async (next) => {
     const res = await callback(`?code=abc&next=${encodeURIComponent(next)}`);
     expect(location(res).origin).toBe("http://localhost:3000");
-    expect(location(res).pathname).toBe("/create");
+    expect(location(res).pathname).toBe("/dashboard");
   });
 
   it("goes back to sign-in with a message when the swap fails", async () => {

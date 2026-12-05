@@ -62,7 +62,7 @@ export function TryForm({ template, others }: { template: TemplateSummary; other
 
     const saved = saveDraft({ template_id: template.id, bride_name: bride.trim(), groom_name: groom.trim(), wedding_date: date, color_preset: color || null });
     setSaveFailed(!saved);
-    router.push("/login");
+    router.push("/login?next=%2Fcreate");
   }
 
   const fieldClass = "flex flex-col border border-field px-4 py-3 first:rounded-t-2xl last:rounded-b-2xl [&:not(:last-child)]:border-b-0 focus-within:relative focus-within:z-10 focus-within:border-ink";

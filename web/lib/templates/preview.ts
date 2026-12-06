@@ -32,6 +32,8 @@ export function previewWedding(manifest: Manifest, params: Params): WeddingData 
   const color = first(params.color);
   const font = first(params.font);
   return sampleWedding({
+    // `music=0` is for pages that show a design to someone who has not asked for sound (the home page): no music at all.
+    ...(first(params.music) === "0" ? { music_enabled: false } : {}),
     template_id: manifest.id,
     bride_name: cleanName(first(params.bride), SAMPLE_BRIDE),
     groom_name: cleanName(first(params.groom), SAMPLE_GROOM),

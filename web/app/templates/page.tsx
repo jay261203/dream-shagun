@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Explore our wedding invitation designs, add your names and see your invitation before you create an account.",
 };
 
-/* The gallery: each design once, with the colours it comes in. Only weddings exist, so the occasion row says so. */
+/* The gallery: each design once, with the colours it comes in. Only weddings exist, so there is no occasion filter; it appears when a second occasion does. */
 export default function Templates() {
   return (
     <>
@@ -19,10 +19,6 @@ export default function Templates() {
       <main className={`${wrap} flex-1 py-10 sm:py-14`}>
         <h1 className={h1}>Find your invitation.</h1>
         <p className={`${lead} mt-4 max-w-[48ch]`}>Explore our wedding invitation designs and make one your own.</p>
-        <div role="group" aria-label="Occasion" className="mt-6 flex flex-wrap items-center gap-3 text-[15px]">
-          <span aria-current="true" className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 font-medium text-white">Weddings</span>
-          <span className="text-muted">Other occasions will appear here when their designs are ready.</span>
-        </div>
         <Suspense fallback={<div className="mt-10 h-[520px] rounded-2xl border border-line bg-white" />}>
           <DesignGrid />
         </Suspense>

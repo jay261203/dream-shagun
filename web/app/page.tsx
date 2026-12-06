@@ -4,8 +4,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { DesignGrid } from "@/components/home/design-grid";
+import { HeroInvitation } from "@/components/home/hero-invitation";
 import { RepliesDemo, ScheduleDemo } from "@/components/home/demos";
-import { COVER, ButtonLink, Ornament, h1, h2, lead, section, wrap } from "@/components/home/ui";
+import { ButtonLink, Ornament, h1, h2, lead, section, wrap } from "@/components/home/ui";
 import { CreditsFooter, SiteHeader, TRY_HREF } from "@/components/site-chrome";
 import { brand } from "@/lib/brand";
 
@@ -51,10 +52,11 @@ export default function Home() {
           </div>
           <div className="lg:col-span-6">
             <div className="mx-auto grid max-w-[560px] items-end gap-4 sm:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:ml-auto">
-              <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-line bg-surface sm:mx-0">
-                <Image src={COVER.src} alt={COVER.alt} width={COVER.width} height={COVER.height} priority sizes="(min-width: 640px) 300px, 80vw" className="block h-auto w-full" />
+              <HeroInvitation id="sealed-with-love" name="Sealed With Love" cover="/previews/sealed-with-love-cover.webp" alt="The cover of the Sealed With Love wedding invitation: a sealed envelope for Meera and Dev" width={780} height={1280} />
+              <div>
+                <RepliesDemo compact />
+                <p className="mt-2 text-[13px] text-muted">Sample replies, not real guests.</p>
               </div>
-              <RepliesDemo compact />
             </div>
           </div>
         </section>

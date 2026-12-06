@@ -183,7 +183,7 @@ select throws_ok(
   '23514', null, 'a guestbook message cannot pass 600 letters');
 
 -- ---- gift setting: guests can read the setting (not the UPI IDs), only the three known values are accepted
-select is((select gift_mode from public.weddings where id = '10000000-0000-0000-0000-00000000000a'), 'link', 'a new invitation starts with the small gift link');
+select is((select gift_mode from public.weddings where id = '10000000-0000-0000-0000-00000000000a'), 'off', 'a new invitation starts with gifts off');
 set local role anon;
 select lives_ok('select gift_mode from public.weddings', 'a guest can read the gift setting');
 reset role;

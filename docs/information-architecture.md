@@ -1,4 +1,4 @@
-# Pages, navigation and layout (updated 6 Dec 2026)
+# Pages, navigation and layout (updated 7 Dec 2026)
 
 One reference for how every page works, how you get to it and how it is laid out. Code lives in `web/`; the sidebar is
 `components/workspace-nav.tsx`, the shell `components/workspace.tsx`, the placeholder `components/workspace-skeleton.tsx`.
@@ -24,9 +24,9 @@ right. Everything about one invitation lives inside it, in two parts chosen with
  ┌ Meera and Dev · 13 Feb 2027 · Published ┐   (name card)
  [ Manage | Guests ]                          (the switch)
  Manage:  Overview
-          INVITATION  Couple and story, Our journey, Events, Sections, Look and music, Gifts and wishes
-          SHARE       Publish and share, Settings
- Guests:  Guest list, Replies (count), Guestbook (count), Catering, Gift register
+          INVITATION  Details & story, Our story, Events, Sections, Design & music
+          SHARE       Publish & share, Gift settings, Settings
+ Guests:  Guest list (count), Replies (count), Guestbook (count), Catering, Gift register (only when gifts are on or it has records)
 ```
 
 - The switch is two links; the current part is marked. The current page is highlighted and has `aria-current="page"`.
@@ -43,36 +43,36 @@ right. Everything about one invitation lives inside it, in two parts chosen with
 
 | Page | Address | What it does | Layout |
 |---|---|---|---|
-| Home | `/` | Says what the product is, shows the five designs and the main action. | Full-width sections, 40-80 px vertical rhythm, one h1, hero then design grid then features then close. |
-| Templates | `/templates` | The five designs (Marigold, Noor, Sealed With Love, The Grand Reveal, The Royal Entrance). Each card: cover, name, style, chips, colours, **Try it**. | Uniform cards in a wrapping row, the last row centred. |
+| Home | `/` | Says what the product is. The hero shows Sealed With Love as a still; **See it open** loads the real design (sample names, `music=0`, never any sound) and presses its open button. Sample replies are labelled as sample. Then three designs, personalise, features, FAQ. | Full-width sections, 40-80 px vertical rhythm, one h1, hero then design grid then features then close. |
+| Templates | `/templates` | The five designs. Each card: cover (with an "Opens with ..." badge where the design has an opening), name, style and language, colour radios (the picture follows the colour where one exists), **Preview** (the real invitation with sample names, no music) and **Personalize**. No occasion filter while only weddings exist. | Uniform cards, rows start at the left. |
 | Try a template | `/templates/[id]` | Type your names and see that design with them; then sign in to keep it (`/login?next=/create`). | Form beside a live preview; a strip of the other designs underneath. |
 | Features | `/features` | Four things the product really does, with real screenshots. | Alternating text/picture sections. |
 | Help | `/help` | Hosts' steps, a guest's steps, common questions. | One readable column (68ch) with jump links. |
 | About, Contact, Privacy, Terms | `/about` `/contact` `/privacy` `/terms` | Plain pages. Contact shows an address only if `NEXT_PUBLIC_CONTACT_EMAIL` is set. Privacy and Terms are drafts needing review. | Same single column (`components/doc-page.tsx`). |
-| Sign in | `/login` | Google or email sign-in. Goes to `next`, else the dashboard. | Centred card. |
+| Sign in | `/login` | Google only (the one method built). `?next=/create` shows "Sign in to save your invitation" with the draft (design, names, date); otherwise "Sign in to {brand}". `next` must be a path on this site (`lib/safe-next.ts`), else the dashboard. | Minimal: logo and one card, no site header or footer. |
 
 ### Host app (all need sign-in; a stranger sees "not found")
 
 | Page | Address | What it does | Layout |
 |---|---|---|---|
-| Dashboard | `/dashboard` | Lists your invitations (filters: All, Published, Drafts, Past). Each row: colour tile, names, date, status, reply count, **Manage** and **Guests**. **Create invitation** at the top. | Centred column, rows as cards. No sidebar. |
-| Create | `/create` | Starts an invitation: names, date, link name, design. Ends in the workspace. | Centred form. |
+| Dashboard | `/dashboard` | Lists your invitations (filters: All, Published, Drafts, Past). Each row: design artwork, names, occasion and date, status, real reply count; **Manage** (published) or **Continue editing** (draft) as the one primary action; **Guests**; **View** (published) or **Publish** (draft). Create invitation is in the top bar (the page offers it as a button only when there is nothing yet). | Centred column, rows as cards. No sidebar. |
+| Create | `/create` | With a draft from the try-it page: shows it and one **Create invitation** button (Change to edit). Without one: pick a design, names, date. No link, side or gift questions (the link is made from the names, the creator is on the bride's side). Ends in the editor (`/editor/[id]/story`). | Single narrow column. |
 | Overview | `/invitations/[id]` | Names, date and status; four counts; events with who is coming; **Next steps** (names and date, an event, publish, add guests, send the link) with each step a link; your link with Copy; a Guests summary. Buttons: View invitation, Share invitation (Publish while draft). | Stat tiles on top, then a two-thirds events card and a one-third column. |
-| Couple and story | `/editor/[id]/story` | Names, date, story text. | Form + live preview. |
-| Our journey | `/editor/[id]/journey` | The couple's moments with a photo each (up to 12), reorder, edit, delete. | Form + live preview. |
+| Details & story | `/editor/[id]/story` | Names, date, story text. | Form + live preview. |
+| Our story | `/editor/[id]/journey` | The couple's moments with a photo each (up to 12), reorder, edit, delete. | Form + live preview. |
 | Events | `/editor/[id]/events` | Each function: name, time, place, map link, dress code, note; reorder. | Form + live preview. |
 | Sections | `/editor/[id]/sections` | Switch parts of the invitation on or off (cover is always on). | Form + live preview. |
-| Look and music | `/editor/[id]/look` | Colours, fonts, opening, background effect, motion strength, music on/off. | Form + live preview. |
-| Gifts and wishes | `/editor/[id]/wishes` | Gift mode (off, small link, private UPI), the families' wishes. | Form + live preview. |
-| Publish and share | `/editor/[id]/publish` | Checklist of what is missing; publish or take offline; the link, QR code and a ready WhatsApp message. | Single column of cards. |
+| Design & music | `/editor/[id]/look` | Colours, fonts, opening, background effect, motion strength, music on/off. | Form + live preview. |
+| Gift settings | `/editor/[id]/wishes` | Gifts are off for new invitations; turn on a small gift link or private UPI here, plus the families' wishes. | Form + live preview. |
+| Publish & share | `/editor/[id]/publish` | Checklist of what is missing; **link address** (editable only while a draft); publish or take offline; the link, QR code and a ready WhatsApp message. | Single column of cards. |
 | Settings | `/editor/[id]/settings` | The link and its state; **reply deadline** (set or clear); **delete invitation** (owner only, type the names). | Three stacked cards, the last with a red border. |
-| Guest list | `/guests/list?invitation=` | The people you invite. Add one by one or paste lines (`Name, phone, family`). Replied / Not replied (matched by phone, else name). **Remind on WhatsApp**. Search and filter. | Three counts, add form, list of rows. |
+| Guest list | `/guests/list?invitation=` | The people you invite. **Add people** opens a panel (one by one, or paste lines `Name, phone, family`). Four counts: on the list, matched replies, awaiting, unmatched replies. A reply is matched to a person only when the host confirmed it, or exactly one person and one reply share a phone or a name; shared names are never merged. **Replies to review** lists unmatched replies: *This is {person}* or *Add to my list*. **Remind on WhatsApp** for awaiting people. | Counts, add panel, review, list. |
 | Replies | `/guests?invitation=` | Every reply per event, with food and allergies; filter by event and answer; copy as a table. | Counts, search and chips, rows. |
 | Guestbook | `/guests/guestbook?invitation=` | Messages guests left. | Count line, message cards. |
 | Catering | `/guests/catering?invitation=` | Numbers per event to hand a caterer. | Table per event. |
 | Gift register | `/guests/gifts?invitation=` | Gifts guests recorded; mark received. | Summary and rows. |
 
-Catering and Gift register still fall back to the first invitation when no `?invitation=` is given (they do not redirect).
+Every Guests page resolves its invitation the same way (`lib/resolve-invitation.ts`): a valid `?invitation=` the person belongs to; otherwise, if they have exactly one invitation, the same page for it; otherwise the dashboard. Nothing falls back to "the first invitation".
 
 ### Guest invitation
 
@@ -117,7 +117,10 @@ Common shape: pick an event, then one navigation scoped to that event, grouped i
 how you send it. Guest data belongs to the event, not to a separate place.
 
 
-## 7. Not built yet
+## 7. Not built yet / known gaps
 
 Photos/album, automatic reminders and messaging (reminders today open the host's own WhatsApp), check-in, groups with
 per-event invitation lists, team members (helpers) management, billing and pricing pages.
+
+- Personal guest tokens (a private link per guest) do not exist, so matching relies on phone, name and the host's confirmation. Guest edit codes are separate and unchanged.
+- Only Google sign-in is built. Occasion selection is not shown because only weddings exist.

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 
 import { Logo } from "@/components/site-chrome";
 import { safeNext } from "@/lib/safe-next";
+import { brand } from "@/lib/brand";
 import { listTemplates } from "@/lib/templates/list";
 import { currentClaims } from "@/lib/supabase/server";
 
@@ -47,7 +48,7 @@ async function SignInBody({ searchParams }: { searchParams: SearchParams }) {
   return (
     <div className="mt-10 flex flex-1 flex-col gap-7">
       <div className="flex flex-col gap-2.5">
-        <h1 className="font-display text-4xl leading-[1.1] tracking-tight">{saving ? "Sign in to save your invitation" : "Sign in to Gatherbell"}</h1>
+        <h1 className="font-display text-4xl leading-[1.1] tracking-tight">{saving ? "Sign in to save your invitation" : `Sign in to ${brand.name}`}</h1>
         <p className="text-lg leading-relaxed text-muted">{saving ? "Your design and details are kept on this device and will be here when you come back." : "Welcome back. Pick up your invitations where you left them."}</p>
       </div>
       {saving ? <DraftSummary names={Object.fromEntries(templates.map((t) => [t.id, t.name]))} /> : null}

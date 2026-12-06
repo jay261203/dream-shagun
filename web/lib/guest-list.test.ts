@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { matchReplies, phoneKey, reminderMessage, whatsappNumber } from "./guest-list";
+import { phoneKey, reconcile, reminderMessage, whatsappNumber } from "./guest-list";
 
-const person = (id: string, name: string, phone: string | null = null) => ({ id, name, phone, household: null });
+const person = (id: string, name: string, phone: string | null = null, guest_id: string | null = null) => ({ id, name, phone, household: null, guest_id });
+const reply = (id: string, name: string, phone: string | null = null) => ({ id, name, phone });
 
 describe("phoneKey", () => {
   it.each(["+91 98765 43210", "098765-43210", "9876543210", "(91) 98765 43210"])("treats %s as one number", (p) => {
@@ -20,20 +21,54 @@ describe("whatsappNumber", () => {
   });
 });
 
-describe("matchReplies", () => {
-  it("matches by phone or by name, and counts replies from people not on the list", () => {
+describe("reconcile", () => {
+  it("matches by phone, then by name, when it is one person and one reply", () => {
     const list = [person("1", "Mehta family", "98765 43210"), person("2", "Reddy uncle"), person("3", "Joshi aunty", "91234 56789"), person("4", "Patel")];
-    const guests = [
-      { name: "Mehta Parivar", phone: "+91 98765 43210" }, // same phone, different name
-      { name: "  reddy   UNCLE ", phone: null }, // same name, tidied
-      { name: "Someone new", phone: null },
-    ];
-    const { replied, offList } = matchReplies(list, guests);
-    expect([...replied].sort()).toEqual(["1", "2"]);
-    expect(offList).toBe(1);
+    const guests = [reply("a", "Mehta Parivar", "+91 98765 43210"), reply("b", "  reddy   UNCLE "), reply("c", "Someone new")];
+    const r = reconcile(list, guests);
+    expect([...r.matched].map(([i, m]) => `${i}:${m.guestId}:${m.how}`).sort()).toEqual(["1:a:phone", "2:b:name"]);
+    expect(r.awaiting.map((i) => i.id)).toEqual(["3", "4"]);
+    expect(r.unmatched.map((u) => u.guest.id)).toEqual(["c"]);
   });
+
+  it("never merges people who share a name: both stay open for the host to confirm", () => {
+    const list = [person("1", "Mehta"), person("2", "Mehta")];
+    const r = reconcile(list, [reply("a", "Mehta")]);
+    expect(r.matched.size).toBe(0);
+    expect(r.awaiting).toHaveLength(2);
+    expect(r.unmatched[0].guest.id).toBe("a");
+    expect(r.unmatched[0].candidates.map((c) => c.id)).toEqual(["1", "2"]);
+  });
+
+  it("does not match two replies with the same name to one person", () => {
+    const r = reconcile([person("1", "Mehta")], [reply("a", "Mehta"), reply("b", "Mehta")]);
+    expect(r.matched.size).toBe(0);
+    expect(r.unmatched).toHaveLength(2);
+  });
+
+  it("does not match through a phone number shared by several people", () => {
+    const r = reconcile([person("1", "Asha", "98765 43210"), person("2", "Ravi", "98765 43210")], [reply("a", "Someone", "98765 43210")]);
+    expect(r.matched.size).toBe(0);
+    expect(r.unmatched[0].candidates).toHaveLength(2);
+  });
+
+  it("uses the host's confirmed link first, and lets it settle the rest", () => {
+    const list = [person("1", "Mehta", null, "b"), person("2", "Mehta")];
+    const r = reconcile(list, [reply("a", "Mehta"), reply("b", "Mehta")]);
+    expect(r.matched.get("1")).toEqual({ guestId: "b", how: "confirmed" });
+    expect(r.matched.get("2")).toEqual({ guestId: "a", how: "name" });
+    expect(r.unmatched).toHaveLength(0);
+  });
+
+  it("ignores a confirmed link to a reply that no longer exists", () => {
+    const r = reconcile([person("1", "Asha", null, "gone")], []);
+    expect(r.awaiting.map((i) => i.id)).toEqual(["1"]);
+  });
+
   it("is empty for an empty list", () => {
-    expect(matchReplies([], [{ name: "x", phone: null }])).toEqual({ replied: new Set(), offList: 1 });
+    const r = reconcile([], [reply("a", "x")]);
+    expect(r.unmatched).toHaveLength(1);
+    expect(r.matched.size).toBe(0);
   });
 });
 

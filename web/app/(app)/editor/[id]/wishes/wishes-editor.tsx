@@ -182,7 +182,7 @@ export function WishesEditor({ weddingId, slug, published, giftMode, brideName, 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold tracking-tight">Gifts and wishes</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Gift settings</h1>
         <p className="text-base text-muted">Where gifts can be sent, if guests want to. The money goes straight to your UPI ID; we never hold it.</p>
       </div>
       <GiftSetting weddingId={weddingId} slug={slug} published={published} initial={giftMode} ready={ready} />

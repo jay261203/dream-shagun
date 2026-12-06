@@ -31,7 +31,7 @@ export function StoryEditor({ weddingId, initial }: { weddingId: string; initial
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold tracking-tight">Couple and story</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Details &amp; story</h1>
         <p className="text-base text-muted">Changes are saved as you type, and the preview follows.</p>
       </div>
       <SaveStatus state={state} savedAt={savedAt} message={message} />

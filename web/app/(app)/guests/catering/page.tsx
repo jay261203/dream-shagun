@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
@@ -6,6 +7,7 @@ import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
 import { GuestsShell } from "@/components/guests-shell";
 import { pageTitle } from "@/lib/brand";
 import { invitationNames, loadMyInvitations } from "@/lib/my-invitations";
+import { resolveInvitation } from "@/lib/resolve-invitation";
 import { cateringSummary, type ReplyGuest, type ReplyRow } from "@/lib/replies";
 import { createClient } from "@/lib/supabase/server";
 
@@ -23,19 +25,13 @@ export default function CateringPage({ searchParams }: { searchParams: SearchPar
   );
 }
 
-/** Catering is per invitation (a caterer works for one celebration), so one is always chosen: the one in the address, else the first. */
+/** Catering is per invitation (a caterer works for one celebration); which one is decided by resolveInvitation. */
 async function Content({ searchParams }: { searchParams: SearchParams }) {
   const wanted = (await searchParams).invitation;
   const { invitations } = await loadMyInvitations("/guests/catering");
-  const chosen = invitations.find((w) => w.id === (Array.isArray(wanted) ? wanted[0] : wanted)) ?? invitations[0] ?? null;
-
-  if (!chosen) {
-    return (
-      <GuestsShell active="catering" invitations={[]} selected={null}>
-        <p className="rounded-card border border-line bg-white p-6 text-muted">You have no invitations yet.</p>
-      </GuestsShell>
-    );
-  }
+  const resolved = resolveInvitation(invitations, wanted, "/guests/catering");
+  if (resolved.kind === "redirect") redirect(resolved.to);
+  const chosen = resolved.invitation;
 
   // Row-level security lets only this invitation's hosts read guests and replies, so anyone else gets no rows.
   const supabase = await createClient();

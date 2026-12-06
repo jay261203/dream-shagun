@@ -9,7 +9,7 @@ import { loadEditorWedding } from "@/lib/editor-context";
 import { StoryEditor } from "./story-editor";
 import { pageTitle } from "@/lib/brand";
 
-export const metadata: Metadata = { title: pageTitle("Couple and story") };
+export const metadata: Metadata = { title: pageTitle("Details & story") };
 
 export default function StoryPage({ params }: { params: Promise<{ id: string }> }) {
   return (

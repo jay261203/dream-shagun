@@ -12,7 +12,7 @@ import { createClient, currentClaims } from "@/lib/supabase/server";
 import { JourneyEditor } from "./journey-editor";
 import { pageTitle } from "@/lib/brand";
 
-export const metadata: Metadata = { title: pageTitle("Our journey") };
+export const metadata: Metadata = { title: pageTitle("Our story") };
 
 export default function JourneyPage({ params }: { params: Promise<{ id: string }> }) {
   return (

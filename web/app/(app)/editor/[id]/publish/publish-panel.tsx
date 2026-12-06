@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SlugEditor } from "./slug-editor";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -15,11 +16,13 @@ type Props = {
   whatsapp: string;
   message: string;
   items: CheckItem[];
+  slug: string;
+  origin: string;
 };
 
 const button = "inline-flex min-h-12 items-center justify-center rounded-xl px-6 text-base font-bold";
 
-export function PublishPanel({ weddingId, initialStatus, url, draftUrl, qr, whatsapp, message, items }: Props) {
+export function PublishPanel({ weddingId, initialStatus, url, draftUrl, qr, whatsapp, message, items, slug, origin }: Props) {
   const router = useRouter();
   const [status, setStatus] = useState(initialStatus);
   const [busy, setBusy] = useState(false);
@@ -68,6 +71,8 @@ export function PublishPanel({ weddingId, initialStatus, url, draftUrl, qr, what
       </div>
 
       {error ? <p role="alert" className="rounded-xl border border-danger px-4 py-3 text-[15px] font-semibold text-danger">{error}</p> : null}
+
+      {!live ? <SlugEditor weddingId={weddingId} slug={slug} origin={origin} /> : null}
 
       {live ? (
         <>

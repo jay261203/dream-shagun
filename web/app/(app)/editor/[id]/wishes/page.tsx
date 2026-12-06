@@ -11,7 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 import { WishesEditor } from "./wishes-editor";
 import { pageTitle } from "@/lib/brand";
 
-export const metadata: Metadata = { title: pageTitle("Gifts and wishes") };
+export const metadata: Metadata = { title: pageTitle("Gift settings") };
 
 export default function WishesPage({ params }: { params: Promise<{ id: string }> }) {
   return (

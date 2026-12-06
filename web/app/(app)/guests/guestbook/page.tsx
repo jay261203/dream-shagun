@@ -7,6 +7,7 @@ import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
 import { GuestsShell } from "@/components/guests-shell";
 import { pageTitle } from "@/lib/brand";
 import { invitationNames, loadMyInvitations } from "@/lib/my-invitations";
+import { resolveInvitation } from "@/lib/resolve-invitation";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: pageTitle("Guestbook") };
@@ -26,8 +27,9 @@ export default function GuestbookPage({ searchParams }: { searchParams: SearchPa
 async function Content({ searchParams }: { searchParams: SearchParams }) {
   const wanted = (await searchParams).invitation;
   const { invitations } = await loadMyInvitations("/guests/guestbook");
-  const selected = invitations.find((w) => w.id === (Array.isArray(wanted) ? wanted[0] : wanted)) ?? null;
-  if (!selected) redirect(invitations.length === 1 ? `/guests/guestbook?invitation=${invitations[0].id}` : "/dashboard");
+  const resolved = resolveInvitation(invitations, wanted, "/guests/guestbook");
+  if (resolved.kind === "redirect") redirect(resolved.to);
+  const selected = resolved.invitation;
   const ids = [selected.id];
 
   // Row-level security lets only each invitation's hosts read its messages.

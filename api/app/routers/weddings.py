@@ -9,7 +9,7 @@ from supabase import Client
 from app.auth import CurrentUser, get_current_user
 from app.db import get_supabase
 from app.models.wedding import SLUG_PATTERN, CreateWedding, WeddingCreated, clean_slug
-from app.services.slugs import suggest_free
+from app.services.slugs import generate_slug, suggest_free
 
 router = APIRouter(prefix="/weddings", tags=["weddings"])
 
@@ -46,7 +46,8 @@ def create_wedding(
     user: Annotated[CurrentUser, Depends(get_current_user)],
     db: Annotated[Client, Depends(get_supabase)],
 ) -> WeddingCreated:
-    """Create a draft wedding. The caller becomes its owner on the chosen side."""
+    """Create a draft wedding. The caller becomes its owner on the chosen side (the bride's by default)."""
+    slug = body.slug or generate_slug(body.bride_name, body.groom_name, lambda c: _taken(db, c), date.today().year)
     try:
         result = db.rpc(
             "create_wedding",
@@ -56,7 +57,7 @@ def create_wedding(
                 "p_side": body.side,
                 "p_bride_name": body.bride_name,
                 "p_groom_name": body.groom_name,
-                "p_slug": body.slug,
+                "p_slug": slug,
                 "p_wedding_date": body.wedding_date.isoformat() if body.wedding_date else None,
                 "p_story": body.story,
                 "p_cover_photo_url": body.cover_photo_url,
@@ -70,7 +71,7 @@ def create_wedding(
                 status.HTTP_409_CONFLICT,
                 detail={
                     "message": "That link name is taken",
-                    "suggestions": suggest_free(body.slug, lambda c: _taken(db, c), date.today().year),
+                    "suggestions": suggest_free(slug, lambda c: _taken(db, c), date.today().year),
                 },
             ) from None
         raise

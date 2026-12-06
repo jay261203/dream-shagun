@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
@@ -7,6 +8,7 @@ import { GuestsShell } from "@/components/guests-shell";
 import { pageTitle } from "@/lib/brand";
 import { GIFT_COLUMNS, type GiftRow } from "@/lib/gifts";
 import { loadMyInvitations } from "@/lib/my-invitations";
+import { resolveInvitation } from "@/lib/resolve-invitation";
 import { createClient } from "@/lib/supabase/server";
 
 import { GiftRegister } from "./gift-register";
@@ -23,19 +25,13 @@ export default function GiftsPage({ searchParams }: { searchParams: SearchParams
   );
 }
 
-/** The gift register is kept per invitation, so one is always chosen: the one in the address, else the first with gifts on. */
+/** The gift register is kept per invitation; which one is decided by resolveInvitation. */
 async function Content({ searchParams }: { searchParams: SearchParams }) {
   const wanted = (await searchParams).invitation;
   const { invitations, userId } = await loadMyInvitations("/guests/gifts");
-  const chosen = invitations.find((w) => w.id === (Array.isArray(wanted) ? wanted[0] : wanted)) ?? invitations.find((w) => w.gift_mode !== "off") ?? invitations[0] ?? null;
-
-  if (!chosen) {
-    return (
-      <GuestsShell active="gifts" invitations={[]} selected={null}>
-        <p className="rounded-card border border-line bg-white p-6 text-muted">You have no invitations yet.</p>
-      </GuestsShell>
-    );
-  }
+  const resolved = resolveInvitation(invitations, wanted, "/guests/gifts");
+  if (resolved.kind === "redirect") redirect(resolved.to);
+  const chosen = resolved.invitation;
 
   // Row-level security lets only this invitation's hosts read the register, so a guest or another host gets no rows.
   const supabase = await createClient();

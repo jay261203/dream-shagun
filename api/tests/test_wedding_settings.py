@@ -148,3 +148,23 @@ class TestReplyDeadlineAndDelete:
         assert client.delete(f"/weddings/{WEDDING_A}", headers=auth(make_token(sub="owner-a"))).status_code == 204
         assert [w["id"] for w in db.tables["weddings"]] == [WEDDING_B]
         assert list(db.files) == [f"{WEDDING_B}/q.jpg"]
+
+
+class TestLink:
+    def test_the_link_can_change_while_a_draft_and_must_be_free(self, client, db, owner):
+        db.tables["weddings"][0]["status"] = "draft"
+        db.tables["weddings"][0]["slug"] = "meera-and-dev"
+        db.tables["weddings"][1]["slug"] = "taken-one"
+        ok = client.put(f"/weddings/{WEDDING_A}/slug", json={"slug": "Our-Day"}, headers=owner)
+        assert ok.status_code == 200 and row(db)["slug"] == "our-day"
+        assert client.put(f"/weddings/{WEDDING_A}/slug", json={"slug": "taken-one"}, headers=owner).status_code == 409
+        assert client.put(f"/weddings/{WEDDING_A}/slug", json={"slug": "no spaces"}, headers=owner).status_code == 422
+
+    def test_a_published_invitation_keeps_its_link(self, client, db, owner):
+        db.tables["weddings"][0]["status"] = "published"
+        db.tables["weddings"][0]["slug"] = "meera-and-dev"
+        assert client.put(f"/weddings/{WEDDING_A}/slug", json={"slug": "other"}, headers=owner).status_code == 409
+        assert row(db)["slug"] == "meera-and-dev"
+
+    def test_a_stranger_cannot_change_it(self, client, db, make_token):
+        assert client.put(f"/weddings/{WEDDING_A}/slug", json={"slug": "mine-now"}, headers=auth(make_token(sub="owner-b"))).status_code == 404

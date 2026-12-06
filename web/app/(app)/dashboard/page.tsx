@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -54,7 +55,8 @@ async function Invitations({ searchParams }: { searchParams: SearchParams }) {
   ]);
   const replies = new Map<string, number>();
   for (const g of guestRows ?? []) replies.set(g.wedding_id, (replies.get(g.wedding_id) ?? 0) + 1);
-  /** The invitation's main colour, for the small tile beside its name. */
+  /** The picture of the invitation's design, shown beside its name; the design's main colour is the fallback behind it. */
+  const coverOf = (w: MyInvitation) => `/previews/${(templates.find((x) => x.id === w.template_id) ?? templates[0])?.id ?? "marigold"}-cover.webp`;
   const colourOf = (w: MyInvitation) => {
     const t = templates.find((x) => x.id === w.template_id) ?? templates[0];
     return (t?.colors.find((c) => c.id === w.color_preset) ?? t?.colors[0])?.color ?? "#243d32";
@@ -68,7 +70,8 @@ async function Invitations({ searchParams }: { searchParams: SearchParams }) {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-4xl tracking-tight">Your invitations</h1>
-        <Link href="/create" className={btnPrimary}>+ Create invitation</Link>
+        {/* the top bar always has Create invitation; the page offers it as the main action only when there is nothing yet */}
+        {all.length === 0 ? <Link href="/create" className={btnPrimary}>Create invitation</Link> : null}
       </div>
 
       {created ? (
@@ -87,8 +90,7 @@ async function Invitations({ searchParams }: { searchParams: SearchParams }) {
         <p role="alert" className="font-medium text-danger">We could not load your invitations. Please refresh the page.</p>
       ) : list.length === 0 ? (
         <div className="flex flex-col items-start gap-3 rounded-card border border-dashed border-field p-6">
-          <p className="text-muted">{all.length === 0 ? "You have no invitations yet. Pick a design and add your names." : "Nothing here yet."}</p>
-          {all.length === 0 ? <Link href="/create" className={btnPrimary}>Create invitation</Link> : null}
+          <p className="text-muted">{all.length === 0 ? "You have no invitations yet. Pick a design and add your names." : "No invitations in this view."}</p>
         </div>
       ) : (
         <ul className="flex flex-col gap-2">
@@ -97,8 +99,8 @@ async function Invitations({ searchParams }: { searchParams: SearchParams }) {
             const n = replies.get(w.id) ?? 0;
             return (
               <li key={w.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-card border border-line bg-white p-3 sm:flex-nowrap">
-                <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-lg font-display text-xl text-white" style={{ background: colourOf(w) }}>
-                  {w.bride_name.charAt(0)}&amp;{w.groom_name.charAt(0)}
+                <span className="relative block h-[72px] w-14 shrink-0 overflow-hidden rounded-lg" style={{ background: colourOf(w) }}>
+                  <Image src={coverOf(w)} alt="" width={112} height={144} className="h-full w-full object-cover object-[50%_30%]" />
                 </span>
                 <div className="min-w-0 flex-1 basis-40">
                   <h2 className="truncate font-display text-xl leading-tight">{w.bride_name} &amp; {w.groom_name}</h2>
@@ -106,9 +108,14 @@ async function Invitations({ searchParams }: { searchParams: SearchParams }) {
                 </div>
                 <StatusPill tone={live ? "ok" : "quiet"}>{live ? "Published" : "Draft"}</StatusPill>
                 <p className="w-24 text-[14px] text-muted sm:text-right">{live ? `${n} ${n === 1 ? "reply" : "replies"}` : "Not live yet"}</p>
-                <div className="flex w-full gap-2 sm:w-auto">
-                  <Link href={`/invitations/${w.id}`} className={`${btnPrimary} flex-1 sm:flex-none`}>Manage</Link>
+                <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
+                  <Link href={live ? `/invitations/${w.id}` : `/editor/${w.id}/story`} className={`${btnPrimary} flex-1 sm:flex-none`}>{live ? "Manage" : "Continue editing"}</Link>
                   <Link href={`/guests?invitation=${w.id}`} className={`${btnQuiet} flex-1 sm:flex-none`}>Guests</Link>
+                  {live ? (
+                    <Link href={`/w/${w.slug}`} target="_blank" className="inline-flex min-h-11 items-center px-2 text-[15px] underline underline-offset-4">View</Link>
+                  ) : (
+                    <Link href={`/editor/${w.id}/publish`} className="inline-flex min-h-11 items-center px-2 text-[15px] underline underline-offset-4">Publish</Link>
+                  )}
                 </div>
               </li>
             );

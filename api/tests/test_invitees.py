@@ -24,6 +24,11 @@ def db():
             {"wedding_id": WEDDING_B, "user_id": "owner-b", "role": "owner", "side": "bride"},
         ],
         invitees=[],
+        guests=[
+            {"id": "g-a", "wedding_id": WEDDING_A, "display_name": "Mehta"},
+            {"id": "g-a2", "wedding_id": WEDDING_A, "display_name": "Mehta"},
+            {"id": "g-b", "wedding_id": WEDDING_B, "display_name": "Other"},
+        ],
     )
     app.dependency_overrides[get_supabase] = lambda: fake
     yield fake
@@ -96,3 +101,23 @@ class TestGuestList:
         assert client.delete(f"{url()}/{person['id']}", headers=owner_a).status_code == 204
         assert client.delete(f"{url()}/{person['id']}", headers=owner_a).status_code == 404
         assert db.tables["invitees"] == []
+
+
+class TestConfirmedMatch:
+    def test_a_reply_is_matched_to_a_person_only_when_the_host_says_so(self, client, db, owner_a):
+        one, two = add(client, owner_a, {"name": "Mehta"}), add(client, owner_a, {"name": "Mehta"})  # the same name twice
+        assert one["guest_id"] is None
+        res = client.put(f"{url()}/{one['id']}/match", json={"guest_id": "g-a"}, headers=owner_a)
+        assert res.status_code == 200 and res.json()["guest_id"] == "g-a"
+        assert [p["guest_id"] for p in client.get(url(), headers=owner_a).json()] == ["g-a", None]
+        # one reply cannot be two people
+        assert client.put(f"{url()}/{two['id']}/match", json={"guest_id": "g-a"}, headers=owner_a).status_code == 409
+        assert client.put(f"{url()}/{two['id']}/match", json={"guest_id": "g-a2"}, headers=owner_a).status_code == 200
+        # and it can be undone
+        assert client.put(f"{url()}/{one['id']}/match", json={"guest_id": None}, headers=owner_a).json()["guest_id"] is None
+
+    def test_a_reply_from_another_invitation_cannot_be_matched(self, client, db, owner_a, owner_b):
+        one = add(client, owner_a)
+        assert client.put(f"{url()}/{one['id']}/match", json={"guest_id": "g-b"}, headers=owner_a).status_code == 404
+        assert client.put(f"{url()}/{one['id']}/match", json={"guest_id": "g-a"}, headers=owner_b).status_code == 404
+        assert db.tables["invitees"][0].get("guest_id") is None

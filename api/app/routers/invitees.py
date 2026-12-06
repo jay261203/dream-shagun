@@ -6,7 +6,7 @@ from pydantic import ValidationError
 from supabase import Client
 
 from app.db import get_supabase
-from app.models.invitee import MAX_BULK_LINES, MAX_INVITEES_PER_WEDDING, BulkResult, InviteeBulk, InviteeIn, InviteeOut
+from app.models.invitee import MAX_BULK_LINES, MAX_INVITEES_PER_WEDDING, BulkResult, InviteeBulk, InviteeIn, InviteeMatch, InviteeOut
 from app.services.members import Member, require_member
 
 router = APIRouter(prefix="/weddings/{wedding_id}", tags=["guest list"])
@@ -14,7 +14,7 @@ router = APIRouter(prefix="/weddings/{wedding_id}", tags=["guest list"])
 Db = Annotated[Client, Depends(get_supabase)]
 Family = Annotated[Member, Depends(require_member)]
 
-COLUMNS = "id, name, phone, household, created_at"
+COLUMNS = "id, name, phone, household, guest_id, created_at"
 
 
 def _rows(db: Client, wedding_id: str) -> list[dict]:
@@ -68,6 +68,22 @@ def add_many(body: InviteeBulk, member: Family, db: Db) -> BulkResult:
 @router.put("/invitees/{invitee_id}")
 def change_invitee(invitee_id: UUID, body: InviteeIn, member: Family, db: Db) -> InviteeOut:
     rows = db.table("invitees").update(body.model_dump()).eq("id", str(invitee_id)).eq("wedding_id", member.wedding_id).execute().data
+    if not rows:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Person not found")
+    return InviteeOut.from_row(rows[0])
+
+
+@router.put("/invitees/{invitee_id}/match")
+def match_invitee(invitee_id: UUID, body: InviteeMatch, member: Family, db: Db) -> InviteeOut:
+    """Confirm which reply is this person. The reply must belong to this same invitation, and one reply can be one person."""
+    if body.guest_id is not None:
+        guest = db.table("guests").select("id").eq("id", body.guest_id).eq("wedding_id", member.wedding_id).execute().data
+        if not guest:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Reply not found")
+        taken = db.table("invitees").select("id").eq("guest_id", body.guest_id).eq("wedding_id", member.wedding_id).execute().data
+        if any(str(r["id"]) != str(invitee_id) for r in taken):
+            raise HTTPException(status.HTTP_409_CONFLICT, "That reply is already matched to someone else on your list")
+    rows = db.table("invitees").update({"guest_id": body.guest_id}).eq("id", str(invitee_id)).eq("wedding_id", member.wedding_id).execute().data
     if not rows:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Person not found")
     return InviteeOut.from_row(rows[0])

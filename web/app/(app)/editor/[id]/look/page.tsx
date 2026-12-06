@@ -10,7 +10,7 @@ import { loadTemplate } from "@/lib/templates/load";
 import { LookEditor } from "./look-editor";
 import { pageTitle } from "@/lib/brand";
 
-export const metadata: Metadata = { title: pageTitle("Look and music") };
+export const metadata: Metadata = { title: pageTitle("Design & music") };
 
 export default function LookPage({ params }: { params: Promise<{ id: string }> }) {
   return (

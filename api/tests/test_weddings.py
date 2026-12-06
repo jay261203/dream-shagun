@@ -97,3 +97,25 @@ def test_slug_check_taken_suggests(client, db, make_token):
 
 def test_slug_check_requires_login(client, db):
     assert client.get("/weddings/slug-check", params={"slug": "fresh-name"}).status_code == 401
+
+
+def test_no_slug_and_no_side_makes_a_link_from_the_names_on_the_bride_side(client, db, make_token):
+    body = {"bride_name": "Meera Shah", "groom_name": "Dev", "wedding_date": "2027-02-14"}
+    response = client.post("/weddings", json=body, headers=auth(make_token()))
+    assert response.status_code == 201
+    _, params = db.rpc_calls[0]
+    assert params["p_slug"] == "meera-and-dev" and params["p_side"] == "bride"
+
+
+def test_a_generated_link_that_is_taken_gets_a_year_or_number(client, db, make_token):
+    db.weddings.append({"id": "seed-x", "slug": "mehta-and-dev", "status": "draft"})
+    body = {"bride_name": "Mehta", "groom_name": "Dev"}
+    assert client.post("/weddings", json=body, headers=auth(make_token()))
+    _, params = db.rpc_calls[0]
+    assert params["p_slug"].startswith("mehta-and-dev-") and params["p_slug"] != "mehta-and-dev"
+
+
+def test_names_with_no_latin_letters_still_get_a_valid_link(client, db, make_token):
+    assert client.post("/weddings", json={"bride_name": "मीरा", "groom_name": "देव"}, headers=auth(make_token()))
+    _, params = db.rpc_calls[0]
+    assert params["p_slug"] == "invitation"

@@ -30,7 +30,7 @@ export function LookEditor({ weddingId, colors, fonts, hasMusic, motion, initial
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold tracking-tight">Look, motion and music</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Design &amp; music</h1>
         <p className="text-base text-muted">Pick what feels like the two of you. The preview changes as you choose.</p>
       </div>
       <SaveStatus state={state} savedAt={savedAt} message={message} />

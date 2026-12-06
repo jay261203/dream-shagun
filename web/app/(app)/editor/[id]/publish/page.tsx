@@ -55,6 +55,8 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
         qr={qr}
         whatsapp={whatsappLink(message)}
         message={message}
+        slug={w.slug}
+        origin={origin}
         items={checklist({ bride_name: w.bride_name, groom_name: w.groom_name, wedding_date: w.wedding_date, event_count: count ?? 0 })}
       />
     </EditorShell>

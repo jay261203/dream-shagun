@@ -231,7 +231,7 @@ export function JourneyEditor({ weddingId, initialMoments }: Props) {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 className="text-3xl font-bold tracking-tight">Our journey</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Our story</h1>
           <p className="text-base text-muted">A few moments of your story, in order. Guests see them as a timeline.</p>
         </div>
         <button type="button" onClick={() => startAdd()} disabled={full || editing?.mode === "add"} className="inline-flex min-h-11 items-center rounded-xl border border-ink px-5 text-[15px] font-bold hover:bg-surface disabled:opacity-50">

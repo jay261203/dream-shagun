@@ -19,7 +19,7 @@ export function WorkspaceSkeleton() {
   return (
     <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 px-5 py-4 sm:px-8 lg:flex-row lg:gap-8 lg:py-8">
       <WorkspaceSidebar
-        groups={workspaceGroups(id, modeOf(active))}
+        groups={workspaceGroups(id, modeOf(active), { showGifts: active === "gifts" })}
         active={active}
         weddingId={id}
         names=""

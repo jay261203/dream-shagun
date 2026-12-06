@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
@@ -5,7 +6,9 @@ from supabase import Client
 
 from app.db import get_supabase
 from app.services import photos
+from app.models.wedding import ChangeSlug
 from app.models.wedding_changes import WeddingChanges
+from app.services.slugs import suggest_free
 from app.services.members import Member, require_member
 
 router = APIRouter(prefix="/weddings/{wedding_id}", tags=["wedding"])
@@ -45,3 +48,20 @@ def delete_wedding(member: Family, db: Db) -> Response:
     if not rows:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Wedding not found")
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.put("/slug")
+def change_slug(body: ChangeSlug, member: Family, db: Db) -> dict:
+    """Change the invitation's link name. Only while it is a draft: once published, guests may already have the link."""
+    current = db.table("weddings").select("slug, status").eq("id", member.wedding_id).execute().data
+    if not current:
+        raise HTTPException(404, "Wedding not found")
+    if current[0]["status"] == "published":
+        raise HTTPException(409, "Take the invitation offline before changing its link, because guests may already have it")
+    if body.slug == current[0]["slug"]:
+        return {"slug": body.slug}
+    taken = lambda c: {r["slug"] for r in db.table("weddings").select("slug").in_("slug", list(c)).execute().data}  # noqa: E731
+    if taken([body.slug]):
+        raise HTTPException(409, {"message": "That link name is taken", "suggestions": suggest_free(body.slug, taken, date.today().year)})
+    rows = db.table("weddings").update({"slug": body.slug}).eq("id", member.wedding_id).execute().data
+    return {"slug": rows[0]["slug"]}

@@ -55,10 +55,18 @@ class InviteeOut(BaseModel):
     name: str
     phone: str | None = None
     household: str | None = None
+    guest_id: str | None = None
 
     @classmethod
     def from_row(cls, row: dict) -> "InviteeOut":
-        return cls(id=str(row["id"]), name=row["name"], phone=row.get("phone"), household=row.get("household"))
+        guest = row.get("guest_id")
+        return cls(id=str(row["id"]), name=row["name"], phone=row.get("phone"), household=row.get("household"), guest_id=str(guest) if guest else None)
+
+
+class InviteeMatch(BaseModel):
+    """Confirm that a reply is this person (or, with null, undo it)."""
+
+    guest_id: str | None = None
 
 
 class BulkResult(BaseModel):

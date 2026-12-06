@@ -7,6 +7,7 @@ import { WorkspaceSkeleton } from "@/components/workspace-skeleton";
 import { GuestsShell } from "@/components/guests-shell";
 import { pageTitle } from "@/lib/brand";
 import { invitationNames, loadMyInvitations } from "@/lib/my-invitations";
+import { resolveInvitation } from "@/lib/resolve-invitation";
 import { repliesByGuest, type ReplyGuest, type ReplyRow } from "@/lib/replies";
 import { createClient } from "@/lib/supabase/server";
 
@@ -27,9 +28,10 @@ export default function GuestsPage({ searchParams }: { searchParams: SearchParam
 async function Content({ searchParams }: { searchParams: SearchParams }) {
   const wanted = (await searchParams).invitation;
   const { invitations } = await loadMyInvitations("/guests");
-  const selected = invitations.find((w) => w.id === (Array.isArray(wanted) ? wanted[0] : wanted)) ?? null;
-  // Guests are always one invitation's: the one in the address, else straight to the only one, else the dashboard to choose.
-  if (!selected) redirect(invitations.length === 1 ? `/guests?invitation=${invitations[0].id}` : "/dashboard");
+  // Guests are always one invitation's (see resolveInvitation).
+  const resolved = resolveInvitation(invitations, wanted, "/guests");
+  if (resolved.kind === "redirect") redirect(resolved.to);
+  const selected = resolved.invitation;
   // Row-level security lets only each invitation's hosts read these rows.
   const supabase = await createClient();
   const ids = [selected.id];

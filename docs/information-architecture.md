@@ -43,7 +43,7 @@ right. Everything about one invitation lives inside it, in two parts chosen with
 
 | Page | Address | What it does | Layout |
 |---|---|---|---|
-| Home | `/` | Says what the product is. The hero shows Sealed With Love as a still; **See it open** loads the real design (sample names, `music=0`, never any sound) and presses its open button. Sample replies are labelled as sample. Then three designs, personalise, features, FAQ. | Full-width sections, 40-80 px vertical rhythm, one h1, hero then design grid then features then close. |
+| Home | `/` | Says what the product is. The hero shows Sealed With Love as a silent looping picture of the real opening (`hero-sealed-with-love.webp`, made by `scripts/make-hero-clip.mjs`): no buttons, no Skip link, no sound; people who ask for reduced motion see the still cover. Sample replies are labelled as sample. Then three designs, personalise, features, FAQ. | Full-width sections, 40-80 px vertical rhythm, one h1, hero then design grid then features then close. |
 | Templates | `/templates` | The five designs. Each card: cover (with an "Opens with ..." badge where the design has an opening), name, style and language, colour radios (the picture follows the colour where one exists), **Preview** (the real invitation with sample names, no music) and **Personalize**. No occasion filter while only weddings exist. | Uniform cards, rows start at the left. |
 | Try a template | `/templates/[id]` | Type your names and see that design with them; then sign in to keep it (`/login?next=/create`). | Form beside a live preview; a strip of the other designs underneath. |
 | Features | `/features` | Four things the product really does, with real screenshots. | Alternating text/picture sections. |

@@ -52,7 +52,7 @@ export default function Home() {
           </div>
           <div className="lg:col-span-6">
             <div className="mx-auto grid max-w-[560px] items-end gap-4 sm:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:ml-auto">
-              <HeroInvitation id="sealed-with-love" name="Sealed With Love" cover="/previews/sealed-with-love-cover.webp" alt="The cover of the Sealed With Love wedding invitation: a sealed envelope for Meera and Dev" width={780} height={1280} />
+              <HeroInvitation id="sealed-with-love" name="Sealed With Love" cover="/previews/sealed-with-love-cover.webp" clip="/previews/hero-sealed-with-love.webp" alt="The cover of the Sealed With Love wedding invitation: a sealed envelope for Meera and Dev" width={780} height={1280} />
               <div>
                 <RepliesDemo compact />
                 <p className="mt-2 text-[13px] text-muted">Sample replies, not real guests.</p>

@@ -1,43 +1,24 @@
-"use client";
-
 import Image from "next/image";
-import { useRef, useState } from "react";
+import Link from "next/link";
 
-type Props = { id: string; name: string; cover: string; alt: string; width: number; height: number };
+type Props = { id: string; name: string; cover: string; clip: string; alt: string; width: number; height: number };
 
 /**
- * One animated design in the home page hero. It starts as a still picture; nothing loads or plays until the visitor
- * presses "See it open", and it never plays music. The still is the cover of the same design, so there is no jump.
+ * One design in the home page hero, shown as a silent looping picture of the real invitation opening (made by
+ * scripts/make-hero-clip.mjs): no buttons, no sound, nothing to press. The still cover sits underneath, so there is a
+ * picture before the loop has loaded, and it is all that people who ask their device for less motion see.
  */
-export function HeroInvitation({ id, name, cover, alt, width, height }: Props) {
-  const [live, setLive] = useState(false);
-  const frame = useRef<HTMLIFrameElement>(null);
-
-  /** The preview is on this same site, so once it has loaded the page can press its own open button for the visitor. */
-  function opened() {
-    try {
-      frame.current?.contentDocument?.querySelector<HTMLElement>("[data-open]")?.click();
-    } catch {
-      /* if the page cannot be reached the visitor can press the design's own button */
-    }
-  }
-
+export function HeroInvitation({ id, name, cover, clip, alt, width, height }: Props) {
   return (
     <div className="mx-auto w-full max-w-[300px] sm:mx-0">
       <div className="relative aspect-[780/1280] overflow-hidden rounded-2xl border border-line bg-surface">
-        {live ? (
-          <iframe ref={frame} onLoad={opened} title={`${name}: the invitation opening, with sample names`} src={`/preview/${id}?bride=Meera&groom=Dev&music=0`} className="absolute inset-0 h-full w-full border-0" />
-        ) : (
-          <Image src={cover} alt={alt} width={width} height={height} priority sizes="(min-width: 640px) 300px, 80vw" className="block h-full w-full object-cover" />
-        )}
+        <Image src={cover} alt={alt} width={width} height={height} priority sizes="(min-width: 640px) 300px, 80vw" className="block h-full w-full object-cover" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- an animated picture; the image optimiser would flatten it */}
+        <img src={clip} alt="" width={450} height={738} decoding="async" className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
       </div>
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <p className="text-[14px] text-muted">{name}, with sample names{live ? "" : ". No sound."}</p>
-        <button type="button" onClick={() => setLive((v) => !v)} aria-pressed={live} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent px-4 text-[15px] font-medium text-accent transition hover:bg-sage">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
-          {live ? "Close" : "See it open"}
-        </button>
-      </div>
+      <p className="mt-3 text-[14px] text-muted">
+        <Link href={`/templates/${id}`} className="underline underline-offset-4">{name}</Link>, with sample names
+      </p>
     </div>
   );
 }

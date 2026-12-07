@@ -115,7 +115,9 @@ ${fontLinks}
 ${rewriteAssets(manifest.id, template.css)}</style>
 </head>
 <body data-wedding="${esc(data.slug)}" data-template="${esc(manifest.id)}"${motionAttrs}>
+<main>
 ${body}
+</main>
 ${template.hasEffects ? `<script src="/t/${esc(manifest.id)}/effects.js?v=${esc(template.effectsVersion ?? "0")}" defer></script>` : ""}
 ${body.includes('data-slot="rsvp"') ? `<script src="/guest/rsvp.js?v=${guestScriptVersion("rsvp")}" defer></script>` : ""}
 ${body.includes('data-slot="guestbook"') ? `<script src="/guest/guestbook.js?v=${guestScriptVersion("guestbook")}" defer></script>` : ""}

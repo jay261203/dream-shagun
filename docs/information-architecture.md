@@ -8,7 +8,7 @@ One reference for how every page works, how you get to it and how it is laid out
 | Area | Who | Chrome (what surrounds the page) |
 |---|---|---|
 | **Public site** | anyone | Marketing header (name, Templates, Features, Help, Sign in, Create invitation) and a footer (Explore, Account, About, Contact, Privacy, Terms, photo credits). |
-| **Host app** | signed-in hosts | A slim top bar: the name (goes to the dashboard), **Create invitation** (**+ New** on phones) and **Sign out**. Nothing else. |
+| **Host app** | signed-in hosts | A slim top bar: the name (goes to the dashboard; only the logo mark on phones), **Templates** (the public gallery, so a signed-in host can still browse and try designs), **Create invitation** (**+ New** on phones) and **Sign out**. Nothing else. |
 | **Guest invitation** | anyone with the link | No site chrome. The invitation is the page (`/w/[slug]`), built from a template. |
 
 After sign-in the host always lands on the **dashboard** (the default when no `next` is given; the try-it flow asks for
@@ -124,3 +124,7 @@ per-event invitation lists, team members (helpers) management, billing and prici
 
 - Personal guest tokens (a private link per guest) do not exist, so matching relies on phone, name and the host's confirmation. Guest edit codes are separate and unchanged.
 - Only Google sign-in is built. Occasion selection is not shown because only weddings exist.
+
+## Accessibility checks (7 Dec 2026)
+
+Run with axe-core (WCAG 2 A and AA, plus best practice) in Chromium at 1280 and 390 px over the public pages, every host-app page for one invitation, and each of the five designs in every colour, closed and opened. Found and fixed: guest invitations had no `main` landmark (`render.ts` now wraps the body in one), one caption in Sealed With Love was below 4.5:1 contrast (`--color-muted` darkened), and the gallery skipped a heading level (`DesignCard` takes a `headingLevel`). Keyboard focus was checked on the home page, gallery, sign-in, dashboard, overview, guest list and settings; with "reduce motion" on, the three animated openings finish at once and nothing loops. Not covered: screen-reader listening, WhatsApp in-app browsers, real phones.

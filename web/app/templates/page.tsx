@@ -20,7 +20,7 @@ export default function Templates() {
         <h1 className={h1}>Find your invitation.</h1>
         <p className={`${lead} mt-4 max-w-[48ch]`}>Explore our wedding invitation designs and make one your own.</p>
         <Suspense fallback={<div className="mt-10 h-[520px] rounded-2xl border border-line bg-white" />}>
-          <DesignGrid />
+          <DesignGrid headingLevel={2} />
         </Suspense>
       </main>
       <CreditsFooter />

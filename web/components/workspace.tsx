@@ -17,15 +17,18 @@ export type { WorkspaceKey };
 export function WorkspaceHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-paper print:hidden">
-      <div className="mx-auto flex w-full max-w-[1440px] items-center gap-2 px-5 py-1 sm:px-8 sm:py-2">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center gap-0.5 px-4 py-1 sm:gap-2 sm:px-8 sm:py-2">
         <div className="mr-auto">
-          <Logo href="/dashboard" />
+          <Logo href="/dashboard" compact />
         </div>
-        <Link href="/create" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-[15px] font-medium hover:bg-surface sm:px-4" aria-label="Create invitation">
+        <Link href="/templates" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-[15px] font-medium hover:bg-surface sm:px-4">
+          Templates
+        </Link>
+        <Link href="/create" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-[15px] font-medium hover:bg-surface sm:px-4" aria-label="Create invitation">
           <span aria-hidden="true" className="mr-1.5">+</span> <span className="sm:hidden">New</span><span className="hidden sm:inline">Create invitation</span>
         </Link>
         <form action="/auth/signout" method="post">
-          <button type="submit" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-[15px] font-medium hover:bg-surface sm:px-4">
+          <button type="submit" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-[15px] font-medium hover:bg-surface sm:px-4">
             Sign out
           </button>
         </form>

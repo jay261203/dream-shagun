@@ -26,7 +26,7 @@ const cover = (t: TemplateSummary) => `/previews/${t.id}-cover.webp`;
  * the left, so an unfinished last row does not float in the middle. A colour has its own picture only where one was made
  * (scripts/make-previews.mjs); the card checks which exist.
  */
-export async function DesignGrid({ limit }: { limit?: number }) {
+export async function DesignGrid({ limit, headingLevel = 3 }: { limit?: number; headingLevel?: 2 | 3 }) {
   const templates = (await listTemplates()).slice(0, limit);
   const dir = path.join(process.cwd(), "public", "previews");
   return (
@@ -34,6 +34,7 @@ export async function DesignGrid({ limit }: { limit?: number }) {
       {templates.map((t) => (
         <DesignCard
           key={t.id}
+          headingLevel={headingLevel}
           id={t.id}
           name={t.name}
           style={STYLE_LABELS[t.style] ?? t.style}

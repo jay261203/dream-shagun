@@ -37,7 +37,7 @@ const browser = await chromium.launch({ channel: process.env.CHANNEL });
 for (const [name, id, color, where, height] of SHOTS.filter(([, id]) => !only || only.includes(id))) {
   const page = await browser.newPage({ viewport: { width: 390, height }, deviceScaleFactor: 2 });
   await page.goto(`${WEB}/preview/${id}?bride=Meera&groom=Dev&date=2027-02-13&color=${color}`, { waitUntil: "networkidle" });
-  await page.addStyleTag({ content: ".music,[data-music-button]{display:none!important}" });
+  await page.addStyleTag({ content: ".music,[data-music-button],.plate__prompt,.gate__prompt,.cover__hint,.cover__skip{display:none!important}" });
   if (where === "opened") {
     await page.click("[data-open]", { force: true });
     await page.waitForTimeout(3600); // the opening, then the invitation settles

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { loadDraft, saveDraft } from "@/lib/draft";
@@ -27,6 +27,7 @@ export function TryForm({ template, others }: { template: TemplateSummary; other
   const [bride, setBride] = useState(SAMPLE_BRIDE);
   const [groom, setGroom] = useState(SAMPLE_GROOM);
   const [date, setDate] = useState(SAMPLE_DATE);
+  const wantedColor = useSearchParams().get("color");
   const [color, setColor] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [saveFailed, setSaveFailed] = useState(false);
@@ -43,7 +44,9 @@ export function TryForm({ template, others }: { template: TemplateSummary; other
       setDate(draft.wedding_date);
       setColor(draft.color_preset ?? "");
     }
-  }, [template.id]);
+    // a colour picked on the gallery card wins over an older draft
+    if (wantedColor && template.colors.some((c) => c.id === wantedColor)) setColor(wantedColor);
+  }, [template.id, template.colors, wantedColor]);
 
   // The phone frame follows the form, a moment after the last keystroke.
   useEffect(() => {

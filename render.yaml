@@ -1,0 +1,23 @@
+# The API on Render (staging). The web app is on Vercel and the database on Supabase; steps in docs/deployment.md.
+# Values marked `sync: false` are typed into the Render dashboard and never kept in this file.
+services:
+  - type: web
+    name: gatherbell-api
+    runtime: docker
+    rootDir: api # paths below are relative to this folder; the last stage of api/Dockerfile (prod) is what runs
+    dockerfilePath: ./Dockerfile
+    plan: free # sleeps when idle; move to a paid plan before a real event
+    region: singapore
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass # deploy a push to main only after CI passes
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET # only for projects that still sign logins with a shared secret; otherwise leave empty
+        sync: false
+      - key: CORS_ORIGINS # the web address, for example https://your-app.vercel.app
+        sync: false

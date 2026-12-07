@@ -242,7 +242,7 @@ Test: one real wedding uses it, at least 10 guests reply to it, and the family r
 - [x] P1-13 (DS-28) Privacy pass Done (3 Dec 2026): `scripts/privacy-probe.mjs` (84 checks as nobody, a stranger and the family across database, photo bucket, API and web pages) and `docs/privacy-checklist.md`. One real leak found and fixed (UPI IDs readable by any signed-in person); 4 new database tests (61 in all).
 - [ ] P1-12 (DS-27) Share button with a ready WhatsApp message
 - [ ] P1-13 (DS-28) Privacy pass: confirm no amount or guest list is reachable without family login
-- [ ] P1-14 (DS-29) Deploy web (Vercel; the templates/ folder must ship with it, set `TEMPLATES_DIR` or include files outside the web root) and API (`prod` Docker image); use a paid Supabase project and an always-on API before a real wedding; test the whole flow on two phones
+- [ ] P1-14 (DS-29) Deploy web (Vercel; the templates/ folder must ship with it, set `TEMPLATES_DIR` or include files outside the web root) and API (`prod` Docker image); use a paid Supabase project and an always-on API before a real wedding; test the whole flow on two phones. Prepared 7 Dec 2026 (not yet deployed): `render.yaml`, the Next build ships `templates/` with the server, steps in `docs/deployment.md`
 - [ ] P1-15 (DS-30) Run it at the first real wedding and write down what went wrong
 
 ## 10a. Direction change, 24 Nov 2026: any event, new look (Phase 1b)

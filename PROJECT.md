@@ -1,6 +1,6 @@
 # Dream Shagun (working name)
 
-Single source of truth for the build. Keep this file at the root of the repo and update it as work is done. Full plan with reasons: https://claude.ai/artifact/38EvvCHFXcjoLmUdA27Yz9
+Single source of truth for the build. Keep this file at the root of the repo and update it as work is done.
 
 Last updated: 15 Nov 2026
 
@@ -142,10 +142,6 @@ dream-shagun/
 - No ledger data is readable without a family login for that wedding.
 - API route has at least one test.
 - This file is updated.
-
-### Working with Claude on this
-
-Open the repo, point Claude at this file and say: "Do the next unchecked task in PROJECT.md." Review, test on a phone, then tick the box.
 
 ## 6. Data model (phase 1 to 3)
 

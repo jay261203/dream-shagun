@@ -2,7 +2,7 @@
 
 Single source of truth for the build. Keep this file at the root of the repo and update it as work is done.
 
-Last updated: 15 Nov 2026
+Last updated: 9 Dec 2026
 
 ---
 
@@ -283,6 +283,8 @@ Order: the reliability fixes, then staging and phone tests (DS-29 and the open p
 - [ ] R1-3 (DS-50) Photo uploads must not stall the API; time limits on calls. Built 7 Dec 2026; open until deployed
 - [ ] R1-4 (DS-51) Error alerts, uptime checks and a tested backup
 - [ ] R1-5 (DS-52) Final deployment for real guests
+
+Order of everything that follows: `docs/roadmap.md`. New designs are epic DS-67 (checklist DS-69, Gujarati DS-70, South Indian DS-71, Bengali DS-72, Sikh DS-73, Christian DS-74, modern DS-75); wedding management is epic DS-68 (DS-76 to DS-81). Also under DS-47: counter mode DS-82, QR stand DS-83, voice and video blessings DS-84, gift memory DS-85, separate staging DS-86, platform scale-up DS-87.
 
 New features after Release 1 (epic DS-47): instant update after publish or unpublish (DS-53), photo album (DS-54), travel and common questions (DS-55), spreadsheet download (DS-56), thank-you notes (DS-57). From the competitor check (`docs/competitors.md`): events per guest (DS-58), photo gallery (DS-59), save-the-date (DS-60), picture and card download (DS-61), video (DS-62), check-in (DS-63), seating and rooms (DS-64), custom address (DS-65), paid plans (DS-66).
 

@@ -3,13 +3,14 @@ import secrets
 from datetime import date, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, status
+from postgrest.exceptions import APIError
 from supabase import Client
 
 from app.db import get_supabase
 from app.models.event import IST
 from app.models.rsvp import MAX_GUESTS_PER_WEDDING, EventReply, RsvpIn, RsvpOut
-from app.services.ratelimit import RateLimiter, rsvp_limiter
+from app.services.ratelimit import RateLimiter, Visitor, rsvp_limiter
 
 # Public routes: a guest needs no login, so nothing here trusts the caller beyond the checks in this file.
 router = APIRouter(prefix="/weddings/{slug}/rsvp", tags=["rsvp"])
@@ -31,11 +32,6 @@ def today_in_india() -> date:
     return datetime.now(IST).date()
 
 
-def _visitor(request: Request) -> str:
-    forwarded = request.headers.get("x-forwarded-for", "")
-    return forwarded.split(",")[0].strip() or (request.client.host if request.client else "unknown")
-
-
 def _published(db: Client, slug: str) -> dict:
     """The published wedding with this link name, or 404. A draft looks exactly like a link that does not exist."""
     rows = (
@@ -54,14 +50,8 @@ def _open_for_replies(wedding: dict) -> None:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Replies are closed. Please contact the family.")
 
 
-def _check_events(db: Client, wedding_id: str, body: RsvpIn) -> None:
-    mine = {str(r["id"]) for r in db.table("events").select("id").eq("wedding_id", wedding_id).execute().data}
-    if any(str(r.event_id) not in mine for r in body.replies):
-        raise HTTPException(422, "One of those events is not part of this wedding")
-
-
-def _throttle(request: Request, limiter: RateLimiter, slug: str) -> None:
-    if not limiter.allow(f"{_visitor(request)}|{slug}"):
+def _throttle(visitor: str, limiter: RateLimiter, slug: str) -> None:
+    if not limiter.allow(f"{visitor}|{slug}", group=slug):
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "That is a lot of replies. Please wait a few minutes and try again.")
 
 
@@ -77,38 +67,39 @@ def _out(guest: dict, rsvps: list[dict]) -> RsvpOut:
     )
 
 
-def _rows(body: RsvpIn, guest_id: str) -> list[dict]:
-    # Food and allergies are asked once for the party, so every event row carries the same answers.
-    return [
-        {
-            "guest_id": guest_id,
-            "event_id": str(r.event_id),
-            "response": r.response,
-            "party_size": r.party_size,
-            "food_choice": body.food_choice,
-            "allergies": body.allergies,
-        }
-        for r in body.replies
-    ]
+def _save(db: Client, wedding_id: str, body: RsvpIn, guest_id: str | None) -> RsvpOut:
+    """The guest and every event's answer are written by one database function, so all of it is saved or none."""
+    params = {
+        "p_wedding_id": wedding_id,
+        "p_guest_id": guest_id,
+        "p_name": body.name,
+        "p_phone": body.phone,
+        "p_replies": [{"event_id": str(r.event_id), "response": r.response, "party_size": r.party_size} for r in body.replies],
+        "p_food_choice": body.food_choice,
+        "p_allergies": body.allergies,
+        "p_edit_code": secrets.token_urlsafe(24),  # used for a new guest only
+        "p_request_id": str(body.request_id) if body.request_id and not guest_id else None,
+        "p_max_guests": MAX_GUESTS_PER_WEDDING,
+    }
+    try:
+        saved = db.rpc("save_rsvp", params).execute().data
+    except APIError as error:
+        if error.code == "SG001":
+            raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "This invitation has reached its limit of replies. Please contact the family.") from None
+        if error.code == "SG002":
+            raise HTTPException(422, "One of those events is not part of this wedding") from None
+        if error.code == "SG003":
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Reply not found") from None
+        raise
+    return _out(saved["guest"], saved["rsvps"])
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)
-def reply(slug: str, body: RsvpIn, request: Request, db: Db, limiter: Limiter) -> RsvpOut:
+def reply(slug: str, body: RsvpIn, visitor: Visitor, db: Db, limiter: Limiter) -> RsvpOut:
     wedding = _published(db, slug)
     _open_for_replies(wedding)
-    _throttle(request, limiter, slug)
-    _check_events(db, wedding["id"], body)
-    if len(db.table("guests").select("id").eq("wedding_id", wedding["id"]).execute().data) >= MAX_GUESTS_PER_WEDDING:
-        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "This invitation has reached its limit of replies. Please contact the family.")
-
-    guest = (
-        db.table("guests")
-        .insert({"wedding_id": wedding["id"], "display_name": body.name, "phone": body.phone, "source": "open", "edit_code": secrets.token_urlsafe(24)})
-        .execute()
-        .data[0]
-    )
-    saved = [db.table("rsvps").insert(row).execute().data[0] for row in _rows(body, guest["id"])]
-    return _out(guest, saved)
+    _throttle(visitor, limiter, slug)
+    return _save(db, wedding["id"], body, None)
 
 
 def _guest(db: Client, wedding_id: str, code: str) -> dict:
@@ -132,23 +123,9 @@ def my_reply(slug: str, code: str, db: Db) -> RsvpOut:
 
 
 @router.put("/{code}")
-def change_reply(slug: str, code: str, body: RsvpIn, request: Request, db: Db, limiter: Limiter) -> RsvpOut:
+def change_reply(slug: str, code: str, body: RsvpIn, visitor: Visitor, db: Db, limiter: Limiter) -> RsvpOut:
     wedding = _published(db, slug)
     _open_for_replies(wedding)
-    _throttle(request, limiter, slug)
+    _throttle(visitor, limiter, slug)
     guest = _guest(db, wedding["id"], code)
-    _check_events(db, wedding["id"], body)
-
-    guest = db.table("guests").update({"display_name": body.name, "phone": body.phone}).eq("id", guest["id"]).execute().data[0]
-    existing = {str(r["event_id"]): r for r in db.table("rsvps").select("*").eq("guest_id", guest["id"]).execute().data}
-    wanted = _rows(body, guest["id"])
-    for row in wanted:
-        if row["event_id"] in existing:
-            db.table("rsvps").update(row).eq("id", existing[row["event_id"]]["id"]).execute()
-        else:
-            db.table("rsvps").insert(row).execute()
-    kept = {r["event_id"] for r in wanted}
-    for event_id, old in existing.items():
-        if event_id not in kept:
-            db.table("rsvps").delete().eq("id", old["id"]).execute()
-    return _out(guest, db.table("rsvps").select("*").eq("guest_id", guest["id"]).execute().data)
+    return _save(db, wedding["id"], body, guest["id"])

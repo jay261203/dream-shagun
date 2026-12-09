@@ -21,3 +21,5 @@ services:
         sync: false
       - key: CORS_ORIGINS # the web address, for example https://your-app.vercel.app
         sync: false
+      - key: API_PROXY_SECRET # any long random text; give Vercel the same value
+        sync: false

@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     supabase_jwt_secret: str = ""
     # Comma-separated list of web origins allowed to call the API from a browser.
     cors_origins: str = "http://localhost:3000"
+    # Shared with the web server. Set it in production: the visitor's address is then believed only with it.
+    api_proxy_secret: str = ""
 
 
 @lru_cache

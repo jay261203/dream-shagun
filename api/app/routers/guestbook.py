@@ -1,12 +1,12 @@
 import re
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from supabase import Client
 
 from app.db import get_supabase
 from app.models.guestbook import MAX_MESSAGES_PER_WEDDING, MessageIn
-from app.services.ratelimit import RateLimiter, guestbook_limiter
+from app.services.ratelimit import RateLimiter, Visitor, guestbook_limiter
 
 # Public route: a guest needs no login. The guest is only ever told "saved"; nobody can read messages through here.
 router = APIRouter(prefix="/weddings/{slug}", tags=["guestbook"])
@@ -24,7 +24,7 @@ Limiter = Annotated[RateLimiter, Depends(get_limiter)]
 
 
 @router.post("/guestbook", status_code=status.HTTP_201_CREATED)
-def leave_message(slug: str, body: MessageIn, request: Request, db: Db, limiter: Limiter) -> dict[str, bool]:
+def leave_message(slug: str, body: MessageIn, visitor: Visitor, db: Db, limiter: Limiter) -> dict[str, bool]:
     rows = (
         db.table("weddings").select("id, sections_enabled").eq("slug", slug).eq("status", "published").execute().data
         if _SLUG.match(slug) and 3 <= len(slug) <= 60
@@ -36,9 +36,7 @@ def leave_message(slug: str, body: MessageIn, request: Request, db: Db, limiter:
     if "guestbook" not in (wedding.get("sections_enabled") or []):
         raise HTTPException(422, "This invitation is not taking messages")
 
-    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-    visitor = forwarded or (request.client.host if request.client else "unknown")
-    if not limiter.allow(f"{visitor}|{slug}"):
+    if not limiter.allow(f"{visitor}|{slug}", group=slug):
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "That is a lot of messages. Please wait a few minutes and try again.")
     if len(db.table("guestbook").select("id").eq("wedding_id", wedding["id"]).execute().data) >= MAX_MESSAGES_PER_WEDDING:
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "This invitation has reached its limit of messages. Please contact the hosts.")

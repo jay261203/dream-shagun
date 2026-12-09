@@ -8,6 +8,9 @@ function json(body: unknown, status: number): Response {
 
 export { isId } from "@/lib/ids";
 
+/** How long we wait for the API before telling the person to try again. Photo uploads get longer. */
+const TIMEOUT_MS = { guest: 20_000, host: 30_000, upload: 60_000 };
+
 /** A plain refusal with a message the page can show. */
 export function refuse(status: number, detail: string): Response {
   return json({ detail }, status);
@@ -45,21 +48,23 @@ export async function forwardToApi(path: string, init: { method: "GET" | "POST" 
   if (!session) return json({ detail: "Login required" }, 401);
 
   let res: Response;
+  let text: string;
   try {
     res = await fetch(`${apiBase()}${path}`, {
       method: init.method,
       headers: { Authorization: `Bearer ${session.access_token}`, ...(init.body ? { "Content-Type": init.contentType ?? "application/json" } : {}) },
       body: init.body,
       cache: "no-store",
+      signal: AbortSignal.timeout(init.body instanceof ArrayBuffer ? TIMEOUT_MS.upload : TIMEOUT_MS.host),
     });
+    // "No content" answers (a delete) must have no body at all.
+    if (res.status === 204 || res.status === 205) return new Response(null, { status: res.status, headers: { "cache-control": "no-store" } });
+    text = await res.text();
   } catch {
     return json({ detail: "The server is not reachable right now. Try again in a moment." }, 502);
   }
 
-  // "No content" answers (a delete) must have no body at all.
-  if (res.status === 204 || res.status === 205) return new Response(null, { status: res.status, headers: { "cache-control": "no-store" } });
-
-  return new Response(await res.text(), {
+  return new Response(text, {
     status: res.status,
     headers: { "content-type": res.headers.get("content-type") ?? "application/json", "cache-control": "no-store" },
   });
@@ -71,18 +76,23 @@ export async function forwardToApi(path: string, init: { method: "GET" | "POST" 
  */
 export async function forwardPublic(request: Request, path: string, init: { method: "GET" | "POST" | "PUT"; body?: string }): Promise<Response> {
   const visitor = (request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? "").split(",")[0].trim();
+  // Server-only setting: lets the API believe the visitor's address because this web server sent it.
+  const secret = process.env.API_PROXY_SECRET;
   let res: Response;
+  let text: string;
   try {
     res = await fetch(`${apiBase()}${path}`, {
       method: init.method,
-      headers: { ...(init.body ? { "Content-Type": "application/json" } : {}), ...(visitor ? { "X-Forwarded-For": visitor } : {}) },
+      headers: { ...(secret ? { "X-Proxy-Secret": secret } : {}), ...(init.body ? { "Content-Type": "application/json" } : {}), ...(visitor ? { "X-Forwarded-For": visitor } : {}) },
       body: init.body,
       cache: "no-store",
+      signal: AbortSignal.timeout(TIMEOUT_MS.guest),
     });
+    text = await res.text();
   } catch {
     return json({ detail: "The server is not reachable right now. Please try again in a moment." }, 502);
   }
-  return new Response(await res.text(), {
+  return new Response(text, {
     status: res.status,
     headers: { "content-type": res.headers.get("content-type") ?? "application/json", "cache-control": "no-store" },
   });

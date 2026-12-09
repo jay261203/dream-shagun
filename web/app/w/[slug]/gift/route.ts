@@ -24,7 +24,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ slug: strin
 
   let apiRes: Response;
   try {
-    apiRes = await fetch(`${apiBase()}/weddings/${slug}/gift`, { cache: "no-store" });
+    apiRes = await fetch(`${apiBase()}/weddings/${slug}/gift`, { cache: "no-store", signal: AbortSignal.timeout(20_000) });
   } catch (error) {
     console.error("gift page: the API did not answer", error);
     return new Response("<!doctype html><title>Try again</title><p>This page is not reachable right now. Please try again in a moment.</p>", {

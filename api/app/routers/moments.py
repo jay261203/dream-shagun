@@ -2,6 +2,7 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from starlette.concurrency import run_in_threadpool
 from supabase import Client
 
 from app.config import Settings, get_settings
@@ -89,10 +90,15 @@ async def upload_photo(request: Request, member: Family, db: Db, config: Config)
         data.extend(chunk)
         if len(data) > photos.MAX_UPLOAD_BYTES:
             raise HTTPException(413, "That photo is too large")
+    # Re-drawing the picture and storing it take a while and would hold up every other request, so they run aside.
+    return await run_in_threadpool(_keep_photo, db, member.wedding_id, bytes(data), config.supabase_url)
+
+
+def _keep_photo(db: Client, wedding_id: str, data: bytes, supabase_url: str) -> dict[str, str]:
     try:
-        jpeg = photos.shrink(bytes(data))
+        jpeg = photos.shrink(data)
     except photos.BadImage as error:
         raise HTTPException(422, str(error)) from error
-    if photos.count(db, member.wedding_id) >= photos.MAX_PHOTOS_PER_WEDDING:
+    if photos.count(db, wedding_id) >= photos.MAX_PHOTOS_PER_WEDDING:
         raise HTTPException(422, f"A wedding can keep at most {photos.MAX_PHOTOS_PER_WEDDING} photos")
-    return {"url": photos.save(db, member.wedding_id, jpeg, config.supabase_url)}
+    return {"url": photos.save(db, wedding_id, jpeg, supabase_url)}

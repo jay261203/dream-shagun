@@ -97,6 +97,26 @@ class TestReply:
         assert db.tables["guests"] == []
 
 
+class TestRepeatedSends:
+    REQUEST = "cccccccc-0000-4000-8000-000000000001"
+
+    def test_the_same_request_twice_makes_one_guest_and_gives_the_same_code(self, client, db):
+        first = client.post(URL, json=good(request_id=self.REQUEST))
+        second = client.post(URL, json=good(request_id=self.REQUEST))
+        assert first.status_code == second.status_code == 201
+        assert first.json()["edit_code"] == second.json()["edit_code"]
+        assert len(db.tables["guests"]) == 1 and len(db.tables["rsvps"]) == 2
+
+    def test_a_different_request_is_another_guest(self, client, db):
+        client.post(URL, json=good(request_id=self.REQUEST))
+        client.post(URL, json=good(request_id="cccccccc-0000-4000-8000-000000000002"))
+        assert len(db.tables["guests"]) == 2
+
+    def test_a_request_id_must_be_a_real_id(self, client, db):
+        assert client.post(URL, json=good(request_id="again")).status_code == 422
+        assert db.tables["guests"] == []
+
+
 class TestDeadline:
     def test_closed_after_the_deadline_with_a_clear_message(self, client, db, monkeypatch):
         db.tables["weddings"][0]["rsvp_deadline"] = "2028-01-31"

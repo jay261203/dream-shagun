@@ -20,6 +20,29 @@
   function remember(code) { try { window.localStorage.setItem(storeKey, code); } catch (e) { /* private mode: the reply still saves */ } }
   function forget() { try { window.localStorage.removeItem(storeKey); } catch (e) { /* ignore */ } }
 
+  // One id for one new reply, kept until the server confirms it. A retry (weak signal, a reload, a second tap)
+  // sends the same id, so the server saves one guest, not two.
+  var pendingKey = storeKey + ":sending";
+  var pendingId = null;
+  function newId() {
+    // randomUUID is missing on older phones and on plain http, so build the same shape from random bytes.
+    var b = window.crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 15) | 64;
+    b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (n) { return (n + 256).toString(16).slice(1); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+  function requestId() {
+    try { pendingId = pendingId || window.localStorage.getItem(pendingKey); } catch (e) { /* private mode */ }
+    pendingId = pendingId || newId();
+    try { window.localStorage.setItem(pendingKey, pendingId); } catch (e) { /* kept for this page only */ }
+    return pendingId;
+  }
+  function sent() {
+    pendingId = null;
+    try { window.localStorage.removeItem(pendingKey); } catch (e) { /* ignore */ }
+  }
+
   // Today's date in India, so "closed" matches what the server decides.
   function indiaToday() {
     return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -193,6 +216,7 @@
     if (!data.name) { say("Please enter your name.", true); name.focus(); return; }
     if (!data.replies.length) { say("Please choose Coming, Maybe or Can’t come for at least one event.", true); return; }
     var code = remembered();
+    if (!code) data.request_id = requestId();
     busy = true;
     submit.disabled = true;
     say("Sending...", false);
@@ -203,7 +227,7 @@
     }).then(function (res) {
       return res.json().catch(function () { return null; }).then(function (body) { return { ok: res.ok, status: res.status, body: body }; });
     }).then(function (r) {
-      if (r.ok) { remember(r.body.edit_code); summary(r.body); return; }
+      if (r.ok) { remember(r.body.edit_code); sent(); summary(r.body); return; }
       // A saved code the server no longer knows (for example after the family cleared the list): start a fresh reply.
       if (code && r.status === 404) { forget(); say("We could not find your earlier reply. Press the button again to send a new one.", true); return; }
       say(words(r.body), true);

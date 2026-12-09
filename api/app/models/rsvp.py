@@ -36,6 +36,8 @@ class RsvpIn(BaseModel):
     replies: list[EventReply] = Field(min_length=1, max_length=MAX_REPLIES)
     food_choice: Food | None = None
     allergies: str | None = Field(default=None, max_length=300)
+    # Made by the browser for one new reply and sent again on a retry, so a repeat adds no second guest.
+    request_id: UUID | None = None
 
     @field_validator("name")
     @classmethod

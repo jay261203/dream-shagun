@@ -274,6 +274,18 @@ to the wedding occasion; for other occasions they are switches the host turns on
 Sprint 3 (DS-21 to DS-24, RSVP and blessings) continues. DS-23 and DS-24 (blessing flow, pay screen) are UPI and wedding
 wording today; P1B-09 reshapes them, so build them as they are written and expect the wording and options to change.
 
+## 10b. Release 1: reliability, then final deployment (added 7 Dec 2026, epic DS-46)
+
+Order: the reliability fixes, then staging and phone tests (DS-29 and the open phone checks), then final deployment, then the first real wedding (DS-30). Problems and design: `docs/system-design.md`.
+
+- [ ] R1-1 (DS-48) Save a guest's reply in one step, without duplicates. Built 7 Dec 2026 (`save_rsvp()`); open until deployed and checked on a phone
+- [ ] R1-2 (DS-49) Reply limit that does not block real guests and cannot be skipped. Built 7 Dec 2026; needs `API_PROXY_SECRET` set when deployed
+- [ ] R1-3 (DS-50) Photo uploads must not stall the API; time limits on calls. Built 7 Dec 2026; open until deployed
+- [ ] R1-4 (DS-51) Error alerts, uptime checks and a tested backup
+- [ ] R1-5 (DS-52) Final deployment for real guests
+
+New features after Release 1 (epic DS-47): instant update after publish or unpublish (DS-53), photo album (DS-54), travel and common questions (DS-55), spreadsheet download (DS-56), thank-you notes (DS-57). From the competitor check (`docs/competitors.md`): events per guest (DS-58), photo gallery (DS-59), save-the-date (DS-60), picture and card download (DS-61), video (DS-62), check-in (DS-63), seating and rooms (DS-64), custom address (DS-65), paid plans (DS-66).
+
 ## 11. Backlog (do not start until the phase before passes)
 
 **Phase 2: the ledger at the venue (weeks 5 to 6).** Test: a relative records every envelope at one wedding without help.
